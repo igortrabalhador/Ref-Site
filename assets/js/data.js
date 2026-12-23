@@ -103,7 +103,9 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Seções de serviços", jump: "servicos", what: "Padrões de seção de serviços", use: "Mostrar o que a marca faz" },
             { label: "Seções de portfólio", jump: "portfolio", what: "Padrões de portfólio", use: "Mostrar projetos" },
             { label: "Seções de como funciona", jump: "como-funciona", what: "Padrões de processo", use: "Explicar etapas" },
-            { label: "Hero de portfólio", jump: "hero", what: "Aberturas de portfólio", use: "Primeira dobra" },
+            { label: "Hero", jump: "hero", what: "5 layouts e 7 aberturas com movimento", use: "Primeira dobra" },
+            { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
+            { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude em 5 passos", use: "Vídeo para a página e para redes" },
             { label: "Seções de footer", jump: "footer", what: "8 tratamentos de imagem no rodapé", use: "Fechar a página" },
             { label: "Seções de imagem", jump: "imagem", what: "7 padrões de imagem ligados à rolagem", use: "Galerias e transições de foto" },
             { label: "Animações de scroll", jump: "scroll", what: "7 padrões de scroll", use: "Ritmo e profundidade da página" },
@@ -666,13 +668,14 @@ Requisitos:
     {
       id: "hero",
       num: "05",
-      short: "Hero de portfólio",
-      title: "5 layouts de hero para portfólio",
-      pages: "p. 38–44",
-      count: "5",
-      desc: "Cinco estruturas de primeira dobra para portfólios e sites pessoais, no lugar do genérico “Oi, eu sou designer”.",
+      short: "Hero",
+      title: "5 layouts e 7 aberturas com movimento",
+      pages: "p. 38–44 e conteúdo novo",
+      count: "12",
+      desc: "Cinco layouts de primeira tela para portfólio e sete aberturas com movimento para qualquer tipo de site. Use um movimento só por página.",
       origin: {
         fields: [
+          ["Segundo vídeo", "Reel do perfil kopp, 22/12/2026, 1 min 10 s: sete heros que não parecem feitos por IA. As fichas 6 a 12 vêm dele, com nomes da legenda e estrutura observada nos quadros."],
           ["Vídeo", "Reel do perfil louyi.ux no Instagram"],
           ["Duração", "11 segundos, só com música"],
           ["Tema", "5 heros de portfólio que sempre rendem entrevistas"],
@@ -755,6 +758,125 @@ Requisitos:
           ],
           when: "Arquitetos, designers de interiores e marcas minimalistas.",
           tech: "Grid assimétrica (ex.: colunas 5 e 7) com elementos ancorados em cantos opostos"
+        },
+        {
+          num: "06",
+          title: "Interactive headline (título que troca o fundo)",
+          time: "0:04 a 0:12 do segundo vídeo",
+          simple: "Passe o mouse numa palavra do título e a foto de fundo mostra aquilo.",
+          avoid: "Se você não tem uma foto boa para cada palavra.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "O título é uma frase completa que cita os públicos ou serviços, com essas palavras sublinhadas.",
+            "Ao passar o mouse em uma delas, a foto de fundo troca com um fade e o resto da frase fica mais apagado.",
+            "Cada palavra também é um link para a página daquele serviço."
+          ],
+          when: "Empresas que atendem dois a quatro públicos diferentes: escritórios, lojas, restaurantes.",
+          tech: "Uma camada de imagem por palavra, com opacity trocada por :has() em hover e foco. No celular, as imagens trocam sozinhas ou ao toque",
+          difficulty: "Média",
+          links: [{ label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          num: "07",
+          title: "Particle burst (explosão de partículas)",
+          time: "0:12 a 0:19 do segundo vídeo",
+          simple: "Pontinhos de luz explodem no centro e, quando se espalham, o título já está lá.",
+          avoid: "Se o título demora mais de um segundo para aparecer ou se o site precisa ser muito leve.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "A tela abre escura, com partículas reunidas no centro.",
+            "Elas se expandem em círculo e formam um desenho pontilhado.",
+            "Título, frase de apoio e botão surgem no espaço que se abriu."
+          ],
+          when: "Software e tecnologia, no lançamento de um produto.",
+          tech: "Canvas ou WebGL com poucas centenas de pontos; o título já está no HTML e só ganha um fade; versão parada para movimento reduzido",
+          difficulty: "Alta",
+          links: [{ label: "Site do exemplo", url: "https://antimetal.com" }, { label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          num: "08",
+          title: "Ambient light (luz ambiente)",
+          time: "0:19 a 0:28 do segundo vídeo",
+          simple: "Sombras de folhas no fundo se mexem com o mouse, como se você segurasse a lâmpada.",
+          avoid: "Se a sombra passa por trás do texto e atrapalha a leitura.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "O fundo tem uma cor quente e uma sombra desfocada de janela ou folhagem.",
+            "Mover o mouse desloca a sombra no sentido contrário, bem devagar.",
+            "O texto fica parado, grande e com bom contraste."
+          ],
+          when: "Marcas que querem passar calma: bem-estar, arquitetura, hotelaria, educação.",
+          tech: "Imagem ou formas em CSS com filter: blur(), movidas com transform por variáveis CSS; no celular, um balanço lento com pausa",
+          difficulty: "Média",
+          links: [{ label: "Site do exemplo", url: "https://microsoft.ai" }, { label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          num: "09",
+          title: "Liquid distortion (distorção líquida)",
+          time: "0:28 a 0:37 do segundo vídeo",
+          simple: "O mouse mexe no fundo como um dedo passando na água.",
+          avoid: "Se a maior parte das visitas vem do celular ou se o prazo é curto.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "Uma cor forte ocupa a tela, com o nome da marca enorme.",
+            "O movimento do mouse cria ondas que entortam o fundo e as letras.",
+            "Quando o mouse para, a superfície se acalma e tudo volta ao lugar."
+          ],
+          when: "Marca ousada que quer ser lembrada pela abertura.",
+          tech: "Simulação de fluido em WebGL (shader) aplicada sobre uma textura do título; o título real continua no HTML para leitores de tela",
+          difficulty: "Muito alta",
+          links: [{ label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          num: "10",
+          title: "Stripe transition (troca em persiana)",
+          time: "0:37 a 0:48 do segundo vídeo",
+          simple: "A foto troca em faixas, como uma persiana abrindo, com um zoom leve.",
+          avoid: "Em mais de cinco fotos ou trocando rápido demais para ler o nome.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "Uma foto ocupa a tela toda, com o nome do lugar em destaque e miniaturas no canto.",
+            "Ao trocar, a foto nova entra em faixas horizontais que se abrem juntas.",
+            "Cada foto se aproxima devagar, o que dá vida a uma imagem parada."
+          ],
+          when: "Turismo, hotelaria, imóveis e portfólio de arquitetura.",
+          tech: "mask-image com repeating-linear-gradient animado por @property, mais transform: scale() na foto; botões de avançar e pausar",
+          difficulty: "Média",
+          links: [{ label: "Site do exemplo", url: "https://elementis.co" }, { label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          num: "11",
+          title: "Scale-up reveal (foto que cresce)",
+          time: "0:48 a 0:59 do segundo vídeo",
+          simple: "Uma foto pequena no meio da tela cresce com a rolagem até ocupar tudo.",
+          avoid: "Junto de outro efeito que também trava a rolagem na mesma página.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "A abertura é quase vazia: o nome grande no alto e uma foto pequena no centro.",
+            "Ao rolar, a tela fica presa e a foto cresce até as bordas.",
+            "A foto cheia vira a passagem para a próxima seção."
+          ],
+          when: "Estúdios, restaurantes e marcas com uma foto muito forte.",
+          tech: "Seção alta com position: sticky; animation-timeline: view() ou ScrollTrigger; anime transform ou clip-path, nunca largura",
+          difficulty: "Média",
+          links: [{ label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          num: "12",
+          title: "Curved reveal (abertura em curva)",
+          time: "0:59 a 1:09 do segundo vídeo",
+          simple: "A foto de fundo entra com a borda arredondada, como uma folha se desenrolando.",
+          avoid: "Se a foto é pesada. A pessoa vê a tela vazia antes do efeito.",
+          stepsTitle: "Como é montado",
+          steps: [
+            "A tela começa clara e quase vazia.",
+            "A foto entra por um canto, com a borda em curva, até cobrir tudo.",
+            "O título aparece quando a foto termina de entrar."
+          ],
+          when: "Primeira impressão marcante com pouco trabalho, em quase qualquer marca.",
+          tech: "clip-path: circle() que cresce a partir de um canto, uma vez só no carregamento; imagem com fetchpriority=high",
+          difficulty: "Baixa",
+          links: [{ label: "Site do exemplo", url: "https://www.primeasialeather.com" }, { label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
         }
       ],
       blocks: [
@@ -767,7 +889,14 @@ Requisitos:
             ["2. Brutalist billboard", "Fonte condensada com tamanho em vw (ex.: 18vw) para ocupar a largura; foto com position absolute sobre o nome"],
             ["3. Bento box", "CSS Grid com grid-template-areas e cards de tamanhos diferentes"],
             ["4. Floating node", "Etiquetas com position absolute e animação de flutuação; leve deslocamento ligado ao mouse"],
-            ["5. Architectural split", "Grid assimétrica (ex.: colunas 5 e 7) com elementos ancorados em cantos opostos"]
+            ["5. Architectural split", "Grid assimétrica (ex.: colunas 5 e 7) com elementos ancorados em cantos opostos"],
+            ["6. Interactive headline", "Uma imagem por palavra, trocada com opacity em hover e foco"],
+            ["7. Particle burst", "Canvas ou WebGL com poucas centenas de pontos"],
+            ["8. Ambient light", "Sombra desfocada movida com transform conforme o mouse"],
+            ["9. Liquid distortion", "Simulação de fluido em WebGL"],
+            ["10. Stripe transition", "mask-image em faixas, mais zoom leve na foto"],
+            ["11. Scale-up reveal", "position: sticky com animação ligada à rolagem"],
+            ["12. Curved reveal", "clip-path: circle() que cresce de um canto"]
           ]
         },
         {
@@ -776,7 +905,9 @@ Requisitos:
           items: [
             "Teste no celular: nomes gigantes e grades assimétricas precisam de uma versão empilhada.",
             "Coloque o cargo e uma frase clara de proposta na primeira tela, mesmo nos layouts mais visuais.",
-            "Troque os placeholders por projetos reais. A força do layout depende do conteúdo."
+            "Troque os placeholders por projetos reais. A força do layout depende do conteúdo.",
+            "Nas aberturas com movimento, o título precisa estar legível em até um segundo. O efeito vem junto, não antes.",
+            "Efeito de mouse não existe no celular. Defina o que aparece lá antes de começar."
           ]
         },
         {
@@ -1741,7 +1872,7 @@ Regras:
       short: "Skills",
       title: "Skills e ferramentas para o Claude",
       pages: "p. 110–127",
-      count: "48",
+      count: "52",
       desc: "Skills, MCPs e repositórios citados em Reels e posts, organizados por tarefa. Cada item diz o que faz, quando usar e com quais outras ele se confunde. Regra prática: use uma skill de direção visual por projeto.",
       blocks: [
         {
@@ -1780,7 +1911,10 @@ Regras:
             ["Pesquisa de tema e referências", "Last 30 Days", "Mobbin e 21st.dev (aba de bibliotecas)"],
             ["Textos com cara de humano", "humanizer", "Skills de escrita já instaladas"],
             ["Diagramas de processo e arquitetura", "diagram-design", "archify"],
-            ["Segurança do código", "Security Audit da Cloudflare", "Claude BugHunter"]
+            ["Segurança do código", "Security Audit da Cloudflare", "Claude BugHunter"],
+            ["Ver opções de tela a partir de um texto", "Stitch Skills", "Hallmark para o acabamento"],
+            ["Planejar uma função complicada antes do código", "Elephant-Goldfish Model", "Agent Skills"],
+            ["Usar Gmail, Drive e Agenda pela IA", "Google Workspace CLI", "Conectores da sua conta do Claude"]
           ]
         },
         {
@@ -1874,7 +2008,11 @@ Regras:
         {"num":"6 · UI & Arte Generativa","title":"maptoposter","subtitle":"originalankur/maptoposter","howText":"Transforma qualquer cidade em pôsteres minimalistas de mapa via código (OpenStreetMap + exportação em alta resolução).","when":"Sites de arquitetura, imóveis, turismo, eventos locais ou peças editoriais com mapas estilizados.","tech":"Python/OpenStreetMap · 14.4k★ no GitHub"},
         {"num":"6 · UI & Arte Generativa","title":"three.js","subtitle":"mrdoob/three.js","howText":"A principal biblioteca 3D em JavaScript para WebGL/WebGPU no navegador.","when":"Qualquer cena 3D interativa, produto girando em 3D, túneis, partículas ou shaders customizados.","tech":"JavaScript/WebGL · 121k★ no GitHub · threejs.org"},
         {"num":"2 · Animação","title":"pixelcore","subtitle":"xikhar/pixelcore","howText":"Agent Skill voltada para criar jogos e animações em pixel art direto com IA.","when":"Mini-jogos interativos, easter eggs retrô, mascotes em pixel art e páginas lúdicas.","tech":"JavaScript · 3.3k★ no GitHub · Visto em: Reel DhNirg5qY40"},
-        {"num":"6 · UI & Arte Generativa","title":"anatomy","subtitle":"wheresryan22/anatomy","howText":"Agent Skill para criar ilustrações isométricas detalhadas e interativas de máquinas e sistemas complexos em SVG (com shaders WebGL e efeitos 3D opcionais).","when":"Explicadores visuais técnicos, seções 'Como funciona' de engenharia e produtos complexos.","tech":"JavaScript/SVG · 32.3k★ no GitHub · skills.wheresryan.sh/anatomy"}
+        {"num":"6 · UI & Arte Generativa","title":"anatomy","subtitle":"wheresryan22/anatomy","howText":"Agent Skill para criar ilustrações isométricas detalhadas e interativas de máquinas e sistemas complexos em SVG (com shaders WebGL e efeitos 3D opcionais).","when":"Explicadores visuais técnicos, seções 'Como funciona' de engenharia e produtos complexos.","tech":"JavaScript/SVG · 32.3k★ no GitHub · skills.wheresryan.sh/anatomy"},
+        { num: "1 · Direção visual", title: "Stitch Skills", subtitle: "google-labs-code/stitch-skills", simple: "Você descreve a tela e o Stitch, do Google, desenha. A skill traz o desenho para o seu projeto.", ask: "Use as Stitch Skills para desenhar 3 versões da tela inicial de [marca] e passe a escolhida para componentes.", howText: "Coleção do Google Labs que liga o Claude Code ao Stitch, gera telas a partir de texto e converte para código, inclusive componentes React.", when: "Para ver opções de tela rápido, antes de escolher um caminho.", avoid: "Aceitar a primeira tela pronta. Passe por uma skill de direção visual para não ficar genérico.", tech: "Precisa de uma chave do Stitch, guardada fora do projeto. Instalação: npx skills add google-labs-code/stitch-skills. Licença Apache-2.0. Visto em: Reel do nick_saraev.", links: [{ label: "GitHub", url: "https://github.com/google-labs-code/stitch-skills" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
+        { num: "5 · Agentes e segurança", title: "Elephant-Goldfish Model", subtitle: "google/elephant-goldfish-model", simple: "Um elefante que lembra de tudo escreve o plano. Um peixinho sem memória lê e aponta o que ficou confuso.", ask: "/egm:egm Quero planejar [funcionalidade] antes de escrever código.", howText: "Plugin do Google em que um agente com todo o contexto escreve a especificação e revisores sem contexto conferem. Você aprova antes de qualquer código.", when: "Funções com muitas regras: área de cliente, agendamento, pagamento.", avoid: "Para uma landing page simples. O planejamento fica maior que o trabalho.", confuse: "Agent Skills, que cobre o caminho inteiro até publicar. Este cuida só do plano e da revisão.", tech: "Instalação: claude plugin marketplace add google/elephant-goldfish-model e depois claude plugin install egm@egm. Licença Apache-2.0. Visto em: Reel do nick_saraev.", links: [{ label: "Site", url: "https://egm.dev" }, { label: "GitHub", url: "https://github.com/google/elephant-goldfish-model" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
+        { num: "5 · Agentes e segurança", title: "Agent Skills", subtitle: "addyosmani/agent-skills", simple: "Um roteiro de trabalho completo: definir, planejar, construir, testar, revisar e publicar.", ask: "/spec Quero criar [descreva o projeto]. Faça as perguntas que faltam antes de planejar.", howText: "Pacote com 26 skills que se ativam conforme a etapa, com comandos como /spec, /plan, /build, /test, /review e /ship.", when: "Projeto com código de verdade, que vai receber manutenção.", avoid: "Junto com a superpowers, que já faz esse papel. Escolha uma.", tech: "Fica na conta de Addy Osmani no GitHub, e não numa conta do Google, embora o vídeo apresente junto com os plugins do Google. Instalação: npx skills add addyosmani/agent-skills. Licença MIT. Visto em: Reel do nick_saraev.", links: [{ label: "Site", url: "https://skills.addy.ie" }, { label: "GitHub", url: "https://github.com/addyosmani/agent-skills" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
+        { num: "5 · Agentes e segurança", title: "Google Workspace CLI", subtitle: "googleworkspace/cli", simple: "Deixa a IA usar seu Gmail, Drive, Documentos e Agenda por comando.", ask: "Use o Google Workspace CLI, só em modo de leitura, para listar os arquivos da pasta [nome] no Drive.", howText: "Ferramenta de linha de comando com mais de 100 skills para as APIs do Google Workspace.", when: "Buscar fotos e textos do cliente no Drive ou registrar pedidos numa planilha.", avoid: "Dar acesso completo logo no começo. Ela pode enviar e-mail e apagar arquivo em seu nome.", tech: "O repositório do vídeo (gws) é da comunidade. O Google já lançou a versão oficial, gwscli, indicada pelo próprio projeto: npm install -g @googleworkspace/gwscli. Visto em: Reel do nick_saraev.", links: [{ label: "Versão oficial", url: "https://developers.google.com/workspace/guides/workspace-cli" }, { label: "GitHub", url: "https://github.com/googleworkspace/cli" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] }
       ],
       blocksAfter: [
         {
@@ -1886,7 +2024,7 @@ Regras:
             ["1. Visual e voz profissionais (12)", "anthropics/skills, humanizer, hallmark, impeccable, taste-skill, unslop, ui-ux-pro-max-skill, emilkowalski/skills, diagram-design, archify, anatomy, i-have-adhd", "Descritas acima: humanizer, hallmark, unslop, ui-ux-pro-max, emilkowalski, diagram-design, archify. Já instaladas: anthropics/skills, impeccable, taste-skill. Não pesquisadas: anatomy, i-have-adhd"],
             ["2. Crescer e criar (9)", "marketingskills, claude-seo, geo-seo-claude, pm-skills, social-media-skills, hyperframes, video-shotcraft, ffmpeg-skill, gsap-skills", "Descritas acima: claude-seo, hyperframes, video-shotcraft, ffmpeg-skill, gsap-skills. Não pesquisadas: marketingskills, geo-seo-claude, pm-skills, social-media-skills"],
             ["3. Pesquisar qualquer coisa (8)", "graphify, Understand-Anything, obsidian-skills, book-to-skill, notebooklm-py, last30days-skill, academic-research-skills, scientific-agent-skills", "Descrita acima: last30days-skill. Não pesquisadas: as outras sete"],
-            ["4. Entregar código confiável (6)", "addyosmani/agent-skills, security-audit-skill, caveman, wshobson/agents, janestreet/agent_skills, Claude-Code-Game-Studios", "Descrita acima: security-audit-skill. Não pesquisadas: as outras cinco"],
+            ["4. Entregar código confiável (6)", "addyosmani/agent-skills, security-audit-skill, caveman, wshobson/agents, janestreet/agent_skills, Claude-Code-Game-Studios", "Descritas acima: security-audit-skill e addyosmani/agent-skills. Não pesquisadas: as outras quatro"],
             ["5. Trabalhar como dev sênior (5)", "mattpocock/skills (grill-me), ponytail, ECC, superpowers, gstack", "Não pesquisadas (superpowers já aparece no seu Claude)"]
           ]
         },
@@ -2036,6 +2174,150 @@ Regras:
           ]
         }
       ]
+    },
+    {
+      id: "alternativas",
+      num: "17",
+      short: "Alternativas gratuitas",
+      title: "9 programas de código aberto no lugar de assinaturas",
+      pages: "conteúdo novo",
+      count: "9",
+      desc: "Programas de código aberto que fazem o papel de ferramentas pagas conhecidas. Cada ficha diz também o que o vídeo não conta: licença, custo escondido e se precisa de servidor.",
+      origin: {
+        fields: [
+          ["Vídeo", "Reel de yurigambogi.ia, 44 segundos"],
+          ["Como li", "Os pares de programas vêm dos quadros do vídeo. Licença, instalação e limites foram conferidos na página de cada projeto no GitHub em 23/12/2026."]
+        ],
+        note: "Os preços e a economia total citados no vídeo ficaram de fora porque não foram conferidos.",
+        links: [{ label: "Assistir Reel (yurigambogi.ia)", url: "https://www.instagram.com/reel/DgX5CsRp9q9/" }]
+      },
+      cards: [
+        { num: "01", title: "Open Higgsfield", subtitle: "No lugar de Higgsfield", simple: "Um painel único para gerar imagem e vídeo com vários modelos de IA.", howText: "Você escreve o pedido numa barra só, escolhe entre 38 modelos (8 de imagem e 30 de vídeo) e tudo que foi gerado fica guardado numa galeria.", when: "Criar fundo de hero, foto conceitual ou vídeo curto para uma página, comparando modelos.", avoid: "Se você espera gerar sem pagar nada. O painel é grátis, mas ele pede a chave da sua conta na plataforma de geração.", tech: "O projeto se diz aberto, mas não traz arquivo de licença no GitHub. Leia os termos antes de usar o código em trabalho de cliente. Roda no navegador ou com pnpm.", links: [{ label: "Abrir site", url: "https://openhiggsfield.ai" }, { label: "GitHub", url: "https://github.com/wide-trace/open-higgsfield" }] },
+        { num: "02", title: "VoiceStudio", subtitle: "No lugar de ElevenLabs", simple: "Gera narração, clona voz e dubla vídeo dentro do seu computador.", howText: "Você baixa o programa, escolhe os modelos de voz e gera o áudio sem mandar o arquivo para a internet. Também transcreve e faz ditado.", when: "Narração de vídeo de apresentação, dublagem de um conteúdo seu ou versão em áudio de um texto.", avoid: "Em trabalho de cliente com a voz padrão, porque esse modelo é só para uso não comercial. E nunca clone a voz de alguém sem autorização.", tech: "Programa em AGPL-3.0. A licença dos modelos é separada: o padrão, OmniVoice, é CC-BY-NC. Confira cada modelo no gerenciador antes de usar.", links: [{ label: "Abrir site", url: "https://voicestudio.sh" }, { label: "GitHub", url: "https://github.com/debpalash/VoiceStudio" }] },
+        { num: "03", title: "OpenSEO", subtitle: "No lugar de Semrush", simple: "Mostra que palavras as pessoas buscam e em que posição o seu site aparece.", howText: "Pesquisa palavras-chave, acompanha a posição no Google e pode ser consultado pelo Claude por MCP.", when: "Antes de escrever os textos da página, para usar as palavras que o público usa.", avoid: "Se você quer custo zero. Os dados vêm da DataForSEO, que cobra pelo uso.", tech: "Licença MIT. Roda com Docker ou no Cloudflare. A versão hospedada pelos autores é paga.", links: [{ label: "Abrir site", url: "https://openseo.so" }, { label: "GitHub", url: "https://github.com/every-app/open-seo" }] },
+        { num: "04", title: "AppFlowy", subtitle: "No lugar de Notion", simple: "Notas, tarefas e quadros de projeto num aplicativo só.", howText: "Você cria páginas, listas e quadros parecidos com os do Notion, com os dados sob o seu controle.", when: "Guardar briefing, textos, referências e tarefas de cada site.", avoid: "Se a equipe já depende de integrações prontas do Notion.", tech: "Licença AGPL-3.0. Use o aplicativo pronto ou hospede a parte de sincronização no seu servidor.", links: [{ label: "Abrir site", url: "https://appflowy.com" }, { label: "GitHub", url: "https://github.com/AppFlowy-IO/AppFlowy" }] },
+        { num: "05", title: "OpenWhispr", subtitle: "No lugar de Wispr Flow", simple: "Você fala e o texto aparece onde o cursor está.", howText: "Aperte um atalho, fale e o que você disse entra em qualquer programa. Pode funcionar só no computador, sem enviar o áudio.", when: "Ditar briefing, resposta de cliente ou pedido longo para a IA.", avoid: "No modo de nuvem, para falar dados pessoais de clientes. Prefira o modo local.", tech: "Licença MIT. Instalador para Windows, macOS e Linux. Os modelos locais são baixados uma vez.", links: [{ label: "Abrir site", url: "https://openwhispr.com" }, { label: "GitHub", url: "https://github.com/OpenWhispr/openwhispr" }] },
+        { num: "06", title: "OpenProject", subtitle: "No lugar de Asana", simple: "Organiza tarefas, prazos e quem faz o quê.", howText: "Tem lista de tarefas, quadro, linha do tempo e registro de horas, tudo ligado ao mesmo projeto.", when: "Projetos com várias pessoas e etapas que dependem umas das outras.", avoid: "Se você trabalha só. Uma lista simples resolve com menos trabalho.", tech: "Licença GPL-3.0. A versão gratuita precisa de servidor próprio, por exemplo com Docker.", links: [{ label: "Abrir site", url: "https://www.openproject.org" }, { label: "GitHub", url: "https://github.com/opf/openproject" }] },
+        { num: "07", title: "Cal.com (versão aberta: Cal.diy)", subtitle: "No lugar de Calendly", simple: "A pessoa escolhe um horário livre na sua agenda, sem troca de mensagens.", howText: "Você define os dias e horários, manda o link ou coloca a agenda dentro da página, e a reserva entra no calendário.", when: "Botão “Agendar” de landing page de serviço, aula ou consultoria.", avoid: "Usar o Cal.diy num negócio. Os próprios autores recomendam essa versão só para uso pessoal e indicam o Cal.com hospedado para uso comercial.", tech: "O repositório que o vídeo chama de Cal.com agora é o Cal.diy, em licença MIT, sem recursos de equipe e sem versão hospedada.", links: [{ label: "Cal.com", url: "https://cal.com" }, { label: "GitHub do Cal.diy", url: "https://github.com/calcom/cal.diy" }] },
+        { num: "08", title: "Chatwoot", subtitle: "No lugar de Intercom", simple: "Junta chat do site, e-mail, Instagram e WhatsApp numa caixa de entrada só.", howText: "O visitante escreve no balão do site e a equipe responde de um painel, junto com as mensagens dos outros canais.", when: "Site com muitas dúvidas antes da compra e mais de uma pessoa atendendo.", avoid: "Se ninguém vai responder na hora. Um botão de WhatsApp é mais honesto.", tech: "Licença MIT, menos a pasta enterprise. Precisa de servidor próprio ou do plano hospedado. O balão é um script externo: libere o endereço dele no arquivo _headers do site.", links: [{ label: "Abrir site", url: "https://www.chatwoot.com" }, { label: "GitHub", url: "https://github.com/chatwoot/chatwoot" }] },
+        { num: "09", title: "Cap", subtitle: "No lugar de Loom", simple: "Grava a tela com a sua câmera no canto e gera um link para mandar.", howText: "Você grava, corta as pontas e compartilha. Também dá para guardar o vídeo só no computador.", when: "Mostrar a prévia de um site ao cliente ou gravar a seção “como funciona”.", avoid: "Gravar tela com senha ou dado de cliente à vista.", tech: "Licença AGPL-3.0, com partes em MIT. Aplicativo para Windows, macOS e Linux. O link usa a nuvem deles, o seu armazenamento ou o seu servidor.", links: [{ label: "Baixar", url: "https://cap.so/download" }, { label: "GitHub", url: "https://github.com/CapSoftware/Cap" }] }
+      ],
+      blocks: [
+        {
+          type: "table",
+          title: "Qual dá para usar hoje, sem servidor",
+          headers: ["Programa", "Como começar", "O que pode custar"],
+          rows: [
+            ["OpenWhispr", "Instalar no computador", "Nada no modo local"],
+            ["Cap", "Instalar no computador", "Compartilhar pela nuvem deles pode ter limite de plano"],
+            ["VoiceStudio", "Instalar no computador", "Nada para uso pessoal; confira a licença do modelo para uso comercial"],
+            ["AppFlowy", "Instalar no computador", "Sincronizar pela nuvem deles pode ter limite de plano"],
+            ["Open Higgsfield", "Abrir no navegador", "Cada imagem ou vídeo gerado, na sua conta da plataforma"],
+            ["OpenSEO", "Docker ou Cloudflare", "Os dados da DataForSEO"],
+            ["OpenProject", "Servidor próprio", "O servidor"],
+            ["Chatwoot", "Servidor próprio", "O servidor"],
+            ["Cal.diy", "Servidor próprio, só uso pessoal", "O servidor"]
+          ]
+        },
+        {
+          type: "callout",
+          title: "Cuidados",
+          items: [
+            "Código aberto não é sinônimo de custo zero. Some servidor, chave de serviço e o seu tempo de manutenção.",
+            "Quem hospeda cuida da segurança: atualização, cópia de segurança e senha forte ficam por sua conta.",
+            "Baixe só do site oficial ou do repositório indicado na ficha. Programas famosos têm cópias falsas.",
+            "Antes de guardar dados de clientes, confirme onde eles ficam e quem tem acesso.",
+            "Para achar outras opções, procure no GitHub o nome da ferramenta seguido de “open source” e confira a data da última atualização."
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Prompt para avaliar antes de trocar",
+          label: "Alternativa gratuita",
+          text: `Quero trocar [ferramenta paga] por [alternativa de código aberto].
+Eu uso a ferramenta para: [liste as 3 funções que você mais usa].
+
+Leia o README e a licença no repositório oficial e responda em português simples:
+1. As 3 funções que eu uso existem nela? O que falta?
+2. Posso usar em trabalho comercial?
+3. Preciso de servidor, chave paga ou placa de vídeo? Qual o custo por mês?
+4. Quando foi a última atualização?
+5. Como levo meus dados para lá, e como saio se não gostar?
+
+Diga a fonte de cada resposta. Não instale nada antes de eu confirmar.`
+        }
+      ]
+    },
+    {
+      id: "video",
+      num: "18",
+      short: "Vídeo com IA",
+      title: "Editor de vídeo com o Claude em 5 passos",
+      pages: "conteúdo novo",
+      count: "5",
+      desc: "Um jeito de editar vídeo conversando com o Claude Code: você grava, ele corta os erros, propõe as cenas, monta e guarda o processo para o próximo vídeo.",
+      origin: {
+        fields: [
+          ["Vídeo", "Reel de chase.h.ai, 1 min 52 s"],
+          ["Como li", "Legenda e quadros do vídeo. Os pedidos prontos foram escritos para o Ref, em português, seguindo a ideia de cada passo."]
+        ],
+        links: [{ label: "Assistir Reel (chase.h.ai)", url: "https://www.instagram.com/reel/DhNknrdgPp3/" }]
+      },
+      cards: [
+        { num: "Passo 1", title: "Preparar as pastas e as ferramentas", simple: "Arrume a mesa antes de cozinhar: um lugar para cada arquivo e as ferramentas à mão.", steps: ["Crie uma pasta para o projeto com três subpastas: gravação original, referências e imagens de apoio.", "O Claude confere se as quatro ferramentas estão instaladas e avisa o que falta.", "Um teste curto mostra se tudo funciona antes de mexer no vídeo de verdade."], when: "Uma vez só, antes do primeiro vídeo.", avoid: "Colocar a única cópia da gravação na pasta. Guarde outra em um lugar separado.", tech: "HyperFrames (gráficos), faster-whisper (transcrição), FFmpeg (corte e junção), Playwright (conferir os quadros)", ask: `Monte um projeto de edição de vídeo na pasta [caminho], no [Windows ou Mac].
+1. Crie as subpastas "original", "referencias" e "apoio". Nunca altere nem apague nada em "original".
+2. Verifique se HyperFrames, faster-whisper, FFmpeg e Playwright estão instalados. Liste o que falta e peça minha confirmação antes de instalar.
+3. Faça um teste com [vídeo curto]: transcreva, corte 5 segundos, coloque um título e tire uma foto de um quadro.
+4. Mostre as pastas criadas, a foto do teste e o que não funcionou.`, links: [{ label: "HyperFrames", url: "https://github.com/heygen-com/hyperframes" }, { label: "faster-whisper", url: "https://github.com/SYSTRAN/faster-whisper" }] },
+        { num: "Passo 2", title: "Fazer o corte bruto", simple: "Tira os silêncios e as frases erradas, e deixa você desfazer qualquer corte.", steps: ["O Claude transcreve a gravação com o tempo de cada palavra.", "Ele marca silêncios, repetições e tomadas ruins, e monta uma versão limpa.", "Um tocador simples mostra o som em ondas. Você arrasta as pontas ou devolve o que foi cortado."], when: "Vídeos falados: aula, depoimento, apresentação de serviço.", avoid: "Cortar toda pausa. Algumas dão peso ao que foi dito.", tech: "Transcrição por palavra; lista de cortes num arquivo separado; tocador local em HTML ligado à lista", ask: `Transcreva [nome do arquivo], na pasta "original", com o tempo de cada palavra.
+Monte um corte bruto:
+1. Retire silêncios longos, falsos começos e frases repetidas. Quando eu repetir uma frase, fique com a última tomada completa.
+2. Mantenha as pausas que dão ênfase e marque os cortes em que você ficou em dúvida.
+3. Crie um tocador local com o vídeo, a onda do som e as pontas de cada trecho para eu arrastar, dividir, desfazer e restaurar.
+4. Salve a lista de cortes num arquivo separado, sem mexer no original.
+Espere minha aprovação antes de seguir.`, links: [{ label: "FFmpeg", url: "https://ffmpeg.org" }] },
+        { num: "Passo 3", title: "Planejar as cenas", simple: "Um rascunho do que aparece na tela em cada frase, antes de gastar tempo montando.", steps: ["A fala aprovada é dividida em trechos, um para cada ideia.", "Para cada trecho, o Claude propõe o texto, a imagem e o movimento.", "Você aprova ou troca olhando o quadro, enquanto ainda é barato mudar."], when: "Sempre que o vídeo tiver texto, gráfico ou imagem por cima da fala.", avoid: "Encher todos os trechos. Deixe momentos só com a pessoa falando.", tech: "Página HTML local com um cartão por trecho, ligada às palavras da transcrição e não ao segundo", ask: `Com o corte bruto aprovado, crie um roteiro visual em uma página local.
+1. Divida a transcrição por ideia. Em cada trecho mostre: a frase, o que aparece na tela e como se mexe.
+2. Use [referência ou identidade da marca] para cor, fonte e ritmo.
+3. Prenda cada cena às palavras em que ela começa, para acompanhar se o corte mudar.
+4. Deixe pelo menos um terço do vídeo sem nada por cima da fala.
+5. Aponte onde falta foto, vídeo ou dado real. Não invente números.
+Atualize a página conforme eu pedir e espere minha aprovação.` },
+        { num: "Passo 4", title: "Montar cena por cena", simple: "Cada cena é um arquivo. Mudou uma, só ela é refeita.", steps: ["Cada cena aprovada vira um pedaço de vídeo separado.", "O Claude junta os pedaços com a fala.", "Quando você pede um ajuste, ele refaz só aquela cena e junta de novo."], when: "Vídeos com mais de três cenas ou com várias versões do começo.", avoid: "Pedir “refaça tudo” por causa de um detalhe. Diga o número da cena.", tech: "HyperFrames para as cenas; FFmpeg para juntar; guardar cada cena pronta com um nome fixo", ask: `Monte o vídeo a partir do corte e do roteiro aprovados, em [formato, por exemplo 1080x1920 a 30 quadros por segundo].
+1. Gere cada cena como um arquivo separado, com um número fixo, e guarde as que já estão prontas.
+2. Junte tudo com a fala e confira se imagem e som continuam no tempo certo em cada emenda.
+3. Quando eu pedir uma mudança, refaça só a cena afetada.
+4. Tire uma foto do meio de cada cena e confira se há texto cortado ou cobrindo o rosto.
+Mostre a prévia antes da versão final.`, links: [{ label: "HyperFrames", url: "https://github.com/heygen-com/hyperframes" }] },
+        { num: "Passo 5", title: "Guardar o processo como skill", simple: "Ensina o Claude a repetir o mesmo processo no próximo vídeo, com o seu estilo.", steps: ["O que funcionou vira uma skill com os quatro passos.", "Fonte, cor, legenda e movimento ficam guardados como modelo da marca.", "No próximo vídeo, você cita o nome da skill e entrega a gravação."], when: "Depois do primeiro vídeo aprovado.", avoid: "Guardar o assunto do vídeo junto com o estilo. Só o processo deve se repetir.", tech: "Arquivo SKILL.md em .claude/skills, com os scripts que funcionaram e um arquivo de modelo visual", ask: `Transforme este processo de edição numa skill do projeto chamada [nome].
+1. Inclua os passos: corte bruto, roteiro visual, montagem por cena e conferência, com as paradas para minha aprovação.
+2. Reaproveite os scripts que funcionaram.
+3. Guarde fontes, cores, legenda e movimento como o modelo [nome do estilo], separado do conteúdo deste vídeo.
+4. Teste a skill com [outra gravação] e me mostre só o corte bruto.` }
+      ],
+      blocks: [
+        {
+          type: "table",
+          title: "As quatro ferramentas e o papel de cada uma",
+          headers: ["Ferramenta", "O que faz", "Equivale a"],
+          rows: [
+            ["HyperFrames", "Transforma código de página em cenas de vídeo", "O programa de animação"],
+            ["faster-whisper", "Escreve o que foi falado, com o tempo de cada palavra", "O transcritor"],
+            ["FFmpeg", "Corta, junta e exporta", "A tesoura e a cola"],
+            ["Playwright", "Abre a cena e tira uma foto para conferir", "O revisor"]
+          ]
+        },
+        {
+          type: "callout",
+          title: "Cuidados",
+          items: [
+            "Trabalhe sempre em cópia. A gravação original não deve ser alterada.",
+            "Aprove o corte antes das cenas. Mudar a fala depois desloca tudo.",
+            "Para usar o vídeo no site, exporte uma versão leve, sem som, com imagem de capa e botão de pausar.",
+            "Depoimento de cliente só com autorização por escrito, e sem cortes que mudem o sentido."
+          ]
+        }
+      ]
     }
   ]
 };
@@ -2181,7 +2463,7 @@ const TOPIC_LINKS = {
   servicos: [{ label: "Assistir Reel (kopp)", url: "https://www.instagram.com/reel/DhBz9QPIR6j/" }],
   portfolio: [{ label: "Assistir Reel (kopp)", url: "https://www.instagram.com/reel/Dg8fTaSIGv2/" }],
   "como-funciona": [{ label: "Assistir Reel (kopp)", url: "https://www.instagram.com/reel/Dg_NWeRo_3d/" }],
-  hero: [{ label: "Assistir Reel (louyi.ux)", url: "https://www.instagram.com/reel/DdroLq5g5Bk/" }],
+  hero: [{ label: "Assistir Reel (louyi.ux)", url: "https://www.instagram.com/reel/DdroLq5g5Bk/" }, { label: "Assistir Reel (kopp)", url: "https://www.instagram.com/reel/DhRSC2dJZCf/" }],
   footer: [{ label: "Assistir Reel (charles.unemployed)", url: "https://www.instagram.com/reel/DhI2iydxwXg/" }],
   imagem: [{ label: "Assistir Reel (kopp)", url: "https://www.instagram.com/reel/DhJeiJJoJuZ/" }],
   scroll: [{ label: "Assistir Reel (kopp)", url: "https://www.instagram.com/reel/DhL7SvEoPvj/" }],
@@ -2198,7 +2480,8 @@ const TOPIC_LINKS = {
   ],
   skills: [
     { label: "Pirâmide de 40 skills (Threads)", url: "https://www.threads.com/@charliehills/post/DhK8W9hoHFp" },
-    { label: "Reel de Skills & UI (Instagram)", url: "https://www.instagram.com/reel/DhNirg5qY40/" }
+    { label: "Reel de Skills & UI (Instagram)", url: "https://www.instagram.com/reel/DhNirg5qY40/" },
+    { label: "Reel de plugins (nick_saraev)", url: "https://www.instagram.com/reel/DhQYMHcvjAz/" }
   ]
 };
 
@@ -2434,7 +2717,7 @@ DATA.topics.forEach(t => {
       } else if (TOPIC_LINKS[t.id] && TOPIC_LINKS[t.id][0]) {
         links.push({ label: "Assistir no vídeo", url: TOPIC_LINKS[t.id][0].url, subtle: true });
       }
-      if (links.length) c.links = links;
+      if (links.length && !c.links) c.links = links; // links escritos na própria ficha têm prioridade
     });
   }
 });

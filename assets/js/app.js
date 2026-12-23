@@ -34,6 +34,7 @@ const copyBtn = (text, label = "Copiar", cls = "copy-btn") => `<button type="but
 
 /* ---------- Modelo: junta tudo numa lista só ---------- */
 DATA.topics.push(ESSENCIAIS);
+DATA.topics.sort((a, b) => a.num - b.num);
 
 /* As tabelas de skills instaladas viram fichas. Linha nova na tabela vira ficha nova, já com ilustração. */
 (() => {
@@ -78,12 +79,12 @@ const NAV = [
   { label: "Início", to: "#/" }, { label: "Montar página", to: "#/montar" },
   { label: "Seções", topics: ["essenciais", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer"] },
   { label: "Animações", topics: ["scroll", "transicoes", "texto", "microinteracoes", "efeitos"] },
-  { label: "Bibliotecas", topics: ["bibliotecas"] },
-  { label: "Skills", topics: ["skills", "skills-instaladas"] },
+  { label: "Bibliotecas", topics: ["bibliotecas", "alternativas"] },
+  { label: "Skills", topics: ["skills", "skills-instaladas", "video"] },
   { label: "Código", to: "#/codigo" },
   { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
 ];
-const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas" };
+const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
 const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
@@ -163,7 +164,8 @@ function projectPrompt(p) {
 }
 
 function itemPrompt(it) {
-  if (it.isSkill) return it.ask;
+  if (it.ask) return it.ask;
+  if (it.t.id === "alternativas") return `Quero usar o ${it.c.title.split(" (")[0]} (${it.c.subtitle.replace(/^N/, "n")}).\n\nPara que serve: ${it.simple}\nO que evitar: ${it.avoid}\n${it.c.tech}\n\nLeia o repositório oficial (${it.c.links.at(-1).url}) e me diga, em português simples:\n1. O passo a passo para instalar no [Windows ou Mac].\n2. O que vou pagar por mês, se houver algo.\n3. Se posso usar em [uso pessoal ou trabalho de cliente].\nNão instale nada antes de eu confirmar.`;
   const c = it.c, steps = c.steps?.length ? c.steps.map((s, i) => `${i + 1}. ${s}`).join("\n") : howOf(it);
   const p = project && (project.brand || project.audience) ? `\n\nProjeto: ${project.brand || "[marca]"}, para ${project.audience || "[público]"}.` : "";
   return `Implemente o padrão "${c.title}" (${it.t.short}).\n\nIdeia em uma frase: ${it.simple}\n\nComo funciona:\n${steps}${c.tech ? `\n\nTécnica sugerida: ${c.tech}` : ""}${p}\n\nRequisitos:\n- Cores, fontes e cantos vêm da identidade da marca, não do exemplo.\n- Funciona com toque no celular e com teclado.\n- Respeita prefers-reduced-motion, com uma versão parada completa.\n- Conteúdo real. Onde faltar, deixe um aviso entre colchetes.`;
@@ -251,7 +253,7 @@ function anatomy() {
 VIEWS.home = () => {
   const skills = [...ITEMS.values()].filter((i) => i.isSkill).length;
   const kpi = (n, l) => `<div class="kpi-item"><span class="kpi-val">${n}</span><span class="kpi-cap">${l}</span></div>`;
-  head("O que você vai criar hoje?", "Escolha o tipo de site e receba um briefing pronto, ou procure uma ideia.", `<div class="kpi-strip">${kpi(ITEMS.size - skills, "padrões ilustrados")}${kpi(skills, "skills explicadas")}${kpi(SNIPPETS.length, "códigos prontos")}</div>`, false);
+  head("O que você vai criar hoje?", "Escolha o tipo de site e receba um briefing pronto, ou procure uma ideia.", `<div class="kpi-strip">${kpi(ITEMS.size - skills, "fichas ilustradas")}${kpi(skills, "skills explicadas")}${kpi(SNIPPETS.length, "códigos prontos")}</div>`, false);
   filterArea.innerHTML = "";
   const easy = ["essenciais/hero-dividido", "servicos/interactive-list", "texto/subir-da-mascara", "efeitos/clip-path-reveal", "essenciais/perguntas-em-sanfona", "microinteracoes/origin-aware-menu"];
   const deck = [["texto", "Animações de texto"], ["efeitos", "Efeitos de site"], ["scroll", "Movimento ao rolar"], ["bibliotecas", "Peças prontas"], ["skills", "Skills para a IA"]];
@@ -281,7 +283,7 @@ const diffChips = (list) => { const d = ["Baixa", "Média", "Alta", "Muito alta"
 VIEWS.topic = (id) => {
   const t = TOPIC.get(id), all = itemsOf(id), list = all.filter(byDiff), tip = TOPIC_TIPS[id], start = tip && ITEMS.get(`${id}/${tip[1]}`);
   head(t.short, `${esc(tip?.[0] || t.desc)}${start ? ` Comece por <a class="text-link" href="#/t/${start.key}">${esc(start.c.title)}</a>.` : ""}`);
-  subnav(id, all.length ? diffChips(all) + mediaToggle() : "");
+  subnav(id, all.length ? diffChips(all) + (all.some((i) => i.c.img) ? mediaToggle() : "") : "");
   main.innerHTML = `<section>${all.length && tip ? `<p class="prose topic-desc">${esc(t.desc)}</p>` : ""}${topicBody(t, list, "", 2)}</section>`;
 };
 VIEWS.all = () => {
@@ -426,7 +428,7 @@ function openItem(it) {
     ${sec("Links", c.links?.length ? `<div class="pill-row">${c.links.map(extLink).join("")}</div>` : "")}
     ${sec("Para quem vai programar", c.tech ? `<p class="drawer-text mono">${esc(c.tech)}</p>` : "")}
     ${sec("Palavras difíceis", terms.length ? `<dl class="terms">${terms.map((g) => `<div><dt><a class="text-link" href="#/glossario/${slug(g[0])}">${esc(g[0])}</a></dt><dd>${esc(g[2])}</dd></div>`).join("")}</dl>` : "")}
-    ${it.isSkill ? "" : sec("Prompt deste padrão", `<pre class="prompt-body boxed" tabindex="0">${esc(prompt)}</pre>`)}
+    ${it.isSkill ? "" : sec("Prompt para copiar", `<pre class="prompt-body boxed" tabindex="0">${esc(prompt)}</pre>`)}
     ${sec("Parecidos", related.length ? `<div class="mini-grid three">${related.map(mini).join("")}</div>` : "")}
     <nav class="drawer-nav" aria-label="Outras fichas">${prev ? `<a class="chip" href="#/t/${prev}">${icon("back", 13)} ${esc(ITEMS.get(prev).c.title)}</a>` : "<span></span>"}${next ? `<a class="chip" href="#/t/${next}">${esc(ITEMS.get(next).c.title)} ${icon("next", 13)}</a>` : ""}</nav></div>`;
   if (!drawer.open) drawer.showModal();
