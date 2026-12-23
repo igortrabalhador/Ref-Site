@@ -106,6 +106,7 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Hero", jump: "hero", what: "5 layouts e 7 aberturas com movimento", use: "Primeira dobra" },
             { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
             { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude em 5 passos", use: "Vídeo para a página e para redes" },
+            { label: "Menus diferentes", jump: "menus", what: "10 menus de sites reais, tabela de escolha e pedido pronto", use: "Escolher como o menu abre" },
             { label: "Economia de tokens", jump: "economia", what: "15 hábitos, tabelas e regras prontas para copiar", use: "Gastar menos com a IA em cada página" },
             { label: "Páginas premiadas", jump: "premiados", what: "8 vencedores do Awwwards e 12 dicas de landing page", use: "Buscar ideias e saber o que não copiar" },
             { label: "Seções de footer", jump: "footer", what: "8 tratamentos de imagem no rodapé", use: "Fechar a página" },
@@ -2570,6 +2571,139 @@ Responda em até 25 linhas:
 3. Uma ideia que serviria para [minha página] e como adaptar.
 4. O que deixaria a página lenta ou confusa no celular.
 Use no máximo duas fotos de tela. Não escreva código ainda.`
+        }
+      ]
+    },
+    {
+      id: "menus",
+      num: "21",
+      short: "Menus diferentes",
+      title: "10 menus que fogem do comum",
+      pages: "conteúdo novo",
+      count: "10",
+      desc: "Dez jeitos de abrir o menu, vistos em sites reais. Para cada um: como se move, quando combina, como fica no celular e um pedido pronto para a IA.",
+      origin: {
+        fields: [
+          ["Vídeo", "Reel de li.on.ai, 22 de dezembro de 2026"],
+          ["Como escrevi", "Vi o vídeo quadro a quadro e expliquei cada movimento com palavras próprias. As dicas de uso, celular e teclado são acréscimos do Ref."],
+          ["Sites", "Oito dos dez sites foram reconhecidos pelos textos e marcas que aparecem no vídeo. Os outros dois estão como “site não identificado”. Os menus podem mudar com o tempo."]
+        ],
+        links: [
+          { label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/" }
+        ]
+      },
+      cards: [
+        { num: "Topo", difficulty: "Alta", title: "Menu em blocos que se transforma", subtitle: "Morphing navigation. PrimeAsia", simple: "O menu abre como um painel ao lado de fotos. Ao escolher um item, os blocos se rearrumam e trocam de foto.", steps: ["Um painel claro cresce a partir do canto direito e a página escurece atrás.", "Embaixo dos links entra uma foto, também clicável.", "Ao escolher um link, o lado esquerdo vira uma pilha de blocos com as opções daquele assunto.", "Cada bloco tem foto, nome e uma seta."], when: "Marcas com várias linhas de produto e boas fotos.", avoid: "Páginas de uma ação só. Tanta opção no menu tira a pessoa do caminho.", tech: "Dialog com CSS Grid. Os blocos entram com transform e opacity, um depois do outro. As fotos carregam só quando o menu abre.", ask: `Crie um menu em blocos para o computador.
+- Ao abrir, um painel claro cresce do canto superior direito em até 0,5 s e o fundo escurece.
+- À direita, os links: [lista]. Embaixo deles, um bloco com foto e o link [contato].
+- Ao escolher um link com subitens, três blocos com foto entram à esquerda, em sequência.
+- No celular, use uma lista simples em tela cheia, com uma foto no máximo.
+- Carregue as fotos só quando o menu abrir. Esc fecha e devolve o foco ao botão.`, links: [{ label: "Ver o site", url: "https://www.primeasialeather.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Topo", difficulty: "Média", title: "Cartão que desce do topo", subtitle: "Top morphing navigation. Sunday", simple: "A barrinha do topo cresce e vira um cartão com os links e uma foto, com um pulinho no fim.", steps: ["Fechado, é só a marca e o botão, centralizados no topo.", "Ao abrir, a própria barra aumenta para baixo e para os lados.", "Os links ficam à esquerda e uma imagem à direita.", "A página escurece atrás e o cartão assenta com um leve balanço."], when: "Empresas de produto e tecnologia com até 6 links.", avoid: "Balanço forte ou demorado. Deve parecer firme, não elástico.", tech: "Largura e grid-template-rows na abertura, com uma curva que passa de leve do ponto final. Fundo escurecido com opacity.", ask: `Crie um menu que nasce da barra do topo.
+- Fechado: uma barra pequena e centralizada com a marca e o botão Menu.
+- Aberto: a mesma barra cresce até [560] px e mostra os links [lista] à esquerda e uma foto à direita.
+- Duração de 0,4 s, com um balanço bem discreto no final.
+- No celular, o cartão ocupa a largura toda e a foto some.
+- Fecha com Esc, com clique fora e ao escolher um link.`, links: [{ label: "Ver o site", url: "https://www.sunday.ai/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Topo", difficulty: "Média", title: "Camadas de cor", subtitle: "Layered drawer. Joby", simple: "Faixas com as cores da marca descem uma atrás da outra. A última vira o fundo do menu.", steps: ["O clique solta a primeira faixa, que desce do topo.", "A segunda e a terceira vêm logo atrás, com um pequeno atraso.", "A última faixa cobre as outras e recebe os links em letras grandes.", "Uma parte da página continua visível embaixo."], when: "Marcas com duas ou três cores fortes.", avoid: "Mais de três faixas, ou cores que não são da marca.", tech: "Três elementos com translateY e atrasos de cerca de 0,08 s. Só transform, então fica leve.", ask: `Crie um menu que desce em camadas de cor.
+- Três faixas saem do topo em sequência, com atraso de 0,08 s entre elas: [cor 1], [cor 2] e [cor do fundo do menu].
+- A última recebe os links em letras grandes: [lista]. Links menores ficam à esquerda.
+- O menu cobre cerca de 60% da tela no computador e a tela toda no celular.
+- Confira o contraste do texto com a última cor: no mínimo 4,5 para 1.
+- Com movimento reduzido, mostre só a última camada, sem deslizar.`, links: [{ label: "Ver o site", url: "https://www.jobyaviation.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Lateral", difficulty: "Média", title: "Menu por baixo da página", subtitle: "Right side drawer. Inversa", simple: "A página inteira desliza para a esquerda e mostra o menu que parecia estar guardado embaixo dela.", steps: ["O menu já está parado no lado direito, atrás da página.", "Ao abrir, a página anda para a esquerda e descobre o menu.", "Um pedaço da página continua à vista e serve para fechar.", "O link apontado muda de cor e ganha um pontinho."], when: "Sites com foto ou vídeo forte na primeira tela.", avoid: "Páginas com barra fixa ou mapa que não acompanham o movimento.", tech: "translateX em um elemento que envolve a página toda. Elementos fixos ficam fora dele, porque o transform muda a posição deles.", ask: `Crie um menu lateral que fica por baixo da página.
+- Ao abrir, a página desliza cerca de 50% para a esquerda em 0,6 s e revela o menu à direita.
+- Links: [lista], em letras grandes. O apontado usa a cor [destaque].
+- Clicar no pedaço visível da página fecha o menu.
+- No celular, a página desliza cerca de 85%.
+- Enquanto está aberto, a página atrás não rola e não recebe Tab.`, links: [{ label: "Ver o site", url: "https://inversa.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Embaixo", difficulty: "Média", title: "Barra de baixo que cresce", subtitle: "Bottom morphing navigation. Site não identificado", simple: "Uma barrinha fica presa embaixo da tela, perto do polegar. Ao tocar, ela cresce para cima e vira o menu.", steps: ["Fechada, é uma cápsula com a palavra Menu, no centro da parte de baixo.", "Ao abrir, a cápsula cresce para cima até virar um cartão.", "Dentro ficam os links, os contatos e o botão principal.", "O botão de fechar aparece no mesmo lugar em que a pessoa tocou."], when: "Páginas vistas quase sempre no celular, e páginas de aplicativo.", avoid: "Páginas que já têm botão de WhatsApp ou aviso de cookies embaixo. Um cobre o outro.", tech: "position: fixed embaixo, respeitando env(safe-area-inset-bottom). A abertura anima largura e grid-template-rows.", ask: `Crie uma barra de menu fixa embaixo da tela.
+- Fechada: uma cápsula centralizada com a palavra Menu, com pelo menos 48 px de altura.
+- Aberta: cresce para cima e vira um cartão com [lista de links], [contatos] e o botão [ação principal].
+- O botão de fechar fica no mesmo lugar do botão de abrir.
+- Respeite a área segura do iPhone e não cubra o aviso de cookies nem o rodapé.`, links: [{ label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Lateral", difficulty: "Baixa", title: "Gaveta com letra clássica", subtitle: "Serif side drawer. Brunello Cucinelli", simple: "Uma gaveta branca cresce do botão do menu, com links em letra serifada e bastante espaço em volta.", steps: ["O botão fica no canto superior esquerdo.", "A gaveta nasce dele e cresce para a direita e para baixo.", "Os links aparecem um a um, em letra serifada fina.", "O link apontado escurece e os outros ficam mais claros.", "A foto continua do lado, desfocada."], when: "Moda, hotelaria, clínicas de alto padrão e marcas discretas.", avoid: "Letra fina em cinza claro e tamanho pequeno. É elegante e ilegível.", tech: "clip-path ou scale com transform-origin no botão. Uma fonte serifada só nos links.", ask: `Crie um menu em gaveta com aparência de marca de luxo.
+- Uma gaveta branca cresce a partir do botão, no canto superior esquerdo, em 0,5 s.
+- Links em fonte serifada, entre 22 e 28 px, com bastante espaço: [lista].
+- Ao apontar um link, os outros ficam mais claros, sem passar do contraste mínimo de 4,5 para 1.
+- A página atrás fica desfocada. No celular, só escureça, porque o desfoque pesa.`, links: [{ label: "Ver o site", url: "https://www.brunellocucinelli.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Tela cheia", difficulty: "Alta", title: "Tela cheia na diagonal", subtitle: "Diagonal full screen. Exo Ape", simple: "A página inclina e escorrega para baixo, na diagonal, e o menu em tela cheia fica no lugar dela.", steps: ["Ao abrir, a página gira alguns graus enquanto desce.", "Atrás dela aparece um fundo escuro com uma foto e os links.", "A foto troca conforme o link apontado.", "Ao fechar, a página volta pelo mesmo caminho."], when: "Estúdios, fotógrafos, arquitetura e portfólios.", avoid: "Clínicas, lojas e páginas de anúncio. O efeito chama mais atenção que a oferta.", tech: "rotate de 5 a 8 graus com translateY no envoltório da página. Prefira a Web Animations API ou o GSAP se quiser interromper no meio.", ask: `Crie um menu em tela cheia com saída em diagonal.
+- Ao abrir, a página gira cerca de 7 graus e desce até sair da tela, em 0,9 s.
+- Atrás dela, fundo escuro com uma foto à esquerda e os links à direita: [lista].
+- A foto muda conforme o link apontado ou focado pelo teclado.
+- Ao fechar, a página volta pelo mesmo caminho. Clicar de novo no meio não pode travar.
+- Com movimento reduzido, troque tudo por um aparecer simples.`, links: [{ label: "Ver o site", url: "https://www.exoape.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Topo", difficulty: "Baixa", title: "Pílula que estica", subtitle: "Minimal top morph. Site não identificado", simple: "Uma pílula pequena no topo estica para baixo e vira a lista de links, sem cobrir a página.", steps: ["A pílula flutua no centro do topo, com o menu e um ou dois atalhos.", "Ao abrir, ela só cresce para baixo, na mesma largura.", "Os links ficam em grupos, com um título pequeno em cada um.", "O resto da página continua à vista."], when: "Páginas de software e páginas únicas com poucas seções.", avoid: "Texto miúdo dentro da pílula. Os links precisam de 44 px de altura no toque.", tech: "grid-template-rows de 0fr para 1fr. Não precisa de biblioteca. Veja o código pronto desta ficha.", ask: `Crie um menu em pílula que estica.
+- Fechado: uma pílula escura no centro do topo com o botão Menu e o atalho [contato].
+- Aberto: a mesma pílula cresce para baixo em 0,35 s e mostra os links em grupos: [lista].
+- Não escureça a página. Clicar fora ou apertar Esc fecha.
+- Use só HTML, CSS e poucas linhas de JavaScript.`, links: [{ label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Tela cheia", difficulty: "Alta", title: "Página que vira cartão", subtitle: "Page drop navigation. Realevate", simple: "A página encolhe e desce, como uma folha guardada. Em cima dela surgem cartões coloridos com as categorias.", steps: ["Ao abrir, a página diminui e desce até ficar só a pontinha à vista.", "Quatro cartões altos entram no espaço livre, cada um com cor e foto.", "O nome da categoria fica na vertical, em letras grandes.", "Clicar na pontinha da página fecha o menu."], when: "Imobiliárias, hotéis e lojas com três a cinco categorias bem claras.", avoid: "Muitas categorias, ou categorias sem foto boa.", tech: "scale e translateY no envoltório da página. Cartões em grid com entrada em sequência.", ask: `Crie um menu em que a página desce e vira um cartão.
+- Ao abrir, a página encolhe para cerca de 45% e desce até sobrar só o topo dela.
+- No espaço livre entram [quatro] cartões altos, um por categoria: [lista], cada um com cor e foto próprias.
+- No celular, os cartões viram faixas deitadas, uma embaixo da outra.
+- Clicar na página pequena fecha. Os nomes na vertical precisam continuar legíveis para leitores de tela.`, links: [{ label: "Ver o site", url: "https://realevate.agency/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] },
+        { num: "Topo", difficulty: "Baixa", title: "Menu que empurra a página", subtitle: "Push-down drawer. CoMinVi", simple: "O menu não cobre nada: ele abre espaço no topo e empurra a página inteira para baixo.", steps: ["Ao abrir, surge um espaço escuro entre a barra e a página.", "Os links entram nesse espaço, em três colunas.", "A página desce junto e continua visível.", "Fechou, tudo volta para o lugar."], when: "Empresas de serviço. É o mais fácil de entender dos dez.", avoid: "Listas longas. Se o menu passar de meia tela, a pessoa se perde.", tech: "grid-template-rows de 0fr para 1fr num bloco acima do conteúdo. Se a página for pesada, mova com transform.", ask: `Crie um menu que empurra a página para baixo.
+- O botão Menu abre um espaço entre a barra do topo e a página, em 0,45 s.
+- Os links ficam em três colunas: [lista]. No celular, em uma coluna.
+- Nada cobre o conteúdo: a página inteira desce junto.
+- Use só HTML, CSS e poucas linhas de JavaScript. Esc fecha.
+- Se a pessoa já rolou a página, a barra continua à vista e o menu abre a partir dela.`, links: [{ label: "Ver o site", url: "https://www.cominvi.com.mx/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhRTV57ATUN/", subtle: true }] }
+      ],
+      blocks: [
+        {
+          type: "callout",
+          title: "Antes de escolher",
+          items: [
+            "<strong>Tem até 5 links?</strong> No computador, deixe todos à vista. Menu escondido só vale quando faltar espaço ou quando ele fizer parte da identidade.",
+            "<strong>É página de anúncio?</strong> Use só a marca e o botão principal. Cada link é uma saída.",
+            "<strong>Já tem um efeito forte na página?</strong> Então escolha um menu simples. Um momento de impacto basta."
+          ]
+        },
+        {
+          type: "table",
+          title: "Qual menu escolher",
+          headers: ["Se você quer", "Use", "No celular", "Dificuldade"],
+          rows: [
+            ["Clareza, sem cobrir nada", "Menu que empurra a página", "Funciona igual, em uma coluna", "Baixa"],
+            ["Algo pequeno e moderno", "Pílula que estica", "Funciona igual", "Baixa"],
+            ["Elegância e calma", "Gaveta com letra clássica", "A gaveta ocupa quase a tela toda", "Baixa"],
+            ["Facilitar para o polegar", "Barra de baixo que cresce", "É onde ela mais ajuda", "Média"],
+            ["Mostrar as cores da marca", "Camadas de cor", "Cobre a tela toda", "Média"],
+            ["Destacar a foto de abertura", "Menu por baixo da página", "A página desliza quase inteira", "Média"],
+            ["Uma imagem junto dos links", "Cartão que desce do topo", "A foto some", "Média"],
+            ["Várias linhas de produto", "Menu em blocos que se transforma", "Vira uma lista simples", "Alta"],
+            ["Poucas categorias, com boas fotos", "Página que vira cartão", "Os cartões viram faixas", "Alta"],
+            ["Impacto de estúdio criativo", "Tela cheia na diagonal", "Troque por uma tela cheia comum", "Alta"]
+          ]
+        },
+        {
+          type: "list",
+          title: "O que todo menu precisa ter",
+          items: [
+            "A palavra “Menu” no botão, ou pelo menos um nome lido por leitores de tela. Só o ícone deixa gente em dúvida.",
+            "Fechar por três caminhos: o botão, a tecla Esc e um clique fora.",
+            "Links com 44 px de altura ou mais, para acertar com o dedo.",
+            "Abertura em até meio segundo. Fechar pode ser mais rápido ainda.",
+            "Fechado, o menu não pode receber a tecla Tab. O atributo inert resolve.",
+            "Uma versão sem deslizar para quem pede movimento reduzido no aparelho.",
+            "O botão principal do site continua visível, com o menu aberto ou fechado."
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Pedir um menu diferente sem perder o básico",
+          label: "Pedido de menu",
+          text: `Crie o menu do meu site no estilo “[nome do menu]”.
+Links: [lista]. Botão principal: [ação], sempre visível.
+Regras:
+- Botão com a palavra Menu, aria-expanded e aria-controls.
+- Fecha com o botão, com Esc e com clique fora. O foco volta para o botão.
+- Fechado, os links não recebem Tab (use inert).
+- Anime de preferência transform e opacity, em até 0,5 s. Respeite prefers-reduced-motion.
+- No celular (375 px), links com 44 px de altura ou mais e nada rolando para o lado.
+- Clicar várias vezes seguidas não pode travar a animação.
+Mostre primeiro só o menu, com uma página de exemplo atrás. Teste no computador e no celular antes de entregar.`
         }
       ]
     }

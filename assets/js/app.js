@@ -71,20 +71,20 @@ DATA.topics.forEach((t) => (t.cards || []).forEach((c) => {
 }));
 const itemsOf = (id) => [...ITEMS.values()].filter((i) => i.t.id === id);
 const PART = new Map(PAGE_PARTS.map((p) => [p.id, p]));
-const TOPIC_PART = { servicos: "servicos", portfolio: "portfolio", "como-funciona": "processo", hero: "hero", footer: "footer", imagem: "galeria" };
+const TOPIC_PART = { servicos: "servicos", portfolio: "portfolio", "como-funciona": "processo", hero: "hero", footer: "footer", imagem: "galeria", menus: "menu" };
 const partOf = (key) => PAGE_PARTS.find((p) => p.picks.includes(key))?.id || TOPIC_PART[key.split("/")[0]] || null;
 const isImpact = (it) => it.t.id === "efeitos" || /alta/i.test(it.c.difficulty || "");
 
 const NAV = [
   { label: "Início", to: "#/" }, { label: "Montar página", to: "#/montar" },
-  { label: "Seções", topics: ["essenciais", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer"] },
+  { label: "Seções", topics: ["essenciais", "menus", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer"] },
   { label: "Animações", topics: ["scroll", "transicoes", "texto", "microinteracoes", "efeitos"] },
   { label: "Bibliotecas", topics: ["bibliotecas", "premiados", "alternativas"] },
   { label: "Skills", topics: ["skills", "skills-instaladas", "video"] },
   { label: "Código", to: "#/codigo" },
   { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Economia de tokens", "#/t/economia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
 ];
-const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas" };
+const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
 const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
