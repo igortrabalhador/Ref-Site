@@ -79,12 +79,12 @@ const NAV = [
   { label: "Início", to: "#/" }, { label: "Montar página", to: "#/montar" },
   { label: "Seções", topics: ["essenciais", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer"] },
   { label: "Animações", topics: ["scroll", "transicoes", "texto", "microinteracoes", "efeitos"] },
-  { label: "Bibliotecas", topics: ["bibliotecas", "alternativas"] },
+  { label: "Bibliotecas", topics: ["bibliotecas", "premiados", "alternativas"] },
   { label: "Skills", topics: ["skills", "skills-instaladas", "video"] },
   { label: "Código", to: "#/codigo" },
-  { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
+  { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Economia de tokens", "#/t/economia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
 ];
-const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo" };
+const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
 const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
@@ -159,7 +159,13 @@ function projectPrompt(p) {
     "- No celular (375 px), troque efeitos de mouse por toque e simplifique o 3D.",
     "- Anime apenas transform, opacity e clip-path, e respeite prefers-reduced-motion.",
     "- Contraste mínimo de 4,5 para 1, tudo utilizável pelo teclado, imagens com alt e tamanho definido.",
-    "- No fim, teste em 375, 768 e 1440 px de largura e liste o que ficou pendente.");
+    "- No fim, teste em 375, 768 e 1440 px de largura e liste o que ficou pendente.",
+    "", "COMO TRABALHAR, PARA NÃO DESPERDIÇAR TOKENS",
+    "- Antes do código, mostre um plano curto com o que falta eu enviar e espere meu ok.",
+    "- Faça uma seção por vez, começando por cores, fontes, menu e primeira tela. Mostre e espere meu ok.",
+    "- Altere só o trecho necessário e não cole arquivos inteiros na resposta.",
+    "- Deixe as animações para depois que texto e fotos estiverem aprovados.",
+    "- Não pule testes para economizar.");
   return L.join("\n");
 }
 
@@ -402,7 +408,7 @@ VIEWS.build = (preset) => {
       ${p.extras.length ? `<h3 class="mini-head">Detalhes de acabamento</h3><div class="pill-row">${p.extras.map((k) => `<button type="button" class="chip" data-act="del-extra" data-v="${k}" aria-label="Remover ${esc(ITEMS.get(k).c.title)}">${esc(ITEMS.get(k).c.title)} ${icon("close", 11)}</button>`).join("")}</div>` : '<p class="hint">Para somar uma animação ou skill, abra a ficha dela e toque em “Adicionar ao projeto”.</p>'}</section>
     <section class="step"><h2>Visual</h2><div class="style-pick">${STYLES.map((s) => `<button type="button" class="style-opt ${p.style === s.id ? "active" : ""}" aria-pressed="${p.style === s.id}" data-act="style" data-v="${s.id}" data-k="style-${s.id}"><span class="dots">${s.c.slice(0, 3).map((c) => `<i style="background:${c}"></i>`).join("")}</span><b>${s.name}</b><small>${s.mood}</small></button>`).join("")}<button type="button" class="style-opt ${p.style === "marca" ? "active" : ""}" aria-pressed="${p.style === "marca"}" data-act="style" data-v="marca" data-k="style-marca"><b>Minha marca</b><small>Já tenho cores e fontes</small></button></div>${p.style === "marca" ? txt("tokens", "Cores e fontes da marca", "Exemplo: azul #0A2540, fonte Figtree") : ""}
       <div class="field"><label for="f-skill">Skill de direção visual</label><select id="f-skill" data-field="skill" data-k="skill">${skills.map((s) => `<option ${p.skill === s ? "selected" : ""}>${s}</option>`).join("")}<option value="" ${p.skill ? "" : "selected"}>Nenhuma</option></select></div></section>
-  </div><aside class="build-side" aria-label="Resultado"><div class="build-actions"><button type="button" class="btn-primary" data-act="copy-project">Copiar briefing</button><a class="chip" href="#/checklist">Abrir checklist</a></div><div id="warns" aria-live="polite">${warnBox()}</div><div class="page-map" role="group" aria-label="Prévia da ordem das seções" tabindex="0">${p.parts.map((s) => `<div data-demo><span>${PART.get(s.id).name}</span>${demo(ITEMS.get(s.pick).scene, PART.get(s.id).name)}</div>`).join("")}</div><div id="promptOut">${promptBox()}</div></aside></div>`;
+  </div><aside class="build-side" aria-label="Resultado"><div class="build-actions"><button type="button" class="btn-primary" data-act="copy-project">Copiar briefing</button><a class="chip" href="#/checklist">Abrir checklist</a></div><div id="warns" aria-live="polite">${warnBox()}</div><div class="page-map" role="group" aria-label="Prévia da ordem das seções" tabindex="0">${p.parts.map((s) => `<div data-demo><span>${PART.get(s.id).name}</span>${demo(ITEMS.get(s.pick).scene, PART.get(s.id).name)}</div>`).join("")}</div><div id="promptOut">${promptBox()}</div><p class="hint">O briefing já inclui regras para gastar menos tokens. Veja também os <a class="text-link" href="#/t/economia">15 hábitos de economia</a> e as <a class="text-link" href="#/t/premiados">páginas premiadas</a>.</p></aside></div>`;
 };
 
 /* ---------- Ficha completa ---------- */
@@ -411,7 +417,7 @@ const GLOSS_RE = GLOSSARY.map((g) => [g, new RegExp(`(^|[^a-z0-9])${norm(g[0]).r
 function openItem(it) {
   const { c, t, key } = it, sec = (l, b) => (b ? `<section class="drawer-section"><h3 class="drawer-label">${l}</h3>${b}</section>` : ""), para = (x) => (x ? `<p class="drawer-text">${esc(x)}</p>` : "");
   const text = norm([c.lead, c.howText, c.appears, c.when, c.tech, ...(c.steps || [])].join(" "));
-  const terms = GLOSS_RE.filter(([, re]) => re.test(text)).map(([g]) => g).slice(0, 6), snip = SNIPPETS.find((s) => s.ref === key), prompt = itemPrompt(it);
+  const terms = GLOSS_RE.filter(([g, re]) => re.test(text) && !(t.id === "economia" && g[0] === "Token")).map(([g]) => g).slice(0, 6), snip = SNIPPETS.find((s) => s.ref === key), prompt = itemPrompt(it);
   let coll = state.collection.includes(key) ? state.collection : itemsOf(t.id).map((i) => i.key);
   const at = coll.indexOf(key), prev = coll[at - 1], next = coll[at + 1], part = partOf(key);
   const related = (part ? PART.get(part).picks : itemsOf(t.id).map((i) => i.key)).filter((k) => k !== key).slice(0, 3);

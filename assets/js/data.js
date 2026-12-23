@@ -106,6 +106,8 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Hero", jump: "hero", what: "5 layouts e 7 aberturas com movimento", use: "Primeira dobra" },
             { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
             { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude em 5 passos", use: "Vídeo para a página e para redes" },
+            { label: "Economia de tokens", jump: "economia", what: "15 hábitos, tabelas e regras prontas para copiar", use: "Gastar menos com a IA em cada página" },
+            { label: "Páginas premiadas", jump: "premiados", what: "8 vencedores do Awwwards e 12 dicas de landing page", use: "Buscar ideias e saber o que não copiar" },
             { label: "Seções de footer", jump: "footer", what: "8 tratamentos de imagem no rodapé", use: "Fechar a página" },
             { label: "Seções de imagem", jump: "imagem", what: "7 padrões de imagem ligados à rolagem", use: "Galerias e transições de foto" },
             { label: "Animações de scroll", jump: "scroll", what: "7 padrões de scroll", use: "Ritmo e profundidade da página" },
@@ -2053,7 +2055,7 @@ Regras:
       origin: {
         fields: [
           ["Atualização", "21/12/2026"],
-          ["Nota sobre Ponytail", "A Ponytail está na conta, mas desativada. Ative nas configurações de skills antes de usar (ela também aparece na pirâmide de 40 skills, nível 5)."]
+          ["Nota sobre Ponytail", "A Ponytail aparece ativa na conta em dezembro de 2026. Peça a menor mudança que resolve, com “use a ponytail” (ela também aparece na pirâmide de 40 skills, nível 5)."]
         ]
       },
       blocks: [
@@ -2316,6 +2318,258 @@ Mostre a prévia antes da versão final.`, links: [{ label: "HyperFrames", url: 
             "Para usar o vídeo no site, exporte uma versão leve, sem som, com imagem de capa e botão de pausar.",
             "Depoimento de cliente só com autorização por escrito, e sem cortes que mudem o sentido."
           ]
+        }
+      ]
+    },
+    {
+      id: "economia",
+      num: "19",
+      short: "Economia de tokens",
+      title: "15 hábitos para gastar menos com a IA",
+      pages: "conteúdo novo",
+      count: "15",
+      desc: "O limite do seu plano é gasto em tokens, os pedacinhos de texto que a IA lê e escreve. Aqui estão os hábitos que mais economizam ao criar uma landing page, sem piorar o resultado. Quando há número, a fonte está na ficha.",
+      origin: {
+        fields: [
+          ["Pesquisa", "Dezembro de 2026, em guias oficiais do Claude e em textos de engenheiros conhecidos: Simon Willison, Addy Osmani e a equipe da HumanLayer."],
+          ["Como escrevi", "Resumo com palavras próprias, voltado para criar páginas. As fichas que vieram de um guia ou estudo trazem o link da fonte."],
+          ["Validade", "Comandos e limites mudam. Na dúvida, vale o guia oficial."]
+        ],
+        links: [
+          { label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" },
+          { label: "Sessões que rendem mais (Anthropic)", url: "https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions" },
+          { label: "Engenharia de contexto (Anthropic)", url: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" },
+          { label: "Skills, por Simon Willison", url: "https://simonwillison.net/2025/Oct/16/claude-skills/" },
+          { label: "Bom CLAUDE.md (HumanLayer)", url: "https://www.humanlayer.dev/blog/writing-a-good-claude-md" },
+          { label: "AGENTS.md, por Addy Osmani", url: "https://addyosmani.com/agents/15-agents-md/" }
+        ]
+      },
+      cards: [
+        { num: "Base", title: "O que é um token", simple: "É um pedacinho de palavra. A IA lê e escreve em pedacinhos, e cada um conta no seu limite.", steps: ["Tudo que entra conta: seu pedido, os arquivos lidos, as fotos e a conversa inteira até ali.", "Tudo que sai conta mais: escrever custa cerca de cinco vezes o que custa ler.", "A cada mensagem, a conversa toda é relida. Por isso a décima pergunta gasta mais que a primeira.", "O espaço onde tudo isso fica se chama contexto. Contexto cheio também piora a atenção da IA."], when: "Leia esta ficha primeiro. As outras 14 são consequência dela.", avoid: "Achar que economizar é escrever pedidos curtos. O pedido é a menor parte. O que pesa é o que a IA precisa ler e refazer.", ask: "Use /context e me explique, em português simples, o que está ocupando esta conversa e o que eu poderia tirar sem perder nada.", links: [{ label: "Guia da Anthropic", url: "https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions" }] },
+        { num: "Conversa", title: "Um assunto por conversa", simple: "Terminou a página? Abra outra conversa. Assunto velho é relido a cada mensagem nova.", steps: ["Um projeto, ou uma etapa grande dele, por conversa.", "Mudou de assunto: abra uma conversa nova ou digite /clear.", "É o mesmo assunto, mas ficou longo: digite /compact e diga o que guardar.", "Antes de trocar, peça um resumo do que foi decidido e salve num arquivo do projeto."], when: "Sempre. É o hábito mais simples e um dos que mais economizam.", avoid: "Usar a mesma conversa por dias para site, planilha e e-mail.", ask: "Vamos encerrar esta etapa. Escreva em DECISOES.md, em até 20 linhas: o que está pronto, o que foi decidido e por quê, o que falta e quais arquivos importam. Vou continuar numa conversa nova a partir desse arquivo.", links: [{ label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" }] },
+        { num: "Pedido", title: "Pedido com endereço", simple: "Diga o lugar exato da mudança. Pedido vago faz a IA abrir a casa toda para achar uma lâmpada.", steps: ["Diga onde: a página, a seção e, se souber, o arquivo.", "Diga o que está errado e como fica quando estiver certo.", "Diga o que não pode mudar.", "Junte de três a cinco ajustes da mesma seção num pedido só."], when: "Ajustes, correções e trocas de texto.", avoid: "“Melhore o site.” Serve para pedir ideias, mas não para pedir mudanças.", ask: `Na página [endereço], seção [nome], faça só isto:
+1. [mudança] e, quando estiver certo, deve ficar assim: [resultado].
+2. [mudança].
+Não mexa em [o que está bom]. Altere só o trecho necessário e não cole o arquivo inteiro na resposta.`, links: [{ label: "Boas práticas oficiais", url: "https://code.claude.com/docs/en/best-practices" }] },
+        { num: "Pedido", title: "Plano antes do código", simple: "Corrigir dez linhas de plano é barato. Refazer uma página pronta é caro.", steps: ["Peça que a IA faça perguntas até entender o projeto.", "Ela escreve um plano curto, com as seções, o texto de cada uma e o que falta.", "Você corrige o plano, que ainda é só texto.", "Salve como PLANO.md e abra uma conversa nova para construir, já com tudo decidido."], when: "Página nova, seção nova ou mudança grande.", avoid: "Pedir plano para trocar a cor de um botão. Tarefa pequena vai direto.", ask: "Quero criar [página] para [público]. Antes de escrever código, me faça perguntas, uma de cada vez, até ter o necessário. Depois escreva PLANO.md em até 40 linhas: objetivo, seções na ordem, o texto principal de cada uma, visual e o que ainda falta eu enviar. Espere meu ok.", links: [{ label: "Boas práticas oficiais", url: "https://code.claude.com/docs/en/best-practices" }] },
+        { num: "Construção", title: "Uma seção por vez", simple: "Faça, veja, aprove e siga. Erro achado cedo é erro barato.", steps: ["Comece pela base: cores, fontes, menu e rodapé.", "Depois a primeira tela, que define o estilo do resto.", "As outras seções seguem o que já foi aprovado.", "Deixe as animações para o fim, quando o texto e as fotos não mudam mais."], when: "Toda página com mais de três seções.", avoid: "Pedir a página inteira com todos os efeitos de uma vez e depois refazer metade.", ask: "Siga o PLANO.md. Faça agora só a seção [nome], usando as cores, fontes e espaços já definidos. Confira no celular e no computador, me mostre e espere meu ok antes da próxima.", links: [{ label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" }] },
+        { num: "Construção", title: "Reaproveitar o que já está pronto", simple: "Escrever é a parte cara. Entregue a peça pronta e peça só a adaptação.", steps: ["Escolha as partes no Montador e copie o briefing.", "Pegue o código em Código pronto e entregue junto com o pedido.", "Peça para adaptar cor, texto e tamanho, sem recriar.", "Guarde suas melhores seções numa pasta para o próximo site."], when: "Menu, perguntas, galeria, depoimentos, rodapé e efeitos que já existem aqui.", avoid: "Descrever um efeito em três parágrafos quando o código dele cabe em um clique.", ask: `Adapte o código abaixo para a minha página. Troque só cores, fontes, textos e tamanhos pelos que já usamos. Não reescreva a lógica nem acrescente biblioteca.
+
+[cole aqui o código copiado do Ref]` },
+        { num: "Escolha", title: "Modelo e esforço na medida", simple: "Tarefa simples pede modelo menor. Tarefa difícil pede o melhor. Escolha antes de começar.", steps: ["Trocar textos, cores e links: um modelo mais leve, como o Sonnet.", "Criar a página, decidir o visual ou achar um erro difícil: o Opus.", "Errou por não saber fazer: suba o modelo. Errou por pressa, sem ler ou testar: suba o esforço.", "Escolha no começo da conversa. Trocar no meio faz a IA reler tudo pelo preço cheio."], when: "No início de cada conversa.", avoid: "Usar o menor modelo na parte difícil. Três tentativas erradas custam mais que uma certa.", ask: "Vou fazer estas tarefas hoje: [lista]. Separe em simples e difíceis e sugira o modelo e o nível de esforço para cada grupo, com uma frase de motivo.", links: [{ label: "Modelo e esforço (Anthropic)", url: "https://claude.com/blog/claude-model-and-effort-level-in-claude-code" }] },
+        { num: "Skills", title: "Skill no lugar do textão", simple: "A skill fica fechada na estante. A IA lê só a etiqueta e abre o manual quando precisa.", steps: ["No começo da conversa, entram só o nome e a descrição de cada skill. Simon Willison calcula poucas dezenas de tokens por skill.", "O conteúdo completo só é lido quando a skill é usada. Dali em diante, fica na conversa.", "Por isso, cite uma skill por função. Cinco skills de design juntas gastam mais e dão ordens diferentes.", "Uma explicação que você repete todo mês merece virar skill."], when: "Instruções que você repete: jeito de escrever, revisão, publicação, estilo da marca.", avoid: "Pedir “use todas as skills de design”. Escolha uma de direção visual e uma de revisão.", ask: "Transforme em skill o processo que acabamos de fazer. Deixe o SKILL.md com menos de 500 linhas, só com o que você não descobriria sozinho, e ponha exemplos longos em arquivos separados. Na descrição, diga quando usar.", links: [{ label: "Skills, por Simon Willison", url: "https://simonwillison.net/2025/Oct/16/claude-skills/" }, { label: "Guia oficial de skills", url: "https://code.claude.com/docs/en/skills" }] },
+        { num: "Skills", title: "Memória curta do projeto", simple: "O arquivo CLAUDE.md é lido em toda conversa. Guarde nele só o que vale para tudo.", steps: ["Fique abaixo de 200 linhas. Menos é melhor.", "Escreva o que a IA não descobre sozinha: a ação principal, o tom, o que nunca mudar e como testar.", "Passo a passo longo vai para uma skill, que só abre na hora.", "Apague regras velhas a cada projeto."], when: "Um arquivo por projeto, criado no primeiro dia.", avoid: "Descrever a lista de pastas e arquivos. A IA já enxerga. Um estudo de 2026 mediu mais de 20% de custo extra com arquivos de contexto, sem melhora geral no resultado.", ask: "Leia o CLAUDE.md deste projeto e sugira cortes: o que você descobriria sozinho, o que está repetido ou velho e o que deveria virar skill. Mostre a lista e espere meu ok antes de apagar.", links: [{ label: "Guia oficial de memória", url: "https://code.claude.com/docs/en/memory" }, { label: "Estudo sobre AGENTS.md", url: "https://arxiv.org/abs/2602.11988" }] },
+        { num: "Imagem", title: "Foto recortada", simple: "Imagem também gasta. Mande só o pedaço que importa.", steps: ["A conta é por tamanho: cada quadradinho de 28 por 28 pontos vale um token.", "Uma tela de 1440 por 900 gasta até cerca de 1.700 tokens, conforme o modelo.", "O recorte de 700 por 420 da mesma tela gasta 375, e a IA enxerga melhor o detalhe.", "A foto continua na conversa e volta a contar nas próximas mensagens."], when: "Mostrar um erro, um espaço torto ou uma referência.", avoid: "Mandar dez fotos da página inteira para falar de um botão.", ask: "Na imagem anexa, olhe só [o botão, o título, o espaço]. O problema é [descrição]. Corrija e confira com uma foto apenas dessa área.", links: [{ label: "Como imagens são contadas", url: "https://platform.claude.com/docs/en/build-with-claude/vision" }] },
+        { num: "Escolha", title: "Só os conectores do dia", simple: "Cada conector ligado ocupa um pouco da conversa, mesmo parado.", steps: ["Veja quais conectores estão ligados: agenda, e-mail, desenho, banco.", "Desligue os que não servem para o site de hoje.", "Digite /context para ver quanto cada um ocupa.", "Quando existir um programa de linha de comando para a mesma tarefa, como o do GitHub, ele costuma ser mais leve."], when: "No começo de um projeto de site.", avoid: "Desligar algo que você vai usar dali a pouco. Mudar no meio da conversa também tem custo.", ask: "Use /context e liste os conectores e ferramentas que ocupam espaço nesta conversa. Diga quais não servem para criar esta landing page. Não desligue nada, só me mostre.", links: [{ label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" }] },
+        { num: "Escolha", title: "Ajudante só para busca grande", simple: "O subagente lê a pilha toda e traz um bilhete. Ótimo para pilha, desperdício para uma folha.", steps: ["Ele trabalha numa conversa separada, então a leitura não enche a sua.", "Você recebe só o resumo.", "Mas ele gasta do mesmo limite, e começa sem saber o que você já explicou.", "Para tarefas simples, peça um modelo menor para ele."], when: "Pesquisar muitos sites, ler relatórios longos ou revisar a página com olhos novos.", avoid: "Vários agentes em equipe para uma página simples. O guia oficial fala em cerca de 7 vezes mais tokens em equipes de agentes.", ask: "Use um único subagente, com um modelo mais leve, para [pesquisa ou leitura longa]. Quero de volta só um resumo de até 15 linhas, com os links.", links: [{ label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" }] },
+        { num: "Conversa", title: "Parar cedo e voltar", simple: "Foi para o lado errado? Pare na hora. Consertar por cima acumula erro e gasto.", steps: ["Viu que não era aquilo: aperte Esc ou o botão de parar.", "No terminal, /rewind volta a conversa e os arquivos para antes do erro.", "Refaça o pedido com o que faltou dizer.", "Errou duas vezes a mesma coisa: abra uma conversa nova com um pedido melhor."], when: "Assim que perceber o desvio, sem esperar terminar.", avoid: "Mandar “não, não era isso” cinco vezes. As tentativas erradas continuam sendo relidas.", ask: "Pare. O que você fez não é o que eu queria. Desfaça só a última mudança. Depois me diga, em até 5 linhas, o que entendeu do pedido abaixo e espere meu ok: [pedido refeito].", links: [{ label: "Guia da Anthropic", url: "https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions" }] },
+        { num: "Conversa", title: "Pausa sem desperdício", simple: "A IA guarda a conversa numa memória rápida e barata, que vence depois de um tempo parada.", steps: ["Reler o que está nessa memória custa um décimo do preço normal. O nome técnico é cache.", "Nos planos por assinatura, ela dura cerca de uma hora sem uso.", "Vai almoçar? Digite /compact antes, enquanto ainda está barato resumir.", "Voltou no dia seguinte? Comece uma conversa nova a partir do seu arquivo de decisões."], when: "Antes de pausas longas, em conversas grandes.", avoid: "Voltar a uma conversa enorme de ontem para fazer uma pergunta pequena.", ask: "/compact Guarde: decisões de visual, textos aprovados, arquivos alterados e o que falta fazer. Pode descartar tentativas antigas e resultados de testes.", links: [{ label: "Guia da Anthropic", url: "https://claude.com/blog/maximizing-the-value-of-your-claude-code-sessions" }] },
+        { num: "Medir", title: "Medir antes de cortar", simple: "Veja para onde foi o gasto. Quase sempre é uma coisa só.", steps: ["No aplicativo, clique no medidor perto da caixa de mensagem para ver a conversa e o limite do plano.", "Digite /context para ver o que ocupa a conversa atual.", "No terminal, /usage mostra o gasto por skill, conector e subagente, com sugestões.", "Corrija o maior primeiro e meça de novo na semana seguinte."], when: "Uma vez por semana, ou quando o limite acabar cedo.", avoid: "Cortar testes e explicações no escuro. Costuma ser a parte barata e a que evita retrabalho.", ask: "Use a skill explain-usage e me mostre para onde foram os tokens desta conversa. Depois sugira só as duas mudanças que mais economizariam.", links: [{ label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" }] }
+      ],
+      blocks: [
+        {
+          type: "recipes",
+          title: "Uma landing page econômica, da ideia ao ar",
+          items: [
+            { title: "1. Briefing, neste site", text: "Monte a página no Montador e copie o briefing. Decidir aqui não gasta nenhum token." },
+            { title: "2. Plano, primeira conversa", text: "Cole o briefing, responda às perguntas e aprove o PLANO.md. Separe textos e fotos reais agora." },
+            { title: "3. Base e primeira tela, segunda conversa", text: "Cores, fontes, menu, rodapé e hero. É aqui que vale o melhor modelo." },
+            { title: "4. As outras seções, uma por vez", text: "Entregue o código pronto do Ref quando existir. Ficou longo? Resuma e siga numa conversa nova." },
+            { title: "5. Movimento", text: "Só depois do texto fechado. Um efeito de impacto e pequenos detalhes bastam." },
+            { title: "6. Revisão, conversa nova", text: "Sem o histórico, a IA olha a página como visitante. Peça uma lista de problemas, escolha os que importam e publique." }
+          ]
+        },
+        {
+          type: "table",
+          title: "Gasta muito, gasta pouco",
+          headers: ["Situação", "Gasta muito", "Gasta pouco"],
+          rows: [
+            ["Pedir ajuste", "“Melhore a página”", "“Na seção de preços, aumente o título e alinhe os botões”"],
+            ["Referência visual", "Dez fotos de tela inteira", "Um recorte e o nome do padrão no Ref"],
+            ["Efeito", "Descrever e deixar a IA inventar", "Colar o código pronto e pedir a adaptação"],
+            ["Skills", "Cinco de design ao mesmo tempo", "Uma de direção e uma de revisão"],
+            ["Correção", "Cinco mensagens de “não era isso”", "Parar, voltar e refazer o pedido"],
+            ["Resposta", "O arquivo inteiro colado de novo", "Só o trecho mudado e uma explicação clara"],
+            ["Histórico", "Uma conversa por mês", "Uma conversa por etapa"]
+          ]
+        },
+        {
+          type: "table",
+          title: "Skills que ajudam a economizar",
+          note: "Skill também ocupa espaço quando é usada. Chame uma por vez, na etapa certa.",
+          headers: ["Skill", "Como economiza", "Quando chamar"],
+          rows: [
+            ["ponytail", "Pede a menor mudança que resolve e uma resposta que se lê de uma vez", "Código, correções e ajustes. Tem os níveis lite, full e ultra"],
+            ["superpowers", "Planeja antes de construir, o que evita refazer", "Projetos grandes. Em ajuste pequeno, o método pesa mais que a tarefa"],
+            ["Playwright CLI", "Testa a página por linha de comando, com menos texto de volta", "Conferir formulário, celular e links"],
+            ["impeccable ou Hallmark", "Resolve a direção visual de uma vez, com menos idas e vindas", "Início do visual. Use só uma das duas"],
+            ["explain-usage", "Mostra para onde foram os tokens da conversa", "Quando o limite acabar cedo"],
+            ["skill-creator", "Transforma um processo repetido em skill", "Depois do segundo projeto igual"]
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Regras de economia para colar no começo do projeto",
+          label: "Regras de economia",
+          text: `Trabalhe assim neste projeto:
+- Antes de mudança grande, mostre um plano curto e espere meu ok. Ajuste pequeno, faça direto.
+- Faça uma seção por vez e altere só o trecho necessário.
+- Procure antes de abrir. Em arquivo grande, leia só a parte que importa.
+- Não cole o arquivo inteiro na resposta. Diga o que mudou, onde e por quê, em português simples.
+- Use só a skill que eu citar. Se outra ajudaria, sugira o nome em uma linha.
+- Não crie subagentes para tarefa pequena.
+- Ao testar, mostre só os erros. Fotografe apenas a área alterada.
+- Não pule testes nem corte o que eu pedi para economizar. Qualidade vem primeiro.`
+        },
+        {
+          type: "prompt",
+          title: "Modelo curto de CLAUDE.md para uma landing page",
+          label: "CLAUDE.md",
+          text: `# [Nome do projeto]
+Landing page de [marca] para [público]. Ação principal: [agendar, comprar, chamar no WhatsApp].
+
+## O que não dá para descobrir lendo o código
+- Tom de voz: [três palavras]. Trate o leitor por você.
+- Preços, prazos e depoimentos só os de [arquivo ou pasta]. Faltou dado, deixe [entre colchetes].
+- Não mude: [logo, telefone, texto legal].
+
+## Como conferir
+- Abrir em 375 e 1440 px de largura. Nada rola para o lado.
+- Botões e formulário funcionam por toque e por teclado.
+
+## Jeito de trabalhar
+- Uma seção por vez. Altere só o trecho pedido.
+- As decisões ficam em DECISOES.md.`
+        },
+        {
+          type: "callout",
+          title: "Onde não vale economizar",
+          items: [
+            "Nos testes de celular, formulário e links. Um erro no ar custa mais que qualquer token.",
+            "No briefing. Meia hora respondendo perguntas evita refazer a página.",
+            "Na explicação que você precisa para decidir.",
+            "Na revisão final, feita numa conversa nova.",
+            "No modelo da parte mais difícil: visual da primeira tela e erros teimosos."
+          ]
+        }
+      ]
+    },
+    {
+      id: "premiados",
+      num: "20",
+      short: "Páginas premiadas",
+      title: "8 sites premiados e o que copiar de cada um",
+      pages: "conteúdo novo",
+      count: "8",
+      desc: "Oito vencedores do prêmio Site do Dia do Awwwards em dezembro de 2026. Para cada um, uma ideia que serve para página de verdade, como fazer e o que deixar de fora.",
+      origin: {
+        fields: [
+          ["Prêmio", "Site do Dia, Awwwards, de 3 a 22 de dezembro de 2026"],
+          ["Como li", "Abri cada site em 23 de dezembro de 2026. Em Loopsii e premotio, a animação de abertura não terminou aqui, então analisei a ordem das seções e os títulos."],
+          ["Direitos", "As ilustrações são desenhos do Ref, não prints. Os sites pertencem aos seus autores e podem mudar."]
+        ],
+        links: [
+          { label: "Sites do Dia", url: "https://www.awwwards.com/websites/sites_of_the_day/" },
+          { label: "Landing pages no Awwwards", url: "https://www.awwwards.com/websites/landing-page/" },
+          { label: "Medidas de velocidade do Google", url: "https://web.dev/articles/vitals" }
+        ]
+      },
+      cards: [
+        { num: "Hero", title: "Pessoa com o produto em volta", subtitle: "Autopilot, por OFF+BRAND. 21 dez 2026", simple: "Um rosto no centro e telas do produto flutuando ao redor. Em um olhar, você entende para quem é e o que faz.", steps: ["Fundo escuro e uma pessoa em destaque, com luz de lado.", "Pedaços reais do produto giram em volta dela.", "Nome da marca enorme embaixo, com o botão ao lado.", "Na cena seguinte, a mesma pessoa usa o produto no celular."], when: "Aplicativo, curso, consultoria ou serviço digital, que não têm um objeto para fotografar.", avoid: "Telas inventadas sem aviso. O Autopilot avisa no topo que as imagens são ilustrativas.", tech: "Foto recortada em WebP, telas em camadas com transform 3D e parallax leve. O título é texto e aparece antes da foto.", ask: `Crie um hero com uma pessoa no centro e de quatro a seis telas do produto em volta.
+- Título e botão são texto e aparecem primeiro. A foto entra depois, sem empurrar nada.
+- As telas são recortes reais de [produto]. Se forem de exemplo, inclua o aviso “imagens ilustrativas”.
+- No computador, as telas se movem de leve com o mouse. No celular, ficam paradas, no máximo três.
+- Botão principal: [ação], fixo no topo ao rolar.`, links: [{ label: "Ver o site", url: "https://launch.joinautopilot.com/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/autopilot" }] },
+        { num: "Estrutura", title: "Funções na ordem da vida do cliente", subtitle: "Loopsii, por Stas Bondar. 22 dez 2026", simple: "Em vez de uma lista solta de funções, a página acompanha o dia do cliente, do começo ao fim.", steps: ["Primeiro o problema: por que isso existe.", "Depois o custo do jeito atual, com várias ferramentas pagas.", "As funções aparecem por etapa: começar o projeto, tocar, entregar e receber, planejar o próximo.", "No fim: opiniões, um plano só, o que ainda vem e dúvidas.", "O mesmo botão, com o mesmo nome, em todas as partes."], when: "Produto ou serviço com muitas funções ou muitas etapas.", avoid: "Copiar a tela de abertura com contagem até 100%. Quem veio de um anúncio não espera.", tech: "Seções com título fixo e cartões empilhados. Combina com as fichas de Como funciona.", ask: `Organize a página pela jornada do cliente, não pela lista de funções.
+1. O problema, com as palavras do cliente.
+2. Quanto custa continuar como está, só com dados reais.
+3. Funções em três ou quatro etapas: [antes], [durante], [entrega], [depois].
+4. Opiniões reais, preço, dúvidas e chamada final.
+Use o mesmo botão em toda a página: [ação].`, links: [{ label: "Ver o site", url: "https://loopsii.com/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/loopsii" }] },
+        { num: "Prova", title: "Comparar com o jeito antigo", subtitle: "Dwell, por Uncommon Design Group. 19 dez 2026", simple: "A oferta é nova e difícil de entender? Coloque ao lado do que todo mundo já conhece.", steps: ["A abertura mostra um sonho: paisagem, frase curta e um vídeo no meio.", "Uma pergunta sozinha na tela prepara a virada.", "Depois vem a explicação em um parágrafo, com o botão “como funciona”.", "Uma seção compara com a compra tradicional.", "Uma barra fixa oferece dois caminhos: tirar dúvida ou se cadastrar."], when: "Ideia nova, serviço pouco conhecido ou preço diferente do comum.", avoid: "Comparar com um concorrente pelo nome, ou só nos pontos em que você ganha.", tech: "Tabela de duas colunas no computador e cartões no celular. Barra fixa com dois botões, sem cobrir o conteúdo.", ask: `Crie uma seção que compara [minha oferta] com [o jeito tradicional].
+- De quatro a seis linhas, com o que o cliente mais pergunta: preço, prazo, risco, esforço.
+- Inclua um ponto em que o jeito tradicional é melhor. Isso dá confiança.
+- No celular, cada linha vira um cartão.
+- Embaixo, dois botões: [tirar dúvida] e [ação principal].`, links: [{ label: "Ver o site", url: "https://dwell.au/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/dwell-a-new-way-home" }] },
+        { num: "Portfólio", title: "Foto real com ficha técnica", subtitle: "PDA, por Thomas Monavon. 5 dez 2026", simple: "A foto ocupa tudo e o texto diz só o que importa: onde, o quê e quanto.", steps: ["Foto do trabalho na tela inteira, com o nome da empresa espalhado por cima.", "Uma frase resume a promessa.", "Cada projeto traz uma linha: endereço, tipo e cidade.", "As novidades mostram um dado concreto, como a área reformada.", "Os serviços são só palavras grandes, sem ícones."], when: "Arquitetura, reforma, eventos, clínicas, restaurantes e tudo que se prova por foto.", avoid: "Foto de banco de imagem. Aqui a foto é a prova.", tech: "Imagem em AVIF ou WebP com tamanho definido, texto em HTML por cima e contraste conferido na área mais clara da foto.", ask: `Crie uma seção de projetos em que a foto manda.
+- Uma foto grande por projeto, sem moldura.
+- Abaixo, uma linha: [local], [tipo de trabalho], [medida ou prazo real].
+- Nada de texto sobre a foto se o contraste ficar abaixo de 4,5 para 1.
+- No fim, um botão: [falar sobre um projeto].`, links: [{ label: "Ver o site", url: "https://pda.archi/en" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/pda-architecture" }] },
+        { num: "Texto", title: "Título em dois tons", subtitle: "Baseline Studio. 20 dez 2026", simple: "A mesma frase em duas forças: o problema em cinza, a virada em preto. O olho pula para a parte forte.", steps: ["Escreva o problema na primeira metade e a virada na segunda.", "Deixe a primeira metade mais apagada e a segunda na cor cheia.", "Ao lado, um texto pequeno e dois botões: marcar conversa ou mandar mensagem.", "Ao rolar, o fundo passa de claro a escuro e marca a mudança de assunto."], when: "Consultorias, agências e serviços que resolvem uma dor conhecida.", avoid: "Cinza tão claro que não dá para ler. A parte apagada também precisa de contraste.", tech: "Um h1 só, com span para a parte apagada. Contraste mínimo de 3 para 1 em título grande.", ask: `Escreva cinco opções de título em duas partes para [serviço] e [público].
+- Parte 1: o problema, como o cliente falaria.
+- Parte 2: como fica depois. Sem exagero e sem promessa que eu não possa provar.
+Depois monte o hero com a parte 1 mais apagada, contraste mínimo de 3 para 1, e a parte 2 na cor cheia. Ao lado, dois botões: [conversar] e [mandar mensagem].`, links: [{ label: "Ver o site", url: "https://www.baseline.agency/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/baseline-studio" }] },
+        { num: "Texto", title: "Uma frase do tamanho da tela", subtitle: "Kiss Branding, por Beaucoup. 3 dez 2026", simple: "A frase é a imagem. Três ou quatro palavras ocupam tudo, sobre um fundo de cor em movimento.", steps: ["Escolha a frase que a pessoa vai lembrar.", "Deixe que ela passe das bordas e ande de leve para o lado.", "Atrás, manchas de cor borradas, que mudam devagar.", "Nada mais compete com ela nessa tela."], when: "Marcas com nome forte e pouca foto boa.", avoid: "Deixar só a frase. Quem chega precisa saber o que você faz sem rolar muito. Inclua uma linha e um botão.", tech: "Tipografia com clamp(), translateX no movimento e gradiente borrado em CSS. Pausa com prefers-reduced-motion.", ask: `Crie uma primeira tela em que a frase “[frase curta]” ocupa a largura toda e passa das bordas.
+- Movimento lateral lento, com versão parada para quem reduz movimento.
+- Fundo com duas ou três cores da marca, borradas.
+- Embaixo, uma linha que explica o que fazemos e o botão [ação], visíveis sem rolar em 375 px.`, links: [{ label: "Ver o site", url: "https://kissbranding.co.uk/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/kiss-branding" }] },
+        { num: "Conversão", title: "Dúvidas que vencem a objeção", subtitle: "The Content Architecture, por Edoardo Lunardi. 15 dez 2026", simple: "As perguntas são as que travam a compra, inclusive a mais incômoda: “isso é mesmo para mim?”.", steps: ["Logo no começo, um título diz quanto tempo o problema toma do cliente.", "Os recursos são numerados, fáceis de citar numa conversa.", "Trabalhos reais aparecem antes do preço.", "As dúvidas vêm logo depois do preço, onde a pessoa hesita.", "Elas respondem “por que não uso um grátis?” e “fico preso a isso?”."], when: "Qualquer oferta com preço na página.", avoid: "Perguntas de enfeite, como “seus produtos têm qualidade?”.", tech: "details e summary do HTML. Veja a ficha Perguntas em sanfona, em Essenciais.", ask: `Escreva as dúvidas da página de [produto ou serviço] para quem está quase comprando.
+Quero de seis a oito perguntas, nesta ordem: para quem não serve, por que não usar algo grátis, o que está incluído, prazo, e se eu quiser parar, preço extra.
+Responda em até três frases, com honestidade. O que você não souber, deixe [entre colchetes] para eu completar.`, links: [{ label: "Ver o site", url: "https://www.contentarchitecture.dev/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/the-content-architecture" }] },
+        { num: "Conversão", title: "Testar antes de pedir o e-mail", subtitle: "premotio, por Emotion Agency. 7 dez 2026", simple: "A pessoa experimenta primeiro e se cadastra depois, quando já quer guardar o que fez.", steps: ["O primeiro passo é usar, sem cadastro.", "O segundo é criar conta grátis para salvar.", "O terceiro é pagar para tirar os limites.", "O nome de cada plano diz o que a pessoa ganha.", "Perto do preço, a regra de reembolso em uma linha."], when: "Ferramentas, simuladores, orçamentos e diagnósticos. Em serviços, vale mostrar o preço estimado antes do contato.", avoid: "Pedir telefone para liberar um resultado sem avisar no começo.", tech: "Resultado calculado no navegador e formulário só depois. Veja a ficha Formulário em etapas, em Essenciais.", ask: `Crie um [simulador, orçamento ou teste] que funciona sem cadastro.
+1. De três a cinco perguntas simples.
+2. O resultado aparece na hora, na mesma página.
+3. Só então ofereça: [receber por e-mail ou falar com a equipe].
+Diga como o resultado foi calculado e peça apenas os dados necessários.`, links: [{ label: "Ver o site", url: "https://premotio.com/" }, { label: "No Awwwards", url: "https://www.awwwards.com/sites/premotio" }] }
+      ],
+      blocks: [
+        {
+          type: "list",
+          title: "12 dicas para a sua próxima landing page",
+          numbered: true,
+          items: [
+            "Uma página, um público, uma ação. Se há dois públicos, faça duas páginas.",
+            "O título responde: o que é, para quem e o que melhora. Teste com alguém de fora em cinco segundos.",
+            "O anúncio e a página usam as mesmas palavras. Quem clicou precisa reconhecer que chegou certo.",
+            "O botão principal aparece sem rolar, com o mesmo nome do começo ao fim.",
+            "Mostre o produto ou o trabalho real na primeira tela.",
+            "Coloque prova perto de cada promessa, não só numa seção de depoimentos.",
+            "Escreva o texto antes do visual. Visual bonito não salva mensagem confusa.",
+            "Fale de preço, ou explique como ele é calculado.",
+            "Responda à maior objeção logo depois do preço.",
+            "Peça no formulário só o que você vai usar no primeiro contato.",
+            "Meta de velocidade: o conteúdo principal na tela em até 2,5 segundos, medida do próprio Google.",
+            "Um momento de impacto por página. Se tudo se mexe, nada chama atenção."
+          ]
+        },
+        {
+          type: "table",
+          title: "O que fica bonito no prêmio e atrapalha na venda",
+          note: "Vencer um prêmio e vender são objetivos diferentes. Alguns desses sites são a vitrine do próprio estúdio.",
+          headers: ["O que vi", "Por que atrapalha", "Troque por"],
+          rows: [
+            ["Tela de abertura com contagem até 100%", "A pessoa do anúncio vai embora antes de ler", "Título e botão na hora. A foto e o efeito chegam depois"],
+            ["Título com letras animadas uma a uma", "Leitores de tela podem ler letra por letra", "Animar por palavra e manter a frase inteira para leitura"],
+            ["Cena 3D na página toda", "Pesa no celular e trava aparelho simples", "Um vídeo curto e leve, ou uma foto"],
+            ["Rolagem presa em cada cena", "Cansa quem procura o preço", "Uma cena presa no máximo, com menu sempre à vista"],
+            ["Aviso de cookies grande por cima de tudo", "Esconde a promessa na chegada", "Faixa pequena, com recusar tão fácil quanto aceitar"]
+          ]
+        },
+        {
+          type: "list",
+          title: "Como garimpar no Awwwards em 10 minutos",
+          numbered: true,
+          items: [
+            "Abra Sites do Dia ou busque por “landing page”. Os links estão em “De onde veio esta referência”.",
+            "Procure o seu setor primeiro. Depois, um setor bem diferente.",
+            "Escolha três sites e anote uma coisa só de cada: a primeira tela, a ordem das seções ou um movimento.",
+            "Abra no celular. Se ali não funciona, a ideia não serve para venda.",
+            "Descubra o nome do efeito aqui no Ref e use a ficha. É mais barato que descrever com foto.",
+            "Leve a ideia, nunca o texto, as fotos ou a identidade."
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Estudar um site premiado sem copiar",
+          label: "Pedido de estudo",
+          text: `Abra [endereço do site] no navegador e estude como referência. Não copie texto, fotos nem identidade.
+Responda em até 25 linhas:
+1. O que a primeira tela comunica em cinco segundos.
+2. A ordem das seções e o papel de cada uma.
+3. Uma ideia que serviria para [minha página] e como adaptar.
+4. O que deixaria a página lenta ou confusa no celular.
+Use no máximo duas fotos de tela. Não escreva código ainda.`
         }
       ]
     }

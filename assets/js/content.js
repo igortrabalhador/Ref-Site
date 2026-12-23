@@ -213,6 +213,7 @@ const TOPIC_TIPS = {
   skills: ["Manuais que ensinam a IA a fazer uma tarefa bem feita.", "hallmark"], "skills-instaladas": ["O que já está pronto para usar na sua conta. Basta citar o nome.", "antislop"],
   essenciais: ["As partes que quase toda landing page precisa, do menu ao contato.", "hero-dividido"],
   alternativas: ["Programas de código aberto no lugar de assinaturas, com as condições de cada um.", "openwhispr"], video: ["Grave, peça e aprove. O Claude corta, monta e aprende o seu estilo.", "preparar-as-pastas-e-as-ferramentas"],
+  economia: ["Faça mais páginas com o mesmo limite, sem piorar o resultado.", "o-que-e-um-token"], premiados: ["Uma ideia útil de cada vencedor do Awwwards, e o que não vale copiar.", "pessoa-com-o-produto-em-volta"],
 };
 
 /* ---------- Tópico novo: blocos essenciais ---------- */
@@ -423,12 +424,16 @@ const GLOSSARY = [
   ["Prompt", "IA", "O pedido que você escreve para a IA.", "g/prompt"],
   ["MCP", "IA", "Um conector que deixa a IA usar outro programa, como o Figma.", "skills/figma-mcp"],
   ["Agente", "IA", "Uma IA que executa tarefas em sequência, sem você pedir cada passo.", "skills/orca"],
+  ["Token de IA", "IA", "Pedacinho de palavra que a IA lê ou escreve. É a unidade que conta no limite do plano.", "economia/o-que-e-um-token"],
+  ["Contexto", "IA", "Tudo que a IA tem diante dela na conversa: pedidos, arquivos, fotos e respostas. Quanto mais cheio, mais gasta.", "economia/um-assunto-por-conversa"],
+  ["Cache", "IA", "Memória rápida e mais barata. Evita reler a conversa pelo preço cheio, mas vence depois de um tempo parada.", "economia/pausa-sem-desperdicio"],
+  ["Subagente", "IA", "Um ajudante que a IA chama para uma tarefa separada. Ele trabalha em outra conversa e devolve o resumo.", "economia/ajudante-so-para-busca-grande"],
   ["Slop", "IA", "Apelido para o visual ou o texto genérico que a IA faz quando ninguém dá direção.", "skills/unslop"],
 ];
 
 /* ---------- Checklist ---------- */
 const CHECKLIST = [
-  { name: "Antes de desenhar", scene: "g/plano", items: [["Sei qual é a única ação que quero do visitante", "Se são duas, escolha a principal."], ["Sei quem é o visitante e de onde ele vem", "Anúncio, Google e Instagram trazem pessoas em momentos diferentes."], ["Separei textos, fotos e depoimentos reais", "Peça autorização de uso por escrito."], ["Escolhi um estilo: cores e fontes", "Veja a página Estilos."], ["Montei o briefing", "Use o Montador deste site."]] },
+  { name: "Antes de desenhar", scene: "g/plano", items: [["Sei qual é a única ação que quero do visitante", "Se são duas, escolha a principal."], ["Sei quem é o visitante e de onde ele vem", "Anúncio, Google e Instagram trazem pessoas em momentos diferentes."], ["Separei textos, fotos e depoimentos reais", "Peça autorização de uso por escrito."], ["Escolhi um estilo: cores e fontes", "Veja a página Estilos."], ["Montei o briefing", "Use o Montador deste site."], ["Abri uma conversa nova só para esta página", "Assunto antigo é relido a cada mensagem e gasta o seu limite."]] },
   { name: "Texto", scene: "skills/humanizer", items: [["O título diz o benefício em uma frase", "Leia em voz alta para alguém de fora."], ["Todo botão diz o que acontece", "“Agendar visita” é melhor que “Saiba mais”."], ["Nenhum número ou depoimento inventado", ""], ["Revisei ortografia, telefone e endereço", ""]] },
   { name: "Visual", scene: "g/critica", items: [["No máximo duas famílias de fonte", ""], ["Uma cor de destaque, usada só no que é clicável ou urgente", ""], ["No máximo dois efeitos de impacto na página", ""], ["As imagens são minhas ou têm licença", ""]] },
   { name: "Celular", scene: "g/responsivo", items: [["Testei em 375 px de largura", "Nada pode rolar para o lado."], ["Botões têm pelo menos 44 px de altura", ""], ["O que dependia do mouse funciona por toque", ""], ["Testei num aparelho de verdade", "O simulador não mostra tudo."]] },
