@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Demonstração de código</title>
+<style>html{background:#0d0d0d}</style>
+</head>
+<body>
+<script>
+/* Página isolada: recebe do site um código pronto e o executa. Só aceita mensagem de quem a abriu, e só dentro de um quadro isolado. */
+if (self.origin === "null" && parent !== self) addEventListener("message", (e) => {
+  if (e.source !== parent) return;
+  document.open(); document.write(e.data); document.close();
+}, { once: true });
+</script>
+</body>
+</html>

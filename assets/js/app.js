@@ -86,8 +86,9 @@ const NAV = [
 const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
-let favs = store.get("favs", []).filter((k) => ITEMS.has(k));
-let checks = store.get("checks", []);
+const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
+let favs = storedList("favs").filter((k) => ITEMS.has(k));
+let checks = storedList("checks");
 
 /* ---------- Projeto ---------- */
 function presetProject(id, keep = {}) {
@@ -97,7 +98,7 @@ function presetProject(id, keep = {}) {
 let project = store.get("project", null);
 const validProject = (p) => p && Array.isArray(p.parts) && Array.isArray(p.extras);
 if (validProject(project)) {
-  project.parts = project.parts.filter((s) => PART.has(s.id) && ITEMS.has(s.pick));
+  project.parts = project.parts.filter((s) => PART.has(s?.id) && ITEMS.has(s.pick));
   project.extras = project.extras.filter((k) => ITEMS.has(k));
 } else project = null;
 const saveProject = () => store.set("project", project);
@@ -270,7 +271,7 @@ function topicBody(t, list, q, h) {
   const has = (t.cards || []).length > 0, plain = !q && state.diff === "all";
   const blocks = state.diff === "all" ? [...(t.blocks || []), ...(t.blocksAfter || [])].map((b) => block(b, q, has)).join("") : "";
   const sites = t.id === "bibliotecas" && state.diff === "all" ? SITE_REFS.filter((s) => hit(s, q)) : [];
-  const pyramid = t.id === "skills" && plain ? `${sub("Pirâmide de 40 skills")}<button type="button" class="feature-image-box" data-act="zoom" data-src="${IMG_BASE}img-108.png" data-title="Pirâmide de 40 skills" data-sub="Imagem original, p. 125"><img src="${IMG_BASE}img-108.png" alt="Pirâmide com 40 skills organizadas por nível" width="2160" height="2700" loading="lazy" /><span class="feature-image-caption">Clique para ampliar</span></button>` : "";
+  const pyramid = t.id === "skills" && plain ? `${sub("Pirâmide de 40 skills")}<button type="button" class="feature-image-box" data-act="zoom" data-src="${IMG_BASE}img-108.webp" data-title="Pirâmide de 40 skills" data-sub="Imagem original, p. 125"><img src="${IMG_BASE}img-108.webp" alt="Pirâmide com 40 skills organizadas por nível" width="2160" height="2700" loading="lazy" /><span class="feature-image-caption">Clique para ampliar</span></button>` : "";
   const extra = (plain ? originAcc(t.origin) : "") + blocks;
   return `${list.length ? grid(list, h) : ""}${sites.length ? sub("Todos os sites citados") + `<div class="sites-grid">${sites.map((s) => siteCard(s)).join("")}</div>` : ""}${pyramid}${extra ? (has ? `<div class="accordion-group">${extra}</div>` : extra) : ""}`;
 }
@@ -328,7 +329,13 @@ VIEWS.gloss = (term) => {
 function mark(el) { if (!el) return; el.classList.add("marked"); requestAnimationFrame(() => el.scrollIntoView({ block: "center" })); }
 
 /* Código */
-const snippetDoc = (s) => `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>${CB}${s.demo}\n${s.css}</style><body>${s.html}${s.js ? `<script>${s.js}<\/script>` : ""}</body></html>`;
+const snippetDoc = (s) => `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>html{scrollbar-color:#555 #0d0d0d}${CB}${s.demo}\n${s.css}</style><body>${s.html}${s.js ? `<script>${s.js}<\/script>` : ""}</body></html>`;
+/* Os códigos rodam numa página isolada (assets/demo), sem acesso ao resto do site */
+function runSnippet(f) {
+  const s = SNIPPETS.find((x) => x.id === f.dataset.snip);
+  f.onload = () => { f.onload = null; f.contentWindow.postMessage(snippetDoc(s), "*"); };
+  f.src = "assets/demo/index.html";
+}
 const snippetAll = (s) => `<!-- ${s.title} -->\n${s.html}\n\n<style>\n${s.css}\n</style>${s.js ? `\n\n<script>\n${s.js}\n<\/script>` : ""}`;
 VIEWS.code = (id) => {
   head("Código pronto", `${SNIPPETS.length} efeitos em HTML, CSS e JavaScript puros. Teste, copie e cole no seu site.`);
@@ -438,7 +445,7 @@ function play(svg, on) {
   svg.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 0; });
 }
 const eye = new IntersectionObserver((es) => es.forEach((e) => {
-  if (e.target.matches("iframe")) { if (e.isIntersecting && !e.target.srcdoc) e.target.srcdoc = snippetDoc(SNIPPETS.find((s) => s.id === e.target.dataset.snip)); return; }
+  if (e.target.matches("iframe")) { if (e.isIntersecting && !e.target.getAttribute("src")) runSnippet(e.target); return; }
   play($(".demo", e.target), e.isIntersecting && canMove());
 }), { threshold: 0.35 });
 function watch(root) { $$(touch.matches ? ".stage" : "[data-auto]", root).forEach((el) => eye.observe(el)); $$("iframe[data-snip]", root).forEach((el) => eye.observe(el)); }
@@ -468,7 +475,7 @@ let lbList = [], lbAt = 0;
 function showPhoto(i) {
   lbAt = (i + lbList.length) % lbList.length;
   const d = lbList[lbAt].dataset;
-  $("#lbStage").innerHTML = `<img class="lightbox-img" src="${d.src}" alt="${esc(d.title)}" />`;
+  $("#lbStage").innerHTML = `<img class="lightbox-img" src="${esc(d.src)}" alt="${esc(d.title)}" />`;
   $("#lbTitle").textContent = d.title;
   $("#lbSub").textContent = lbList.length > 1 ? `${d.sub}, ${lbAt + 1} de ${lbList.length}` : d.sub;
   $("#lbPrev").hidden = $("#lbNext").hidden = lbList.length < 2;
@@ -477,14 +484,15 @@ function showPhoto(i) {
 
 /* ---------- Rotas ---------- */
 const ROUTES = { "": "home", montar: "build", glossario: "gloss", codigo: "code", estilos: "styles", checklist: "check", favoritos: "favs", fotos: "photos", tudo: "all", busca: "search" };
+const decode = (v) => { try { return decodeURIComponent(v); } catch { return v; } };
 function renderBase(hash, opts = {}) {
-  const [a = "", ...rest] = hash.replace(/^#\/?/, "").split("/"), arg = decodeURIComponent(rest.join("/") || "");
+  const [a = "", ...rest] = hash.replace(/^#\/?/, "").split("/"), arg = decode(rest.join("/"));
   if (state.base?.split("/")[1] !== hash.split("/")[1] || a === "t") state.diff = opts.keep ? state.diff : "all";
   state.base = hash; info.textContent = ""; hot = null; eye.disconnect();
   main.classList.toggle("wide-view", a === "montar");
   if (a === "t" && TOPIC.has(arg)) VIEWS.topic(arg);
   else if (a === "busca" && arg) VIEWS.search(arg);
-  else if (a in ROUTES && a !== "busca") VIEWS[ROUTES[a]](arg);
+  else if (Object.hasOwn(ROUTES, a) && a !== "busca") VIEWS[ROUTES[a]](arg);
   else { head("Página não encontrada", "O endereço mudou ou foi digitado errado."); filterArea.innerHTML = ""; main.innerHTML = empty("Não há nada aqui", "Volte ao início ou use a busca.", '<a class="btn-primary" href="#/">Voltar ao início</a>'); }
   $$("#topNav a, .dock a").forEach((l) => {
     const n = NAV.find((x) => x.label === l.dataset.nav), on = n ? n.to === state.base || (n.to && n.to !== "#/" && state.base.startsWith(n.to)) || n.topics?.includes(arg) && a === "t" || n.subs?.some((s) => state.base.startsWith(s[1])) : l.getAttribute("href") === "#/" ? state.base === "#/" : state.base.startsWith(l.getAttribute("href"));
@@ -532,7 +540,7 @@ const ACT = {
   diff(b) { state.diff = b.dataset.v; refresh(); },
   part(b) { state.part = b.dataset.v; $("#anatomy").innerHTML = anatomy(); $(`[data-k="part-${state.part}"]`).focus({ preventScroll: true }); watch($("#anatomy")); },
   gloss(b) { state.gloss = b.dataset.v; refresh(); },
-  rerun(b) { const f = $(`iframe[data-snip="${b.dataset.v}"]`); f.srcdoc = snippetDoc(SNIPPETS.find((s) => s.id === b.dataset.v)); },
+  rerun(b) { const f = $(`iframe[data-snip="${b.dataset.v}"]`); runSnippet(f); },
   play(b) { const s = $(".drawer-demo .demo", drawer), on = !s.classList.contains("play"); play(s, on); b.innerHTML = icon(on ? "pause" : "play", 15); },
   zoom(b) { lbList = $$('[data-act="zoom"]', drawer.open ? drawer : main); showPhoto(lbList.indexOf(b)); },
   close: closeItem,
@@ -547,6 +555,7 @@ const ACT = {
   style(b) { changeProject(() => { project.style = b.dataset.v; }); },
   "use-style"(b) { project ||= presetProject("servicos"); project.style = b.dataset.v; saveProject(); toast(`Estilo ${STYLES.find((s) => s.id === b.dataset.v).name.toLowerCase()} aplicado ao projeto.`); },
   "check-reset"() { const old = checks; checks = []; store.set("checks", checks); refresh(); toast("Checklist zerado.", () => { checks = old; store.set("checks", checks); }); },
+  skip: () => $(".hero-title").focus(),
   top: () => scrollTo({ top: 0, behavior: "smooth" }),
 };
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) ACT[b.dataset.act](b); });
@@ -586,5 +595,6 @@ addEventListener("hashchange", route);
 $("#topNav").innerHTML = NAV.map((n) => `<a class="topnav-btn" data-nav="${n.label}" href="${n.to || (n.topics ? "#/t/" + n.topics[0] : n.subs[0][1])}">${n.label}</a>`).join("");
 $$("[data-icon]").forEach((el) => { el.innerHTML = icon(el.dataset.icon, 17); });
 motionUi();
+$("#fonts").media = "all";
 history.scrollRestoration = "manual";
 route();

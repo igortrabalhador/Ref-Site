@@ -1,0 +1,18 @@
+# Regras que o Cloudflare Pages aplica ao entregar o site.
+
+# Proteções. O navegador só executa scripts do próprio site e ninguém pode abrir o Ref dentro de outra página.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+# Página isolada onde rodam os códigos prontos: pode executar código, mas sem acesso ao site nem à internet.
+/assets/demo/*
+  ! Content-Security-Policy
+  Content-Security-Policy: sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+
+# Os prints ficam 7 dias guardados no navegador. Se trocar um print, use um nome de arquivo novo.
+/assets/ref-img/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800

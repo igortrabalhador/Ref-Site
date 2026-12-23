@@ -7,7 +7,7 @@ button, select, summary, label[for], input[type="checkbox"], input[type="color"]
 [tabindex="-1"]:focus { outline: none; }
 .ico { flex: none; vertical-align: -.15em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip { position: fixed; left: 12px; top: -60px; z-index: 400; padding: 12px 18px; border-radius: 12px; background: #fff; color: #000; font-weight: 600; }
+.skip { border: 0; font-family: inherit; position: fixed; left: 12px; top: -60px; z-index: 400; padding: 12px 18px; border-radius: 12px; background: #fff; color: #000; font-weight: 600; }
 .skip:focus { top: 12px; }
 .text-link { color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
 .text-link:hover { text-decoration-color: #fff; }

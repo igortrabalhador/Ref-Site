@@ -1,4 +1,4 @@
-﻿# Ref: central para criar sites
+# Ref: central para criar sites
 
 Padrões de página, animações, bibliotecas, skills e códigos prontos, explicados em palavras simples e com ilustração em cada ficha. Site estático, sem instalação e sem build.
 
@@ -13,7 +13,10 @@ Para abrir, dê dois cliques em `index.html`.
 | `assets/js/demos.js` | As ilustrações animadas |
 | `assets/js/app.js` | O funcionamento das telas |
 | `assets/css/site.css` e `telas.css` | O visual |
-| `assets/ref-img/` | Os prints originais |
+| `assets/ref-img/` | Os prints, em WebP |
+| `assets/demo/` | Página isolada onde os códigos prontos rodam |
+| `_headers` | Proteções e cache que o Cloudflare aplica |
+| `404.html` | Página de endereço errado |
 
 ## Adicionar uma ficha nova
 
@@ -30,7 +33,7 @@ Para abrir, dê dois cliques em `index.html`.
   avoid: "Quando é melhor não usar.",
   tech: "Como se faz, para quem programa.",
   difficulty: "Baixa",
-  img: "assets/ref-img/meu-print.png",
+  img: "assets/ref-img/meu-print.webp",
   links: [{ label: "Ver exemplo", url: "https://..." }]
 }
 ```
@@ -52,3 +55,10 @@ Só `title` e `simple` são obrigatórios. A ficha aparece sozinha na busca, nos
 5. Clique em **Save and Deploy**. O endereço termina em `.pages.dev`.
 
 Favoritos, projeto e checklist ficam salvos no navegador de quem usa, não no repositório.
+
+## Segurança e velocidade
+
+- O arquivo `_headers` só deixa o navegador executar scripts do próprio site. Se um dia você ligar uma ferramenta externa (medição de visitas, chat, mapa), libere o endereço dela ali, senão ela não funciona.
+- Prints novos: prefira WebP com até 1200 px de largura. PNG e JPG também funcionam, só pesam mais.
+- Os prints ficam 7 dias guardados no navegador do visitante. Para trocar um, use um nome de arquivo novo.
+- O repositório é público: nunca guarde senhas, chaves ou dados de clientes nos arquivos.
