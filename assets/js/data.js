@@ -112,6 +112,7 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Seções de footer", jump: "footer", what: "8 tratamentos de imagem no rodapé", use: "Fechar a página" },
             { label: "Seções de imagem", jump: "imagem", what: "7 padrões de imagem ligados à rolagem", use: "Galerias e transições de foto" },
             { label: "Animações de scroll", jump: "scroll", what: "7 padrões de scroll", use: "Ritmo e profundidade da página" },
+            { label: "Passagens entre seções", jump: "passagens", what: "10 jeitos de ir de uma seção à outra, tabela e pedido pronto", use: "Tirar o corte reto entre as partes" },
             { label: "Transições de página (Threads)", jump: "transicoes", what: "Referências de transição entre páginas", use: "Trocar de página com estilo" },
             { label: "Animações de texto", jump: "texto", what: "Efeitos em títulos e textos", use: "Títulos e hero" },
             { label: "Microinterações", jump: "microinteracoes", what: "Pequenos efeitos de interface", use: "Botões, cartões e estados" },
@@ -2704,6 +2705,142 @@ Regras:
 - No celular (375 px), links com 44 px de altura ou mais e nada rolando para o lado.
 - Clicar várias vezes seguidas não pode travar a animação.
 Mostre primeiro só o menu, com uma página de exemplo atrás. Teste no computador e no celular antes de entregar.`
+        }
+      ]
+    },
+    {
+      id: "passagens",
+      num: "22",
+      short: "Passagens entre seções",
+      title: "10 passagens entre uma seção e outra",
+      pages: "conteúdo novo",
+      count: "10",
+      desc: "O que acontece na divisa entre duas partes da mesma página. Em vez de um corte reto, a rolagem leva a pessoa de uma seção para a próxima.",
+      origin: {
+        fields: [
+          ["Vídeo", "Reel de kopp, 23 de dezembro de 2026"],
+          ["Como escrevi", "O vídeo mostra 7 tipos de passagem. Separei em 10 fichas, porque dois deles têm variações bem diferentes. Vi quadro a quadro e expliquei com palavras próprias. As dicas de uso, celular e código são acréscimos do Ref."],
+          ["Sites", "Os nomes vêm das marcas que aparecem no vídeo. Só há link quando o endereço foi conferido. Os sites podem mudar com o tempo."],
+          ["Não confunda", "A aba Transição trata da troca de uma página por outra. Aqui a pessoa continua na mesma página."]
+        ],
+        links: [
+          { label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/" }
+        ]
+      },
+      cards: [
+        { num: "Borda", difficulty: "Baixa", title: "Borda de bolhas", subtitle: "Animated edges. OuiDo!", simple: "A seção de baixo não começa em linha reta. Ela sobe com uma fileira de bolhas, como espuma.", steps: ["No fim da primeira seção aparecem semicírculos da cor da próxima.", "Conforme a pessoa rola, as bolhas crescem em tempos diferentes.", "Elas se juntam e viram o fundo da seção seguinte."], when: "Marcas leves e divertidas: infantil, comida, eventos, pets.", avoid: "Bolhas em todas as divisas. Use em uma ou duas da página.", tech: "Uma faixa com radial-gradient repetido em cima da seção. A altura dela cresce com a rolagem. Veja o código pronto desta ficha.", ask: `Troque a divisa reta entre a seção [A] e a seção [B] por uma borda de bolhas.
+- As bolhas têm a cor de fundo da seção de baixo: [cor].
+- Elas crescem conforme a rolagem, até uns 60 px de altura, e encolhem se a pessoa voltar.
+- Use só CSS, sem imagem. As bolhas são enfeite: não podem cobrir texto nem botão.
+- Com movimento reduzido, mostre a borda pronta e parada.`, links: [{ label: "Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Borda", difficulty: "Média", title: "Borda em pixels", subtitle: "Animated edges. Cantor8", simple: "A cor da próxima seção entra em quadradinhos espalhados, que vão se juntando até fechar tudo.", steps: ["Perto da divisa, alguns quadrados soltos aparecem.", "Quanto mais a pessoa rola, mais quadrados acendem.", "Uns poucos usam a cor de destaque da marca.", "Embaixo eles já estão todos juntos e formam o novo fundo."], when: "Tecnologia, jogos, dados e marcas com desenho geométrico.", avoid: "Quadrados pequenos demais. São muitos elementos e o celular sente.", tech: "Uma grade em canvas ou SVG com umas 4 linhas. Cada quadrado tem um ponto da rolagem em que acende.", ask: `Faça a passagem da seção [A] para a [B] com quadrados, como pixels grandes.
+- Uma faixa com 4 a 6 linhas de quadrados na cor da seção de baixo: [cor].
+- A rolagem acende os quadrados, em ordem espalhada, mais cheia embaixo.
+- No máximo 5 quadrados usam a cor de destaque [cor].
+- Quadrados de uns 48 px no computador e 32 px no celular. Marque a faixa com aria-hidden.
+- Com movimento reduzido, mostre a faixa pronta.`, links: [{ label: "Ver o site", url: "https://www.cantor8.io/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Borda", difficulty: "Baixa", title: "Corte na diagonal", subtitle: "Animated edges. Site não identificado", simple: "A próxima seção sobe inclinada, como uma folha colocada torta, e endireita quando chega.", steps: ["A borda de cima da nova seção está inclinada.", "Ela sobe por cima da seção anterior.", "Quanto mais sobe, menor a inclinação.", "No fim, a borda fica reta e a seção ocupa a tela."], when: "Marcas fortes, esporte, moda, portfólios. Funciona bem de claro para escuro.", avoid: "Inclinação grande com texto perto da borda. O corte come as letras.", tech: "clip-path: polygon() na seção de baixo, com os cantos de cima mudando conforme a rolagem.", ask: `Faça a seção [B] entrar na diagonal por cima da seção [A].
+- A borda de cima começa inclinada (uns 12% da altura da tela) e fica reta quando a seção chega ao topo.
+- Use clip-path ligado à rolagem. A seção [B] sobe um pouco sobre a [A] para não sobrar vão.
+- Deixe pelo menos 120 px livres acima do primeiro texto, para o corte não encostar nele.
+- No celular, metade da inclinação. Com movimento reduzido, borda reta.`, links: [{ label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Foto", difficulty: "Média", title: "Foto que toma a tela", subtitle: "Fullscreen takeover. Motive", simple: "Uma foto ou vídeo da seção cresce com a rolagem até ocupar a tela inteira. Dali começa a próxima parte.", steps: ["A foto aparece pequena, junto com o título.", "A tela para por um instante e a rolagem faz a foto crescer.", "O título some enquanto ela cresce.", "Com a foto cheia, a página volta a andar."], when: "Quando existe uma foto ou um vídeo que merece a tela toda: lugar, obra, equipe, produto.", avoid: "Foto pequena esticada. Ela precisa ter tamanho para a tela cheia.", tech: "Palco com position: sticky. A foto já está no tamanho final e o clip-path recorta. Assim nada estica. Veja o código pronto desta ficha.", ask: `Crie uma seção em que a foto cresce com a rolagem até ocupar a tela inteira.
+- A foto começa com cerca de um terço da largura, no centro, com cantos arredondados.
+- A tela fica presa por no máximo 120% da altura enquanto ela cresce.
+- Use clip-path sobre uma foto que já está no tamanho final. Não anime width nem height.
+- Se for vídeo, ele fica mudo, com botão de pausa.
+- No celular, a foto certa é em pé: use [foto-vertical]. Com movimento reduzido, mostre a foto cheia.`, links: [{ label: "Ver o site", url: "https://motiveone.com/about-us/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Mistura", difficulty: "Média", title: "Névoa que cobre", subtitle: "Seamless blend. White Desert", simple: "Nuvens sobem devagar e cobrem a foto até a tela ficar branca. O texto seguinte já aparece nesse branco.", steps: ["A foto de abertura ocupa a tela.", "Com a rolagem, a névoa entra por baixo e vai tapando a imagem.", "A tela fica toda clara.", "A frase da próxima seção acende aos poucos."], when: "Viagem, bem-estar, natureza, hotelaria. É a passagem mais calma das dez.", avoid: "Texto por cima da névoa no meio do caminho. Ele fica sem contraste.", tech: "A versão simples é um degradê do transparente até a cor da próxima seção. Para a névoa, uma imagem de nuvem com transparência subindo por cima.", ask: `Faça a foto de abertura se dissolver em névoa até virar o fundo da próxima seção.
+- Camada 1: a foto. Camada 2: nuvens em imagem transparente (WebP leve). Camada 3: degradê até [cor de fundo da seção seguinte].
+- A rolagem faz as nuvens subirem até cobrir tudo, sem corte aparente.
+- O texto seguinte só aparece quando o fundo já está liso, com contraste de 4,5 para 1.
+- No celular, use só o degradê. Com movimento reduzido, também.`, links: [{ label: "Ver o site", url: "https://white-desert.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Letra", difficulty: "Alta", title: "Letra que vira fundo", subtitle: "Typography zoom. Site não identificado", simple: "O título cresce tanto que a pessoa entra dentro de uma letra. A cor dessa letra vira o fundo da próxima seção.", steps: ["Uma palavra curta aparece no centro da tela.", "A rolagem aproxima o texto, como um zoom.", "Uma letra só toma conta da tela.", "O fundo agora é a cor da letra e a nova seção começa sobre ele."], when: "Marcas de cor forte e uma palavra curta que resuma a ideia.", avoid: "Mais de uma vez na página, ou em palavra comprida. No celular ela já nasce pequena.", tech: "SVG ou texto com scale e transform-origin no meio de uma haste reta, como a do I, do L ou do T. Em letra redonda, sobra fundo aparecendo.", ask: `Crie uma passagem em que a palavra “[PALAVRA]” cresce até uma letra virar o fundo da próxima seção.
+- Letra em [cor 1] sobre fundo [cor 2]. A próxima seção tem fundo [cor 1].
+- O ponto do zoom fica no meio da haste reta da letra [I, L ou T].
+- Tela presa por até 200% da altura. O zoom acelera no fim, para não parecer lento.
+- Desenhe a palavra em SVG, para continuar nítida bem de perto.
+- O título existe no HTML como texto de verdade. Com movimento reduzido, troque por uma mudança de cor simples.`, links: [{ label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Painel", difficulty: "Baixa", title: "Painel que cresce", subtitle: "Expanding panel. Vooban", simple: "O fundo da próxima seção já está na tela, bem pequeno. Ele cresce com a rolagem até cobrir tudo.", steps: ["Embaixo do texto surge um retângulo pequeno com a cor da próxima seção.", "Ele sobe e aumenta junto com a rolagem.", "Os cantos arredondados vão ficando retos.", "Quando enche a tela, o conteúdo novo aparece dentro dele."], when: "Apresentar a parte mais importante da página: método, oferta ou chamada final.", avoid: "Mostrar texto enquanto o painel ainda é pequeno. Ninguém consegue ler.", tech: "O mesmo truque da foto: clip-path: inset() com cantos arredondados, indo até zero.", ask: `Faça a seção [B] nascer de um painel pequeno que cresce com a rolagem.
+- O painel começa no centro, embaixo, com uns 15% da largura e cantos de 16 px.
+- Ele cresce até cobrir a tela e os cantos ficam retos.
+- O texto da seção só aparece no último terço do crescimento.
+- Use clip-path ou scale, nunca width e height.
+- No celular, comece com 80% da largura. Com movimento reduzido, a seção aparece normal.`, links: [{ label: "Ver o site", url: "https://vooban.com/" }, { label: "Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Profundidade", difficulty: "Baixa", title: "Seção que recua", subtitle: "Push-back effect. Site não identificado", simple: "A seção antiga encolhe um pouco e escurece, como se desse um passo para trás. A nova sobe na frente dela.", steps: ["A pessoa chega ao fim de uma seção.", "Essa seção diminui de leve e escurece.", "A próxima sobe por cima, mais clara e inteira.", "Ao voltar, tudo se desfaz na ordem inversa."], when: "Quase qualquer site. É a mais fácil de encaixar e combina com marca séria.", avoid: "Encolher demais ou escurecer rápido. A pessoa ainda pode estar lendo.", tech: "scale até 0,9 e uma camada preta com opacity, ligados à saída da seção. Veja o código pronto desta ficha.", ask: `Aplique o efeito de recuo entre as seções [A] e [B].
+- Enquanto [A] sai da tela, ela encolhe até 90% e escurece até 60%.
+- [B] sobe por cima, com cantos arredondados no topo.
+- Só transform e opacity, ligados à rolagem. Rolar para trás desfaz.
+- O escurecimento só começa quando [A] já está saindo.
+- Com movimento reduzido, as seções só rolam normalmente.`, links: [{ label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Objeto", difficulty: "Alta", title: "Cartas que viajam", subtitle: "Shared elements. Site não identificado", simple: "Os mesmos cartões saem de uma seção, viajam com a rolagem e se abrem na seguinte.", steps: ["Os cartões aparecem empilhados na divisa.", "Eles descem junto com a pessoa, girando de leve.", "Na seção nova, se separam lado a lado.", "Cada um vira e mostra o conteúdo, como a lista de serviços."], when: "Quando os cartões são o assunto das duas seções: serviços, planos, etapas.", avoid: "Enfeite sem ligação com o texto. O objeto precisa ter motivo para viajar.", tech: "Um grupo só, preso com sticky, atravessa as duas seções. Com GSAP, o plugin Flip calcula o caminho entre as duas posições.", ask: `Crie três cartões que viajam da seção [A] para a seção [B].
+- Em [A], eles estão empilhados e um pouco girados. Em [B], ficam lado a lado.
+- São os mesmos elementos o tempo todo, sem duplicar conteúdo.
+- A rolagem controla o caminho. No fim, os cartões viram e mostram: [serviço 1], [serviço 2], [serviço 3].
+- No celular, sem viagem: os cartões ficam em coluna, já abertos.
+- Com movimento reduzido, igual ao celular. O texto precisa ser lido por leitores de tela desde o começo.`, links: [{ label: "Assistir ao Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] },
+        { num: "Objeto", difficulty: "Alta", title: "Tela que vira página", subtitle: "Shared elements. JoyJam", simple: "Um celular aparece no meio da tela. A rolagem aproxima até a pessoa entrar nele, e a tela do aparelho vira a página.", steps: ["O aparelho aparece inteiro, com o aplicativo na tela.", "O conteúdo da tela clareia.", "O zoom avança e as bordas do aparelho saem dos lados.", "A tela dele agora é o fundo da próxima seção."], when: "Aplicativos, software e qualquer produto que tenha uma tela.", avoid: "Negócio sem produto digital. O aparelho vira enfeite.", tech: "Moldura em SVG com scale e origem no centro da tela. Quando enche, a seção seguinte começa com a mesma cor.", ask: `Crie uma passagem em que o celular se aproxima até a tela dele virar a página.
+- O aparelho começa inteiro, no centro, com [print real do aplicativo].
+- A rolagem dá zoom no centro da tela até as bordas saírem de vista.
+- A cor da tela no fim é igual ao fundo da próxima seção: [cor].
+- O título novo aparece só quando a tela já está cheia.
+- Moldura em SVG, para não borrar. Com movimento reduzido, mostre o aparelho parado e siga para a seção.`, links: [{ label: "Reel", url: "https://www.instagram.com/reel/DhTjvyRBzd3/", subtle: true }] }
+      ],
+      blocks: [
+        {
+          type: "callout",
+          title: "Antes de escolher",
+          items: [
+            "<strong>Uma ou duas por página.</strong> Se toda divisa tem efeito, nenhuma chama atenção. As outras podem ser só uma troca de cor.",
+            "<strong>Escolha o lugar primeiro.</strong> O melhor ponto é antes da parte que você mais quer que a pessoa veja.",
+            "<strong>Nunca antes do formulário.</strong> Quem quer falar com você não deve esperar uma animação."
+          ]
+        },
+        {
+          type: "table",
+          title: "Qual passagem escolher",
+          headers: ["Se você quer", "Use", "No celular", "Dificuldade"],
+          rows: [
+            ["Algo discreto, para qualquer marca", "Seção que recua", "Funciona igual", "Baixa"],
+            ["Um ar leve e divertido", "Borda de bolhas", "Funciona igual, com bolhas menores", "Baixa"],
+            ["Energia, contraste forte", "Corte na diagonal", "Use metade da inclinação", "Baixa"],
+            ["Anunciar a parte principal", "Painel que cresce", "O painel já começa largo", "Baixa"],
+            ["Valorizar uma foto ou vídeo", "Foto que toma a tela", "Use uma foto em pé", "Média"],
+            ["Calma, sem corte visível", "Névoa que cobre", "Use só o degradê", "Média"],
+            ["Visual de tecnologia", "Borda em pixels", "Menos quadrados", "Média"],
+            ["Impacto com uma palavra", "Letra que vira fundo", "Teste a palavra em 375 px", "Alta"],
+            ["Levar o assunto de uma parte à outra", "Cartas que viajam", "Cartões em coluna, sem viagem", "Alta"],
+            ["Mostrar um aplicativo", "Tela que vira página", "Zoom mais curto", "Alta"]
+          ]
+        },
+        {
+          type: "list",
+          title: "O que toda passagem precisa ter",
+          items: [
+            "Andar junto com a rolagem. Se a pessoa parar, o efeito para. Se voltar, ele se desfaz.",
+            "Prender a tela por pouco tempo: até uma ou duas alturas de tela. Mais que isso parece travado.",
+            "Mexer só em transform, opacity ou clip-path. Largura e altura pesam mais.",
+            "A cor do fim igual à cor de fundo da próxima seção. Um tom diferente já denuncia a emenda.",
+            "Texto parado e legível antes e depois do efeito, nunca no meio dele.",
+            "Uma versão simples para navegador antigo e para quem pede movimento reduzido.",
+            "Links do menu que pulam para uma seção precisam parar no conteúdo, e não no meio da passagem."
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Pedir uma passagem sem quebrar a página",
+          label: "Pedido de passagem",
+          text: `Na minha página, troque a divisa entre a seção [A] e a seção [B] pela passagem “[nome da passagem]”.
+Mude só essa divisa. Não altere textos, cores nem as outras seções.
+Regras:
+- O efeito acompanha a rolagem e se desfaz ao voltar.
+- Anime só transform, opacity ou clip-path.
+- Prefira CSS (animation-timeline) dentro de @supports. Sem suporte, a seção aparece normal.
+- A cor final é igual ao fundo da seção [B]: [cor].
+- Respeite prefers-reduced-motion.
+- No celular (375 px), nada rola para o lado e a tela não fica presa por mais de uma altura e meia.
+- O link do menu para [B] para no começo do conteúdo.
+Teste rolando devagar, rápido e de volta, no computador e no celular. Depois me diga em uma linha como ajustar a duração.`
         }
       ]
     }
