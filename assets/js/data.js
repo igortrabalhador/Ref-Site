@@ -105,7 +105,8 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Seções de como funciona", jump: "como-funciona", what: "Padrões de processo", use: "Explicar etapas" },
             { label: "Hero", jump: "hero", what: "5 layouts e 7 aberturas com movimento", use: "Primeira dobra" },
             { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
-            { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude em 5 passos", use: "Vídeo para a página e para redes" },
+            { label: "Vídeo de marca", jump: "marca", what: "12 cenas, roteiro por segundo e pedido completo de um manual de marca em vídeo", use: "Apresentar um logotipo ao cliente" },
+            { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude: 5 passos e 6 decisões", use: "Vídeo para a página e para redes" },
             { label: "Menus diferentes", jump: "menus", what: "10 menus de sites reais, tabela de escolha e pedido pronto", use: "Escolher como o menu abre" },
             { label: "Economia de tokens", jump: "economia", what: "15 hábitos, tabelas e regras prontas para copiar", use: "Gastar menos com a IA em cada página" },
             { label: "Páginas premiadas", jump: "premiados", what: "8 vencedores do Awwwards e 12 dicas de landing page", use: "Buscar ideias e saber o que não copiar" },
@@ -113,6 +114,7 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Seções de imagem", jump: "imagem", what: "7 padrões de imagem ligados à rolagem", use: "Galerias e transições de foto" },
             { label: "Animações de scroll", jump: "scroll", what: "7 padrões de scroll", use: "Ritmo e profundidade da página" },
             { label: "Passagens entre seções", jump: "passagens", what: "10 jeitos de ir de uma seção à outra, tabela e pedido pronto", use: "Tirar o corte reto entre as partes" },
+            { label: "Detalhes que encantam", jump: "detalhes", what: "16 detalhes de 5 sites animados, com pedido pronto para cada um", use: "Contar a história do produto na página" },
             { label: "Transições de página (Threads)", jump: "transicoes", what: "Referências de transição entre páginas", use: "Trocar de página com estilo" },
             { label: "Animações de texto", jump: "texto", what: "Efeitos em títulos e textos", use: "Títulos e hero" },
             { label: "Microinterações", jump: "microinteracoes", what: "Pequenos efeitos de interface", use: "Botões, cartões e estados" },
@@ -2256,16 +2258,17 @@ Diga a fonte de cada resposta. Não instale nada antes de eu confirmar.`
       id: "video",
       num: "18",
       short: "Vídeo com IA",
-      title: "Editor de vídeo com o Claude em 5 passos",
+      title: "Editor de vídeo com o Claude: 5 passos e 6 decisões",
       pages: "conteúdo novo",
-      count: "5",
-      desc: "Um jeito de editar vídeo conversando com o Claude Code: você grava, ele corta os erros, propõe as cenas, monta e guarda o processo para o próximo vídeo.",
+      count: "11",
+      desc: "Um jeito de editar vídeo conversando com o Claude Code: você grava, ele corta os erros, propõe as cenas, monta e guarda o processo para o próximo vídeo. Depois dos passos, seis decisões de edição que tiram a cara de vídeo feito por IA.",
       origin: {
         fields: [
-          ["Vídeo", "Reel de chase.h.ai, 1 min 52 s"],
+          ["Os 5 passos", "Reel de chase.h.ai, 1 min 52 s"],
+          ["As 6 decisões", "Reel de osantosslucas, 22 de dezembro de 2026, 1 min 39 s. Ele mostra um vídeo todo em preto e branco, feito com a skill de edição dele, que passou por cinco versões."],
           ["Como li", "Legenda e quadros do vídeo. Os pedidos prontos foram escritos para o Ref, em português, seguindo a ideia de cada passo."]
         ],
-        links: [{ label: "Assistir Reel (chase.h.ai)", url: "https://www.instagram.com/reel/DhNknrdgPp3/" }]
+        links: [{ label: "Assistir Reel (chase.h.ai)", url: "https://www.instagram.com/reel/DhNknrdgPp3/" }, { label: "Assistir Reel (osantosslucas)", url: "https://www.instagram.com/reel/DhQygU6o78e/" }]
       },
       cards: [
         { num: "Passo 1", title: "Preparar as pastas e as ferramentas", simple: "Arrume a mesa antes de cozinhar: um lugar para cada arquivo e as ferramentas à mão.", steps: ["Crie uma pasta para o projeto com três subpastas: gravação original, referências e imagens de apoio.", "O Claude confere se as quatro ferramentas estão instaladas e avisa o que falta.", "Um teste curto mostra se tudo funciona antes de mexer no vídeo de verdade."], when: "Uma vez só, antes do primeiro vídeo.", avoid: "Colocar a única cópia da gravação na pasta. Guarde outra em um lugar separado.", tech: "HyperFrames (gráficos), faster-whisper (transcrição), FFmpeg (corte e junção), Playwright (conferir os quadros)", ask: `Monte um projeto de edição de vídeo na pasta [caminho], no [Windows ou Mac].
@@ -2297,7 +2300,42 @@ Mostre a prévia antes da versão final.`, links: [{ label: "HyperFrames", url: 
 1. Inclua os passos: corte bruto, roteiro visual, montagem por cena e conferência, com as paradas para minha aprovação.
 2. Reaproveite os scripts que funcionaram.
 3. Guarde fontes, cores, legenda e movimento como o modelo [nome do estilo], separado do conteúdo deste vídeo.
-4. Teste a skill com [outra gravação] e me mostre só o corte bruto.` }
+4. Teste a skill com [outra gravação] e me mostre só o corte bruto.` },
+        { num: "Decisão 1", difficulty: "Baixa", title: "Ilustre a ideia e não a palavra", subtitle: "Decisão de edição", simple: "Se a frase fala de tempo, não precisa aparecer um relógio. Mostre o que a frase inteira quer dizer.", steps: ["Leia a frase toda e escreva a ideia dela em poucas palavras.", "Escolha uma imagem que faça sentido mesmo sem o som.", "Se a imagem só repete uma palavra, tire. A fala sozinha é melhor."], when: "Em todo vídeo com gráficos por cima da fala. É o erro que mais entrega o uso de IA.", avoid: "Um desenho para cada palavra. Cansa e tira a atenção da mensagem.", tech: "No roteiro visual, inclua uma coluna “ideia da frase” antes da coluna “o que aparece”", ask: `Revise o roteiro visual deste vídeo.
+Para cada trecho, escreva: a frase falada, a ideia da frase em até 8 palavras e a imagem que prova essa ideia.
+- Marque toda imagem que só repete uma palavra dita e proponha outra, ou nenhuma.
+- Deixe pelo menos um terço do vídeo sem nada por cima da fala.
+Mostre a tabela antes de mexer nas cenas.`, links: [{ label: "Assistir Reel (osantosslucas)", url: "https://www.instagram.com/reel/DhQygU6o78e/" }] },
+        { num: "Decisão 2", difficulty: "Baixa", title: "Segure a última palavra", subtitle: "Decisão de edição", simple: "A legenda não pode contar o final antes da voz. A palavra importante só aparece quando é falada.", steps: ["A frase entra aos poucos, junto com a voz.", "A palavra do desfecho fica escondida.", "Ela aparece no instante exato em que é dita."], when: "Piada, revelação de preço, resultado, virada na história.", avoid: "Esconder palavra em aviso importante ou em preço que a pessoa precisa conferir.", tech: "Tempo por palavra vindo da transcrição. A palavra-chave entra em um elemento separado", ask: `Ajuste as legendas do vídeo [arquivo].
+- Use o tempo de cada palavra da transcrição.
+- Em cada frase com surpresa, segure a palavra do desfecho até o instante em que ela é falada.
+- Liste as frases em que você fez isso e a palavra segurada, para eu conferir.
+- Nas outras frases, a legenda aparece em blocos de 2 a 4 palavras.` },
+        { num: "Decisão 3", difficulty: "Média", title: "Objeto que vira outro", subtitle: "Decisão de edição", simple: "Em vez de corte, o objeto da cena se transforma no objeto da próxima. O vídeo parece uma coisa só.", steps: ["O celular gira e vira uma nota de dinheiro.", "A nota entra na maquininha, que solta o recibo.", "O recibo dobra até virar um quadrado, e o quadrado vira um cubo."], when: "Explicações com várias etapas e vídeos sem muita filmagem.", avoid: "Forçar uma ligação sem sentido. Se os objetos não têm relação, use corte seco.", tech: "Os dois objetos dividem posição, tamanho e ângulo no quadro da troca. O giro ou o desfoque esconde a emenda", ask: `Planeje as passagens entre as cenas deste vídeo usando objetos.
+- Liste o objeto principal de cada cena, na ordem.
+- Para cada troca, diga como um objeto vira o próximo: gira, dobra, encaixa, aproxima ou enche a tela.
+- Os dois precisam estar na mesma posição e no mesmo tamanho no instante da troca.
+- Onde não houver ligação natural, use corte seco e me avise.
+Mostre a lista antes de animar.` },
+        { num: "Decisão 4", difficulty: "Alta", title: "3D que explica", subtitle: "Decisão de edição", simple: "O objeto em 3D se abre para mostrar o que tem dentro. Girar sozinho não diz nada.", steps: ["O objeto aparece inteiro e a pessoa reconhece.", "Ele se abre ou se desmonta.", "O que está dentro responde à frase que está sendo falada."], when: "Mostrar o que existe por trás de um produto, de um preço ou de um método.", avoid: "Cubo, esfera ou logo girando só para parecer moderno.", tech: "Formas simples em three.js ou CSS 3D, com luz e sombra. Não precisa de programa de modelagem", ask: `Crie uma cena em 3D que explique a frase “[frase]”.
+- Objeto: [objeto conhecido do público].
+- Ele aparece inteiro, se abre em até 1 segundo e mostra [o que está dentro].
+- Use formas simples, uma luz principal e uma sombra no chão, em até 3 cores.
+- O movimento para quando a informação aparece, para dar tempo de ler.
+- Se a mesma ideia funcionar em 2D, me diga antes de começar.` },
+        { num: "Decisão 5", difficulty: "Baixa", title: "Legenda em dois pesos", subtitle: "Decisão de edição", simple: "A frase em letra fina e a palavra que importa em letra grossa. O olho vai direto ao ponto.", steps: ["De duas a quatro palavras por vez na tela.", "Só uma delas em negrito.", "Elas sobem de trás de uma linha invisível, junto com a voz."], when: "Vídeos falados que muita gente assiste sem som.", avoid: "Palavra colorida, emoji e contorno, tudo junto. Escolha um destaque só.", tech: "Uma família de fonte com pesos 300 e 700. Entrada com translateY dentro de uma máscara, em 0,2 s", ask: `Crie as legendas do vídeo [arquivo] em dois pesos.
+- Fonte [nome]: peso 300 para a frase e 700 para a palavra principal.
+- De 2 a 4 palavras por vez, com só uma em destaque.
+- Entram subindo de uma máscara em 0,2 s, no tempo da fala.
+- Ficam na mesma altura, sem cobrir o rosto, dentro da área segura de [Reels ou vídeo deitado].
+- Contraste de 4,5 para 1. Se o fundo variar, escureça a imagem atrás em vez de colocar contorno.` },
+        { num: "Decisão 6", difficulty: "Baixa", title: "Som no ponto certo", subtitle: "Decisão de edição", simple: "Cada movimento importante tem um som curto que cai exatamente junto com ele.", steps: ["Escolha poucos momentos: a troca de cena, o objeto que encaixa, o texto que bate.", "Cada som combina com o material: papel, metal, tecla.", "O volume fica abaixo da voz.", "Um segundo de silêncio antes da frase mais importante aumenta o peso dela."], when: "Na última etapa, com o corte e as cenas já aprovados.", avoid: "Som em todo movimento. O ouvido cansa antes do olho.", tech: "Lista de sons com o tempo de cada um. FFmpeg para misturar, com a voz sempre à frente", ask: `Monte a trilha de efeitos do vídeo [arquivo].
+- Liste até [12] momentos que merecem som, com o tempo e o motivo.
+- Para cada um, sugira o tipo de som conforme o material do objeto.
+- Use só os arquivos da pasta [sons], que têm licença. Diga o que falta em vez de baixar.
+- O som começa no mesmo quadro do movimento e fica abaixo da voz.
+- Deixe um instante de silêncio antes de “[frase principal]”.
+Espere minha aprovação da lista antes de misturar.` }
       ],
       blocks: [
         {
@@ -2841,6 +2879,506 @@ Regras:
 - No celular (375 px), nada rola para o lado e a tela não fica presa por mais de uma altura e meia.
 - O link do menu para [B] para no começo do conteúdo.
 Teste rolando devagar, rápido e de volta, no computador e no celular. Depois me diga em uma linha como ajustar a duração.`
+        }
+      ]
+    },
+    {
+      id: "detalhes",
+      num: "23",
+      short: "Detalhes que encantam",
+      title: "16 detalhes de sites que contam a história do produto",
+      pages: "conteúdo novo",
+      count: "16",
+      desc: "Cinco sites animados, estudados cena por cena. Cada ficha pega um detalhe só, explica como ele funciona e traz o pedido pronto para fazer com a sua marca.",
+      origin: {
+        fields: [
+          ["Vídeo 1", "Post de luccas2santos, 1 de novembro de 2026. Mostra quatro sites: kebab, hambúrguer (All Star Burgers), energético (Ciao Energy) e ovos."],
+          ["Vídeo 2", "Post de matusaelbrako, 4 de dezembro de 2026. Site da Golden Chicken, refeito com o Claude Code."],
+          ["Como escrevi", "Vi os dois vídeos quadro a quadro e abri o site do Ciao Energy para ver por dentro. As explicações, os pedidos e os cuidados são do Ref."],
+          ["Sites", "Só o do Ciao Energy tem link, porque foi o único endereço que consegui confirmar."]
+        ],
+        links: [
+          { label: "Vídeo 1", url: "https://www.instagram.com/p/DfNvTI8AlC7/" },
+          { label: "Vídeo 2", url: "https://www.instagram.com/p/Dgh-yjkAC7K/" },
+          { label: "Ciao Energy", url: "https://www.ciaoenergy.com/" }
+        ]
+      },
+      first: [
+        {
+          type: "watch",
+          title: "Assista antes de copiar",
+          items: [
+            { code: "DfNvTI8AlC7", scene: "detalhes/produto-que-se-monta-ao-rolar", label: "Quatro sites de comida e bebida", text: "Kebab, hambúrguer, energético e ovos. Repare que o produto nunca sai da tela." },
+            { code: "Dgh-yjkAC7K", scene: "detalhes/fitas-cruzadas", label: "Golden Chicken", text: "A marca aparece em cada detalhe, da divisa entre seções ao tocador de vídeo." }
+          ]
+        }
+      ],
+      cards: [
+        { num: "Kebab", difficulty: "Alta", title: "Produto que se monta ao rolar", subtitle: "Site de kebab", simple: "O produto começa vazio e vai se formando enquanto a pessoa rola, como um filme que ela controla com o dedo.", steps: ["Na abertura, só o pão flutua no centro, com uma sombra leve embaixo.", "A rolagem torce o pão no ar e os ingredientes chegam de fora da tela.", "Tudo se junta e enrola até virar o produto pronto.", "Ele pousa em cima do cartão da seção seguinte, sem nenhum corte."], when: "Produto físico com etapas bonitas: comida, cosmético, móvel, embalagem.", avoid: "Página que precisa abrir rápido em internet fraca. São dezenas de imagens.", tech: "Um vídeo de 3 a 5 segundos vira de 60 a 120 imagens WebP, desenhadas num canvas conforme a rolagem. Carregue a primeira imagem logo e as outras aos poucos. Veja o código pronto desta ficha.", ask: `Crie uma abertura em que [produto] se monta conforme a rolagem.
+- Tenho uma sequência de [90] imagens em [pasta], do produto vazio ao produto pronto, todas do mesmo tamanho e com o mesmo fundo [cor].
+- Desenhe as imagens num canvas preso na tela por cerca de 300% da altura. A rolagem escolhe a imagem. Voltar desfaz.
+- Mostre a primeira imagem na hora e carregue as outras em segundo plano, começando pelas mais próximas.
+- O título some enquanto o produto se monta. No fim, o produto pousa sobre o cartão da próxima seção.
+- No celular, use metade das imagens, em tamanho menor. Com movimento reduzido, mostre só a imagem final.
+- Descreva o produto em texto para leitores de tela.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/" }, { label: "Estudo de caso (Codrops)", url: "https://tympanus.net/codrops/2025/10/16/creating-smooth-scroll-synchronized-animation-for-optikka-from-html5-video-to-frame-sequences/", subtle: true }] },
+        { num: "Hambúrguer", difficulty: "Média", title: "Camadas que se separam", subtitle: "All Star Burgers", simple: "O produto se abre no ar, camada por camada, e cada parte ganha uma legenda curta.", steps: ["O produto aparece inteiro, em uma foto forte.", "Com a rolagem, as partes sobem e descem, deixando espaço entre elas.", "Uma linha fina liga cada parte ao nome dela.", "Depois tudo volta a se juntar para a cena seguinte."], when: "Quando a qualidade está no que vai dentro: ingredientes, materiais, etapas de um serviço.", avoid: "Mais de seis camadas. A pessoa não lê tudo.", tech: "Cada parte é uma imagem com fundo transparente. A rolagem muda só o translateY. Veja o código pronto desta ficha.", ask: `Mostre [produto] se abrindo em camadas conforme a rolagem.
+- Camadas, de cima para baixo: [lista], cada uma em uma imagem com fundo transparente.
+- Elas começam juntas e se afastam. A cada camada aparece uma linha e uma legenda de até quatro palavras.
+- Mexa só no translateY de cada parte. A tela fica presa por no máximo 150% da altura.
+- No celular, as legendas ficam ao lado, sem linha, e nada passa da borda.
+- Com movimento reduzido, mostre o produto já aberto, com as legendas.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Hambúrguer", difficulty: "Alta", title: "Caixa que fecha a história", subtitle: "All Star Burgers", simple: "No fim da apresentação, o produto entra na embalagem, a tampa fecha e a marca aparece na frente.", steps: ["O produto pronto ganha companhia: batata, molho e bebida.", "Tudo cai dentro de uma caixa aberta.", "A tampa desce e a caixa fica de frente, só com a marca.", "A caixa vira a passagem para o cardápio."], when: "Loja, delivery, presente, assinatura. A embalagem é a assinatura da marca.", avoid: "Marca sem embalagem própria. Mostrar uma caixa que não existe engana.", tech: "Mesma técnica de sequência de imagens, ou três camadas: fundo da caixa, produtos e tampa com rotateX.", ask: `Termine a apresentação de [produto] com a embalagem da marca se fechando.
+- Os itens [lista] entram na caixa em sequência, a tampa fecha e a frente mostra o logo [arquivo].
+- O logo fica parado e legível por pelo menos meia tela de rolagem.
+- Logo depois começa a seção [cardápio ou loja], com fundo da mesma cor da cena.
+- Use a embalagem real da marca: [foto ou arquivo]. Se não houver, me avise em vez de inventar.
+- Com movimento reduzido, mostre a caixa fechada.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Hambúrguer", difficulty: "Média", title: "Uma frase por parada", subtitle: "All Star Burgers", simple: "O produto fica no centro e as frases se revezam em volta dele. Cada parada da rolagem diz uma coisa só.", steps: ["A primeira frase aparece à esquerda, grande e curta.", "A rolagem muda o produto e a frase seguinte entra do outro lado.", "Cada frase tem de duas a quatro palavras.", "No fim, o produto dá lugar à lista completa."], when: "Quando você tem três ou quatro argumentos fortes e uma imagem boa.", avoid: "Parágrafos. Se precisa explicar muito, use uma seção comum.", tech: "Produto preso com sticky. As frases são blocos normais, cada um com sua altura de tela, então funcionam até sem JavaScript.", ask: `Crie uma seção com [produto] preso no centro e quatro frases que se revezam.
+Frases: 1. [frase] 2. [frase] 3. [frase] 4. [frase]
+- Cada frase tem no máximo quatro palavras em letra grande e uma linha de apoio.
+- Elas alternam de lado: esquerda, direita, esquerda, direita.
+- Só uma aparece por vez. O produto muda de ângulo ou de foto junto com ela.
+- As frases são texto de verdade no HTML, na ordem certa.
+- No celular, a frase fica embaixo do produto, nunca em cima dele.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Energético", difficulty: "Média", title: "Palco que muda de cor", subtitle: "Ciao Energy", simple: "Os produtos ficam em fila, no escuro. O do centro acende, e o cenário inteiro pega a cor dele.", steps: ["Várias latas aparecem lado a lado, em arco, quase apagadas.", "A do centro recebe a luz e mostra a cor.", "A pessoa arrasta ou usa as setas para trocar.", "O nome e uma faixa de cores embaixo mostram em qual ela está."], when: "Linha com variações: sabores, cores, modelos, planos.", avoid: "Produtos sem diferença visível. O palco fica repetitivo.", tech: "No site original é um modelo 3D só, com rótulos trocados e uma imagem de luz (three.js e GSAP). A versão simples usa fotos com fundo transparente e troca uma variável de cor. Veja o código pronto desta ficha.", ask: `Crie um palco de produtos em que o do centro acende e muda a cor do cenário.
+- Produtos: [nome, foto com fundo transparente e cor de cada um].
+- O do centro fica maior e com cor. Os dos lados ficam escuros e menores.
+- O fundo faz um degradê com a cor do produto ativo, em 0,5 s.
+- Troca com setas, arraste, toque e teclado. O nome do produto é lido em voz alta por leitores de tela.
+- Confira o contraste do texto em todas as cores: no mínimo 4,5 para 1.
+- Comece com fotos. Só use 3D se eu pedir.`, links: [{ label: "Ver o site", url: "https://www.ciaoenergy.com/" }, { label: "Vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Energético", difficulty: "Alta", title: "Produto que gira e explica", subtitle: "Ciao Energy", simple: "Ao escolher um produto, ele chega perto e vai girando. Cada lado que aparece traz uma informação.", steps: ["O fundo vira a cor do produto escolhido.", "Ele cresce, inclina e gira com a rolagem.", "A cada parada surge um título curto e duas linhas de texto.", "Ícones na lateral mostram quantas paradas existem."], when: "Produto com informação no rótulo: composição, uso, medida, certificado.", avoid: "Giro sem parada. A pessoa precisa de tempo para ler.", tech: "Um arquivo .glb no three.js, com a rotação ligada à rolagem. Alternativa leve: 36 fotos do produto em volta, como sequência de imagens.", ask: `Crie uma seção em que [produto] gira com a rolagem e para em [quatro] pontos.
+- Paradas: 1. [título e texto] 2. [título e texto] 3. [título e texto] 4. [título e texto]
+- Em cada parada o giro desacelera e o texto entra ao lado.
+- Ícones na lateral mostram a parada atual e servem de atalho.
+- Use [arquivo .glb ou 36 fotos]. O arquivo 3D deve ter no máximo 2 MB.
+- Se o aparelho não aguentar 3D, mostre uma foto por parada.
+- Com movimento reduzido, mostre as quatro informações em lista.`, links: [{ label: "Ver o site", url: "https://www.ciaoenergy.com/" }, { label: "Vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Ovos", difficulty: "Alta", title: "Mascote que entra em cena", subtitle: "Site de ovos", simple: "A página abre vazia. O mascote entra andando, faz a graça dele e só então o texto aparece.", steps: ["O fundo liso segura a atenção por um instante.", "A galinha entra pela esquerda, para e se ajeita na palha.", "Os ovos, que são o produto, caem do alto.", "O título e o menu surgem no espaço livre. Na rolagem, os ovos descem junto para a próxima seção."], when: "Marca com personagem, público familiar, comida, infantil, pets.", avoid: "Cena com mais de três segundos antes do título. Quem volta ao site se irrita.", tech: "Ilustração em SVG ou Lottie com as partes separadas. Toque a cena uma vez por visita e deixe o título no HTML desde o começo.", ask: `Crie uma abertura com o mascote [descrição ou arquivo].
+- Sequência: ele entra pela esquerda, para, faz [gesto] e o produto [produto] aparece.
+- Tudo em até 2,5 segundos. O título e o botão já podem ser clicados desde o início.
+- Mostre a cena completa só na primeira visita. Depois, comece do quadro final.
+- Na rolagem, o produto desce junto até a seção [próxima].
+- Partes separadas em SVG: corpo, asa, pés e cabeça.
+- Com movimento reduzido, mostre o quadro final parado.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Ovos", difficulty: "Baixa", title: "Notas feitas à mão", subtitle: "Site de ovos", simple: "Setas e palavras com jeito de caneta apontam para o produto. A borda da seção parece papel rasgado.", steps: ["O produto fica grande, no centro da seção.", "Setas tortas são desenhadas, uma por vez.", "Na ponta de cada uma há uma observação curta.", "O fundo tem borda irregular, como pincelada."], when: "Marcas artesanais, comida, ateliê, educação.", avoid: "Letra de mão em texto longo ou pequeno. Use só nas notas.", tech: "Setas em SVG com stroke-dashoffset. A borda rasgada é um SVG esticado na largura toda, na cor da seção.", ask: `Adicione notas feitas à mão em volta de [produto].
+- Notas: [até cinco observações de no máximo cinco palavras].
+- Cada nota tem uma seta torta em SVG, que se desenha quando entra na tela, em sequência.
+- Fonte manuscrita só nas notas, com 18 px ou mais. O resto usa a fonte da marca.
+- A borda da seção é irregular, como papel rasgado, na cor [cor].
+- No celular, as notas viram uma lista embaixo do produto.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/DfNvTI8AlC7/", subtle: true }] },
+        { num: "Frango", difficulty: "Baixa", title: "Pílula com foto no título", subtitle: "Golden Chicken", simple: "As palavras mais importantes do título ficam dentro de uma cápsula com uma foto pequena do produto.", steps: ["A cápsula vazia desliza primeiro, com a foto dentro.", "As palavras de destaque aparecem nela, na cor da marca.", "O resto do título sobe em seguida, linha por linha.", "Tudo termina em menos de um segundo."], when: "Título com uma promessa curta que merece destaque.", avoid: "Duas cápsulas no mesmo título.", tech: "span com display: inline-flex, border-radius grande e a imagem com alt vazio. A cápsula cresce com clip-path.", ask: `No título “[título completo]”, coloque as palavras “[destaque]” dentro de uma cápsula.
+- A cápsula tem fundo [cor], texto [cor] e uma foto redonda de [produto] no começo.
+- Ordem: a cápsula abre da esquerda para a direita, depois o resto do título sobe de uma máscara. Até 0,9 s no total.
+- A cápsula acompanha o tamanho do texto e quebra de linha sem estourar no celular.
+- A foto é enfeite: use alt vazio. O título continua uma frase só para leitores de tela.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Baixa", title: "Botão com surpresa", subtitle: "Golden Chicken", simple: "Uma pontinha do desenho aparece na borda do botão. Ao passar o mouse, ele pula para dentro.", steps: ["Parado, o botão mostra só o topo de um baldinho de frango.", "Ao apontar ou chegar com Tab, o baldinho sobe com um pulinho.", "O texto continua legível.", "Ao sair, ele volta a se esconder."], when: "O botão principal da página, uma vez só.", avoid: "Todos os botões com desenho. A surpresa acaba.", tech: "SVG posicionado dentro do botão com overflow: hidden e translateY. Veja o código pronto desta ficha.", ask: `No botão principal “[texto]”, esconda um desenho pequeno de [objeto da marca].
+- Parado, só o topo do desenho aparece na borda de baixo.
+- Em hover e em foco pelo teclado, ele sobe em 0,3 s, com um pulinho discreto.
+- O desenho não cobre o texto e não muda o tamanho do botão.
+- No celular, ele já aparece meio para fora, porque lá não existe hover.
+- O desenho é enfeite: use aria-hidden.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Baixa", title: "Som escrito", subtitle: "Golden Chicken", simple: "CROC, NHAM, TSSS: adesivos com sons aparecem perto da foto e fazem a pessoa imaginar o barulho.", steps: ["O adesivo surge ao lado da ação: a mordida, a fritura.", "Ele entra com um pulinho e uma leve inclinação.", "Fica balançando bem devagar.", "Cada seção tem um som diferente, sempre com a mesma letra."], when: "Comida, bebida, brinquedo, oficina, academia. Tudo que tem barulho.", avoid: "Saúde, direito e finanças. Também mais de um adesivo por tela.", tech: "Texto com contorno grosso: paint-order: stroke em SVG ou text-shadow. Entrada com scale e rotate.", ask: `Crie adesivos de som para a marca [marca].
+- Sons e lugares: [“CROC!” perto da mordida], [“TSSS!” perto da chapa], [“HUMM!” perto do prato].
+- Mesma letra, cor [cor] e contorno grosso [cor], com inclinação de 4 a 8 graus.
+- Entram com um pulinho quando a foto aparece e depois balançam de leve.
+- Um por tela, sem cobrir rosto, produto ou botão.
+- São enfeite: aria-hidden. Com movimento reduzido, ficam parados.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Baixa", title: "Fitas cruzadas", subtitle: "Golden Chicken", simple: "Duas fitas com o nome da marca passam inclinadas, uma para cada lado, na divisa entre a foto e a página.", steps: ["Uma fita clara e uma na cor da marca se cruzam em um ângulo pequeno.", "O texto desliza sem parar, em sentidos opostos.", "Um desenho separa uma palavra da outra.", "Elas escondem o corte entre a foto e a seção seguinte."], when: "Marcas jovens, comida, esporte, eventos.", avoid: "Texto importante nas fitas. Ninguém para para ler.", tech: "Duas faixas com rotate de 2 a 3 graus e a lista duplicada com translateX em laço. Veja o código pronto desta ficha.", ask: `Crie duas fitas cruzadas na divisa entre [seção A] e [seção B].
+- Fita 1: “[palavra]”, fundo [cor]. Fita 2: “[palavra]”, fundo [cor]. Um ícone da marca separa as repetições.
+- Inclinação de 2 a 3 graus, cada uma para um lado. O texto desliza em sentidos opostos, devagar.
+- Elas passam das bordas da tela, sem criar rolagem lateral.
+- Pausam quando a pessoa aponta e quando saem da tela.
+- A segunda cópia da lista leva aria-hidden. Com movimento reduzido, ficam paradas.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Média", title: "Cartão com cara de embalagem", subtitle: "Golden Chicken", simple: "Cada cartão do cardápio tem o formato da caixinha do produto, e a comida sai por cima.", steps: ["O cartão é desenhado como uma embalagem aberta.", "A foto do produto fica atrás da borda e passa do topo.", "Nome, descrição e preço ficam no rótulo.", "Ao apontar, a comida sobe um pouco."], when: "Cardápio, loja, kits. Vale para saquinho, pote, envelope ou pasta.", avoid: "Forma complicada que rouba espaço do nome e do preço.", tech: "Duas camadas com a foto no meio: fundo da caixa, foto com fundo transparente e frente da caixa. A forma vem de clip-path ou SVG.", ask: `Transforme os cartões de [produtos] na forma da embalagem da marca: [descrição ou foto].
+- Três camadas: fundo da embalagem, foto do produto com fundo transparente e frente com o rótulo.
+- O produto passa cerca de 20% acima da borda. Em hover e foco, sobe mais 10 px.
+- No rótulo: nome, uma linha de descrição, preço real e o botão [ação].
+- Todos com a mesma altura, em uma fila que desliza com o dedo no celular.
+- O texto fica dentro da área reta, com contraste de 4,5 para 1.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Média", title: "Passo que acende", subtitle: "Golden Chicken", simple: "Os passos ficam apagados e acendem um por vez. Um bonequinho marca em qual você está.", steps: ["Quatro cartões lado a lado explicam como pedir.", "Só o atual está com cor. Os outros ficam claros.", "O baldinho pula para o próximo cartão conforme a rolagem.", "Embaixo, o prato gira devagar e liga os passos ao resultado."], when: "Como pedir, como agendar, como funciona.", avoid: "Passos apagados demais. Eles ainda precisam ser lidos.", tech: "IntersectionObserver ou animation-timeline mudam uma classe por cartão. O boneco é um elemento só, movido com transform.", ask: `Crie a seção “[Como pedir]” com quatro passos que acendem em sequência.
+Passos: 1. [passo] 2. [passo] 3. [passo] 4. [passo]
+- Só o passo atual tem cor cheia. Os outros ficam mais claros, sem passar do contraste mínimo de 4,5 para 1 no texto.
+- Um desenho pequeno de [objeto da marca] pula de um cartão para o outro.
+- A rolagem controla a ordem. Clicar em um passo também acende.
+- É uma lista ordenada (ol) no HTML.
+- No celular, os passos ficam em coluna, com o desenho na lateral.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Média", title: "Pergunta que monta o pedido", subtitle: "Golden Chicken", simple: "“Pra quantas pessoas?” A pessoa toca em um número e a página já sugere o que pedir.", steps: ["Uma pergunta simples, com três ou quatro respostas em botões.", "A resposta escolhida muda a foto e a lista de sugestões.", "Cada sugestão traz nome, preço e o caminho para pedir.", "Um texto circular em volta da foto reforça a marca."], when: "Cardápio grande, planos, serviços com pacotes. Ajuda quem está em dúvida.", avoid: "Várias perguntas seguidas. Aí vira formulário.", tech: "Botões de rádio de verdade. O CSS mostra a lista da opção marcada, então funciona até sem JavaScript.", ask: `Crie um ajudante de escolha com a pergunta “[Pra quantas pessoas?]”.
+- Respostas: [1], [2], [4], [6 ou mais]. Para cada uma, sugira: [produtos e preços reais].
+- Ao tocar, a foto e a lista mudam em 0,3 s, sem a página pular de altura.
+- Cada sugestão tem um botão que leva para [pedido ou WhatsApp] já com o item escrito.
+- Use botões de rádio de verdade, que funcionam com as setas do teclado.
+- Uma resposta já vem marcada, para nunca aparecer vazio.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        { num: "Frango", difficulty: "Baixa", title: "Vídeo vestido com a marca", subtitle: "Golden Chicken", simple: "O tocador de vídeo ganha moldura, barra e legendas com a cara da marca, em vez do visual padrão.", steps: ["A moldura usa a cor e a textura da marca.", "Desenhos ficam pendurados nos cantos, por fora.", "A barra e os botões usam as mesmas cores.", "A legenda aparece palavra por palavra, com o destaque em outra cor."], when: "Vídeo de apresentação, depoimento, receita, bastidores.", avoid: "Tocar com som sozinho. Deixe a pessoa apertar o play.", tech: "Elemento video com controles próprios em botões de verdade e legenda em arquivo .vtt.", ask: `Vista o tocador de vídeo da página com a identidade da marca.
+- Moldura [cor], textura [textura] na parte de baixo e um desenho de [objeto] em cada canto, por fora.
+- Botões próprios de tocar, som e tela cheia, com 44 px ou mais e nome para leitores de tela.
+- Barra de progresso na cor [cor], que funciona com arraste e com as setas do teclado.
+- Legenda ligada desde o começo, com as palavras-chave em [cor].
+- O vídeo só carrega depois do clique. Antes disso, mostre uma capa leve.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] }
+      ],
+      blocks: [
+        {
+          type: "table",
+          title: "O que cada site ensina",
+          headers: ["Site", "A ideia que segura tudo", "O que se repete", "Leve para o seu"],
+          rows: [
+            ["Kebab", "O produto é o ator principal e nunca sai da tela", "O mesmo fundo creme do começo ao fim", "Um objeto que atravessa as seções"],
+            ["All Star Burgers", "Uma história em quatro paradas: inteiro, aberto, combo e caixa", "Letra grossa e uma frase curta por parada", "Terminar na embalagem, com a marca de frente"],
+            ["Ciao Energy", "Cada sabor tem a sua própria luz", "Produto no centro, nome embaixo, resto no escuro", "Trocar a cor do cenário junto com o produto"],
+            ["Site de ovos", "O mascote conta a história antes do texto", "Pincelada, papel rasgado e letra de mão", "Apresentar a marca com um gesto, não com um texto"],
+            ["Golden Chicken", "A marca aparece em todo canto, até no tocador de vídeo", "Borda xadrez, sons escritos e desenhos de frango", "Um kit pequeno de enfeites usado em tudo"]
+          ]
+        },
+        {
+          type: "list",
+          title: "O que os cinco têm em comum",
+          items: [
+            "<strong>Um ator principal.</strong> Tire o texto e a história ainda se entende pelo produto.",
+            "<strong>Poucas palavras por tela.</strong> De duas a sete no título. O detalhe vem depois.",
+            "<strong>Fundo liso.</strong> É ele que deixa o movimento limpo e a emenda entre cenas invisível.",
+            "<strong>Uma passagem com motivo.</strong> O objeto sai de uma seção porque tem o que fazer na outra.",
+            "<strong>Textura própria.</strong> Xadrez, papel rasgado, luz colorida. Dá para reconhecer a marca sem ver o logo.",
+            "<strong>Depois do espetáculo, o simples.</strong> Todos terminam em cartões comuns, com nome, preço e botão."
+          ]
+        },
+        {
+          type: "table",
+          title: "Kit de enfeites da marca",
+          note: "Foi isto que deixou o site da Golden Chicken com cara própria. Monte o kit antes de começar a página e use só o que está nele.",
+          headers: ["Peça", "No vídeo", "Como criar a sua"],
+          rows: [
+            ["Textura de divisa", "Xadrez vermelho e branco", "Pense no papel, tecido ou piso que a marca já usa"],
+            ["Adesivo", "Sons escritos: CROC, NHAM, TSSS", "Uma palavra que só faz sentido para a sua marca"],
+            ["Sublinhado", "Onda vermelha embaixo do destaque", "Um traço com o gesto da marca: reto, torto, pincelado"],
+            ["Objeto que acompanha", "Baldinho e pedaços de frango", "Um desenho simples do produto, em três posições"],
+            ["Forma de cartão", "Caixinha aberta", "A embalagem, a pasta, a etiqueta ou o cartão real"],
+            ["Etiqueta de seção", "Cápsula com ícone em cima de cada título", "Um ícone e duas palavras, sempre no mesmo lugar"]
+          ]
+        },
+        {
+          type: "list",
+          numbered: true,
+          title: "Como fazer a sequência de imagens, do zero",
+          items: [
+            "<strong>Defina o primeiro e o último quadro.</strong> Mesmo ângulo, mesma luz e o mesmo fundo liso. Pode ser foto ou imagem de IA.",
+            "<strong>Gere o movimento entre eles.</strong> Use uma ferramenta de vídeo com IA que aceite imagem inicial e final. De 3 a 5 segundos bastam.",
+            "<strong>Transforme o vídeo em imagens</strong> com o FFmpeg: <code>ffmpeg -i video.mp4 -vf \"fps=24,scale=1600:-1\" -c:v libwebp -quality 75 quadros/%03d.webp</code>",
+            "<strong>Confira a cor do fundo.</strong> Ela precisa ser igual à cor da página, senão aparece um quadrado em volta do produto.",
+            "<strong>Faça a versão de celular:</strong> metade dos quadros, com uns 800 px de largura.",
+            "<strong>Some o peso da pasta.</strong> Se passar de 5 MB, diminua a quantidade de quadros antes de piorar a qualidade.",
+            "<strong>Teste no celular de verdade,</strong> com a internet do celular. É onde esse efeito costuma falhar."
+          ]
+        },
+        {
+          type: "callout",
+          title: "Antes de sair colocando tudo",
+          items: [
+            "<strong>Um efeito grande e três pequenos.</strong> O grande conta a história. Os pequenos dão personalidade.",
+            "<strong>O botão principal vem antes do espetáculo.</strong> Quem já decidiu não quer rolar três telas.",
+            "<strong>Copie a ideia, não o desenho.</strong> Mascote, texto e ilustração desses sites têm dono.",
+            "<strong>Produto gerado por IA precisa parecer com o real.</strong> Mostrar algo que o cliente não recebe é propaganda enganosa."
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Pedir uma página inteira nesse estilo",
+          label: "Página que conta a história do produto",
+          text: `Crie uma landing page para [marca], que vende [produto], em que o produto conta a própria história.
+
+ANTES DO CÓDIGO, me entregue e espere minha aprovação:
+1. A história em 4 paradas: como o produto aparece, o que acontece com ele, como se completa e onde ele termina.
+2. O kit de enfeites da marca: 1 textura de divisa, 1 adesivo, 1 sublinhado, 1 objeto que acompanha e 1 forma de cartão. Tudo tirado de coisas reais da marca: [embalagem, loja, uniforme].
+3. A lista do que falta: fotos com fundo transparente, vídeo, logo em SVG, preços.
+
+ESTRUTURA
+- Abertura: produto no centro, título de até 7 palavras e botão [ação] visível sem rolar.
+- 3 paradas presas à rolagem, com uma frase de até 4 palavras em cada.
+- O produto pousa na seção [cardápio ou loja], feita de cartões simples com nome, preço e botão.
+- Prova social com depoimentos reais. Dúvidas. Chamada final. Rodapé.
+
+REGRAS
+- 1 efeito grande na página e no máximo 3 detalhes pequenos do kit.
+- Fundo liso e igual entre as cenas. Só transform, opacity e clip-path se mexem.
+- Título, preço e botão existem no HTML desde o começo.
+- No celular (375 px): menos imagens, nada rolando para o lado, botões com 44 px.
+- Com prefers-reduced-motion, a página mostra o quadro final de cada cena.
+- Não invente número, depoimento nem ingrediente. Onde faltar, escreva [entre colchetes].
+
+Monte uma seção por vez e me mostre antes de seguir.`
+        }
+      ]
+    },
+    {
+      id: "marca",
+      num: "24",
+      short: "Vídeo de marca",
+      title: "Manual de marca em vídeo: 12 cenas para apresentar um logotipo",
+      pages: "conteúdo novo",
+      count: "12",
+      desc: "Um filme de cerca de 34 segundos que apresenta a marca inteira: o logo nascendo, a construção, as cores, a letra, o produto em uso e a assinatura. Aqui estão o vídeo, o roteiro, cada cena explicada e os pedidos prontos.",
+      origin: {
+        fields: [
+          ["Vídeo", "Post de felipealmeidavb, 23 de dezembro de 2026. A marca mostrada se chama Field."],
+          ["Como foi feito", "O autor conta na legenda que a animação foi feita com o Claude Opus 5.6 em poucos minutos. O pedido original dele não é público."],
+          ["Como escrevi", "Vi o vídeo quadro a quadro, medi o tempo de cada cena e escrevi os pedidos do zero, para funcionar com qualquer marca."],
+          ["Ilustrações", "As cenas daqui usam uma marca inventada, chamada Aurora, para não copiar a identidade do vídeo."]
+        ],
+        links: [{ label: "Abrir no Instagram", url: "https://www.instagram.com/p/DhS7hwHqeco/" }]
+      },
+      first: [
+        {
+          type: "watch",
+          title: "O vídeo de referência",
+          items: [{ code: "DhS7hwHqeco", scene: "marca/logo-que-nasce-da-foto", label: "Manual de marca animado", text: "34 segundos, 12 cenas. Assista uma vez inteiro e outra pausando em cada troca." }]
+        },
+        {
+          type: "prompt",
+          title: "O pedido completo",
+          label: "Filme do manual de marca",
+          text: `Crie um vídeo de apresentação da marca [NOME], no estilo de um manual de marca animado.
+
+A MARCA
+- Logo: [arquivo SVG, com cada parte separada] e assinatura completa: [arquivo SVG]
+- Frase da marca: [até 5 palavras]
+- Cores: [nome bonito + código hex de 3 ou 4 cores]
+- Fonte: [nome, de preferência variável, com licença de uso]
+- O que a marca faz: [uma frase]
+- Fotos: [1 textura ou paisagem que represente a marca] e [3 a 6 aplicações: cartão, fachada, embalagem, tela]
+- 3 benefícios e a prova visual de cada um: [benefício: o que aparece na tela]
+- 3 verbos que resumem a marca: [verbo], [verbo], [verbo]
+
+FORMATO
+1920 x 1080, 60 quadros por segundo, de 30 a 35 segundos, em MP4. Faça em código com [HyperFrames ou Remotion].
+
+ROTEIRO
+1. (0 a 3,5 s) Foto em tela cheia. Linhas-guia finas cruzam a imagem, uma luz percorre o contorno do símbolo e as formas se enchem de cor.
+2. (3,5 a 6,2 s) O fundo vira a cor principal. O símbolo se esvazia e mostra a construção: contorno, eixos e medidas. Depois se enche de novo.
+3. (6,2 a 7,8 s) O símbolo diminui e vai para o lado. As letras do nome caem no lugar, uma por uma, e a frase aparece.
+4. (7,8 a 9,2 s) O símbolo vira ícone de aplicativo. A câmera se afasta e mostra o ícone na tela de um celular.
+5. (9,2 a 11,6 s) Cada cor toma a tela inteira por 0,6 s, com nome, código e o símbolo gigante em marca-d'água. No fim, todas se juntam em uma paleta.
+6. (11,6 a 12,6 s) O nome da fonte em letra enorme. O peso passa do fino ao grosso, como uma onda.
+7. (12,6 a 13,6 s) Um número grande rola como contador, na fonte da marca.
+8. (13,6 a 14,2 s) A tela se quebra em quadradinhos com o símbolo e eles viram a próxima cena.
+9. (14,2 a 17,4 s) O produto em uso, com números e gráficos se mexendo.
+10. (17,4 a 26,6 s) Os 3 benefícios. Cada um tem uma frase de até 5 palavras e uma imagem que prova a frase.
+11. (26,6 a 28 s) Um mural inclinado com todas as aplicações. A câmera entra em uma delas.
+12. (28 a 34 s) Os 3 verbos, um por tela, cada um em uma cor. O símbolo se monta de novo, o nome entra e tudo para por 2 segundos.
+
+MOVIMENTO
+- Uma coisa principal por vez. O resto fica quieto.
+- Entradas desaceleram no fim (0,5 a 0,7 s). Saídas são mais rápidas (0,3 s).
+- Nas trocas de cena, use um elemento da cena anterior para abrir a próxima. Desfoque de movimento só enquanto anda.
+- Não repita o mesmo tipo de troca duas vezes seguidas.
+- Todo texto fica parado pelo menos 1 segundo depois de aparecer inteiro. O logo final, 2 segundos.
+
+CUIDADOS
+- Não deforme, não gire e não mude as cores do logo quando ele estiver parado.
+- Não invente dado de cliente, prêmio nem número. Números de exemplo levam o aviso "ilustrativo".
+- Contraste de 4,5 para 1 em todo texto pequeno.
+
+COMO TRABALHAR
+1. Mostre primeiro o roteiro em uma tabela e a lista do que falta. Espere minha aprovação.
+2. Faça uma imagem parada de cada cena. Espere minha aprovação.
+3. Anime cena por cena, em arquivos separados. Se eu pedir uma mudança, refaça só aquela cena.
+4. Junte tudo, confira se nenhum texto foi cortado e entregue o MP4, uma versão vertical 9:16 e a cena final com fundo transparente.`
+        }
+      ],
+      cards: [
+        { num: "1", difficulty: "Alta", title: "Logo que nasce da foto", subtitle: "Cena 1. De 0 a 3,5 s", simple: "Uma foto que representa a marca abre o vídeo. Uma luz desenha o contorno do símbolo em cima dela, e as formas se enchem.", steps: ["A foto ocupa a tela por quase um segundo, com um movimento bem lento.", "Linhas finas cruzam a imagem e marcam onde o símbolo vai ficar.", "Pontos de luz correm pelas linhas e desenham o contorno.", "As formas se enchem de cor e a foto some atrás delas."], when: "Abertura do vídeo. É a cena que faz a pessoa parar.", avoid: "Foto de banco de imagem que serve para qualquer marca.", tech: "SVG com stroke-dashoffset para o contorno e um brilho com filter. As linhas-guia crescem com scaleX e scaleY. Veja o código pronto desta ficha.", ask: `Crie a cena de abertura do vídeo da marca [NOME], com 3,5 segundos.
+- Fundo: [foto em alta que represente a marca], com zoom lento de 100% para 105%.
+- De 0,9 a 1,8 s: linhas-guia finas cruzam a tela, alinhadas com as bordas do símbolo.
+- De 1,8 a 2,9 s: pontos de luz percorrem o contorno e desenham cada parte do símbolo.
+- De 2,9 a 3,5 s: as formas se enchem com [cor], e a foto escurece até virar [cor principal].
+- Use o SVG original do logo, sem redesenhar.` },
+        { num: "2", difficulty: "Média", title: "Planta da construção", subtitle: "Cena 2. De 3,5 a 6,2 s", simple: "O símbolo se esvazia e mostra o projeto por trás dele: contorno, eixos e medidas, como planta de casa.", steps: ["O fundo já é a cor principal da marca.", "A cor escorre para fora das formas e sobra só o contorno.", "Eixos, pontos e medidas aparecem em volta.", "A cor volta, com um brilho passando por cima."], when: "Mostrar que o logo foi pensado. Clientes valorizam essa cena.", avoid: "Medidas inventadas. Use as do arquivo original.", tech: "Contornos e guias em SVG, com o preenchimento revelado por clip-path. Medidas em fonte pequena, com contraste.", ask: `Crie a cena de construção do logo, com 2,7 segundos, sobre fundo [cor principal].
+- O preenchimento desce e some. Fica o contorno fino em [cor clara].
+- Entram os eixos, os pontos das curvas e as medidas em módulos, tiradas do SVG.
+- Uma pausa de 0,5 s para dar tempo de ler.
+- O preenchimento volta de baixo para cima e as guias somem.
+- Se o logo não segue uma malha, mostre só eixos e espaços iguais. Não force medidas.` },
+        { num: "3", difficulty: "Média", title: "Assinatura que se completa", subtitle: "Cena 3. De 6,2 a 7,8 s", simple: "O símbolo vai para o lado e abre espaço. As letras do nome caem no lugar e a frase da marca aparece.", steps: ["O símbolo encolhe e desliza, com um borrão de velocidade.", "As letras entram uma depois da outra, vindas de cima.", "A frase aparece da esquerda para a direita.", "Tudo fica parado por um segundo."], when: "Depois do símbolo e também no fim do vídeo.", avoid: "Letras quicando. O nome precisa parecer firme.", tech: "Letras separadas em SVG, com atraso de 0,03 a 0,05 s entre elas. Desfoque só durante o movimento.", ask: `Crie a cena da assinatura completa, com 1,6 segundo.
+- O símbolo sai do centro, diminui e para na posição exata da assinatura oficial: [arquivo].
+- As letras de [NOME] entram de cima, com atraso de 0,04 s entre elas, e param sem quicar.
+- A frase “[frase]” aparece da esquerda para a direita.
+- No último quadro, a assinatura é idêntica ao arquivo original.` },
+        { num: "4", difficulty: "Alta", title: "Ícone que entra no celular", subtitle: "Cena 4. De 7,8 a 9,2 s", simple: "O símbolo ganha um quadradinho e vira ícone de aplicativo. A câmera se afasta e ele está no celular.", steps: ["Um quadrado de cantos redondos se fecha em volta do símbolo.", "A câmera recua e outros ícones aparecem em volta.", "O celular surge inteiro, com um brilho atrás.", "O ícone da marca é o único com luz."], when: "Marca com aplicativo, site ou perfil em rede social.", avoid: "Marca sem presença digital. Troque por fachada, sacola ou cartão.", tech: "Uma cena só com scale de 6 para 1 e a origem no ícone. O celular pode ser SVG ou foto com a tela trocada.", ask: `Crie a cena do ícone, com 1,4 segundo.
+- Um quadrado de cantos redondos em [cor] se fecha em volta do símbolo.
+- A câmera se afasta e mostra que ele está na tela de um celular, entre ícones apagados.
+- Fundo escuro, com um brilho em [cor da marca] atrás do aparelho.
+- Alternativa se a marca não tem aplicativo: o símbolo está em [fachada, sacola, uniforme ou cartão].` },
+        { num: "5", difficulty: "Baixa", title: "Cores com nome", subtitle: "Cena 5. De 9,2 a 11,6 s", simple: "Cada cor da marca ocupa a tela inteira por um instante, com nome e código. No fim, todas viram uma paleta.", steps: ["A primeira cor invade a tela a partir do símbolo.", "Nome grande embaixo, código pequeno ao lado e o símbolo gigante quase invisível no fundo.", "A cor seguinte passa por cima, cada vez de um lado.", "As telas encolhem e formam a paleta."], when: "Qualquer marca. É a cena mais fácil de fazer e uma das mais bonitas.", avoid: "Mais de cinco cores, ou nomes sem graça como “verde 2”.", tech: "Painéis em tela cheia com clip-path ou translate. No fim, scale(.5) com a origem em cada canto.", ask: `Crie a cena das cores, com 2,4 segundos.
+- Cores: [nome e hex], [nome e hex], [nome e hex], [nome e hex].
+- Cada uma ocupa a tela por 0,6 s. Nome grande embaixo à esquerda, com hex e RGB em letra pequena.
+- O símbolo aparece gigante no canto, na mesma cor, um tom mais escuro.
+- A troca vem cada vez de um lado: esquerda, cima, direita.
+- No fim, as quatro telas encolhem ao mesmo tempo e formam a paleta.
+- Escolha texto claro ou escuro conforme o contraste de cada cor.` },
+        { num: "6", difficulty: "Média", title: "Letra em movimento", subtitle: "Cena 6. De 11,6 a 12,6 s", simple: "O nome da fonte aparece enorme e o peso das letras passa do fino ao grosso, como uma onda.", steps: ["Fundo claro e uma palavra só na tela.", "Cada letra engrossa e afina com um pequeno atraso.", "Uma régua embaixo mostra o peso, de 100 a 900.", "A onda termina no peso que a marca usa."], when: "Marca com fonte variável ou com vários pesos.", avoid: "Fonte sem licença para vídeo. Confira antes de publicar.", tech: "font-variation-settings ou font-weight animado por letra, com fonte variável. Guarde a largura para a palavra não tremer.", ask: `Crie a cena da tipografia, com 1 segundo, mostrando a fonte [nome].
+- O nome da fonte em letra gigante, na cor [cor], sobre fundo [cor].
+- O peso vai de 100 a 900 e volta, letra por letra, como uma onda.
+- Uma linha fina embaixo mostra o peso atual.
+- Termine no peso oficial dos títulos: [peso].
+- Se a fonte não for variável, alterne três pesos com corte seco.` },
+        { num: "7", difficulty: "Baixa", title: "Números que rolam", subtitle: "Cena 7. De 12,6 a 13,6 s", simple: "Um número grande gira como contador e para no valor certo. Mostra a fonte em uso e já apresenta o assunto.", steps: ["O fundo muda para a cor mais viva da marca.", "Cada algarismo rola em uma velocidade.", "Eles param da esquerda para a direita.", "Embaixo, uma linha mostra o peso usado em título, texto e número."], when: "Finanças, educação, eventos e marcas com um dado real para mostrar.", avoid: "Número inventado que pareça resultado verdadeiro.", tech: "Uma coluna de 0 a 9 por algarismo, com translateY e overflow escondido. Use tabular-nums.", ask: `Crie a cena do número, com 1 segundo.
+- Valor: [número real ou “exemplo ilustrativo”], na fonte da marca, bem grande.
+- Cada algarismo rola em uma coluna e para da esquerda para a direita.
+- Embaixo, em letra pequena: título [peso], texto [peso] e número [peso].
+- Se a marca não tem número para mostrar, use o ano de fundação ou o endereço.` },
+        { num: "8", difficulty: "Média", title: "Símbolo que vira mosaico", subtitle: "Cena 8. De 13,6 a 14,2 s", simple: "A tela se divide em quadradinhos, cada um com o símbolo, e eles viram a cena seguinte.", steps: ["Uma malha fina aparece sobre a cena.", "Os quadrados viram em onda, da direita para a esquerda.", "Por um instante, a tela é a estampa da marca.", "Os quadrados se juntam e formam a próxima imagem."], when: "Passar de uma parte do vídeo para outra e mostrar a estampa da marca.", avoid: "Usar duas vezes. É a troca mais chamativa do vídeo.", tech: "Grade de elementos com rotateY ou scale e atraso pela coluna. Em vídeo, cerca de 12 por 7 quadrados.", ask: `Crie uma troca de cena em mosaico, com 0,6 segundo.
+- A tela atual se divide em [12 por 7] quadrados.
+- Eles viram em onda, da direita para a esquerda, e mostram o símbolo em [cores da marca].
+- Em seguida viram de novo e formam a próxima cena: [descrição].
+- O mosaico também deve existir parado, em SVG, para usar como estampa em papel e embalagem.` },
+        { num: "9", difficulty: "Média", title: "Produto trabalhando", subtitle: "Cena 9. De 14,2 a 17,4 s", simple: "A marca aparece em uso: telas, peças ou o serviço acontecendo, com as cores e a letra que acabaram de ser mostradas.", steps: ["Os blocos do produto chegam e se encaixam.", "Números contam, gráficos se desenham, botões mudam.", "Uma palavra em cima diz o que está acontecendo.", "A mudança de um botão troca a cena."], when: "Logo depois da identidade. É aqui que a pessoa entende o que a marca faz.", avoid: "Tela cheia de texto miúdo. No vídeo ninguém lê.", tech: "Refaça a tela em HTML, com menos informação e letra maior. Print de tela fica borrado e não se mexe.", ask: `Crie a cena do produto em uso, com 3,2 segundos.
+- Mostre [tela, peça ou serviço], redesenhado com metade das informações e letra maior.
+- Os blocos entram em sequência e se encaixam.
+- Anime de dois a três detalhes: [número que conta], [gráfico que se desenha], [botão que muda].
+- Uma palavra ou frase curta em cima acompanha a ação: “[frase]”.
+- Dados de exemplo levam o aviso “ilustrativo”.` },
+        { num: "10", difficulty: "Alta", title: "Uma frase, uma prova", subtitle: "Cena 10. De 17,4 a 26,6 s", simple: "Cada benefício ganha uma frase curta e uma imagem que mostra a mesma ideia sem precisar explicar.", steps: ["No vídeo, “Enxergue 90 dias à frente” aparece sobre uma montanha, e o caminho até o topo é o gráfico.", "“Saiba de onde ele vem” usa o mapa do Brasil, com os estados acendendo.", "“E para onde ele vai” usa a janela de um avião.", "Cada prova tem um objeto real que se mexe."], when: "O miolo do vídeo. Três benefícios bastam.", avoid: "Ilustrar a palavra em vez da ideia. “Crescer” não precisa de foguete.", tech: "Foto de fundo com uma camada de informação por cima. O dado acompanha a forma da foto, com um traço em SVG.", ask: `Crie três cenas de benefício, com cerca de 3 segundos cada.
+1. Frase: “[até 5 palavras]”. Prova: [lugar ou objeto real] em que [dado ou detalhe] se mexe.
+2. Frase: “[até 5 palavras]”. Prova: [...]
+3. Frase: “[até 5 palavras]”. Prova: [...]
+- Antes de animar, me proponha duas ideias de imagem para cada frase. A imagem deve provar a ideia inteira, não uma palavra.
+- A informação segue a forma da foto: o caminho da montanha, a linha do horizonte, a borda da mesa.
+- A troca entre elas usa um objeto da cena: a janela abre, o mapa aproxima.` },
+        { num: "11", difficulty: "Média", title: "Parede de aplicações", subtitle: "Cena 11. De 26,6 a 28 s", simple: "Um mural inclinado mostra tudo com a marca: cartão, fachada, tela, embalagem. A câmera escolhe um e entra.", steps: ["As peças aparecem juntas, em uma parede levemente torta.", "As fileiras andam em sentidos opostos.", "A câmera acelera na direção de uma delas.", "Essa peça enche a tela e vira a cena final."], when: "Mostrar que a marca funciona em todo lugar, em pouco tempo.", avoid: "Menos de seis peças diferentes. A parede fica repetida.", tech: "Grade maior que a tela, com rotate de 8 a 12 graus. O fim é um scale com a origem na peça escolhida.", ask: `Crie o mural de aplicações, com 1,4 segundo.
+- Peças: [lista de 6 a 12 imagens: cartão, fachada, tela, embalagem, uniforme, rede social].
+- Grade inclinada uns 10 graus, com fileiras andando devagar em sentidos opostos.
+- A câmera entra na peça [nome], que preenche a tela e emenda na próxima cena.
+- Se faltarem fotos reais, faça montagens e marque quais são. Não repita a mesma imagem.` },
+        { num: "12", difficulty: "Baixa", title: "Três palavras e assinatura", subtitle: "Cena 12. De 28 a 34 s", simple: "Três verbos passam rápido, um em cada cor. O símbolo se monta de novo e a assinatura encerra o vídeo.", steps: ["Um verbo por tela, em letra grande: no vídeo são Organize, Preveja e Cresça.", "A cor seguinte nasce de um círculo no centro.", "As partes do símbolo caem e se encaixam.", "O nome entra e tudo fica parado por dois segundos."], when: "Fim do vídeo. Também funciona sozinho, como vinheta.", avoid: "Terminar sem pausa. O logo precisa ficar na memória.", tech: "clip-path: circle() para a troca de cor. A parte final é a cena 3 de novo, mais curta.", ask: `Crie o encerramento, com 6 segundos.
+- Verbos: [verbo], [verbo], [verbo]. Um por tela, 0,7 s cada, com ponto final.
+- Cada tela usa uma cor da marca. A troca é um círculo que cresce do centro.
+- As partes do símbolo caem e se encaixam em 0,8 s.
+- O nome e a frase entram. A assinatura fica parada nos últimos 2 segundos.
+- Exporte esta cena também sozinha, com 3 segundos e fundo transparente, para usar como vinheta.` }
+      ],
+      blocks: [
+        {
+          type: "table",
+          title: "O roteiro inteiro, segundo a segundo",
+          note: "Tempos medidos no vídeo, com diferença de até meio segundo. Trate como ponto de partida.",
+          headers: ["Tempo", "Cena", "O que a pessoa entende", "Como passa para a próxima"],
+          rows: [
+            ["0 a 3,5 s", "Logo que nasce da foto", "O clima da marca", "A foto escurece atrás do símbolo"],
+            ["3,5 a 6,2 s", "Planta da construção", "Foi pensado com cuidado", "O símbolo corre para o lado"],
+            ["6,2 a 7,8 s", "Assinatura que se completa", "O nome e a promessa", "O símbolo volta ao centro"],
+            ["7,8 a 9,2 s", "Ícone que entra no celular", "Vive no meu dia", "A cor da marca invade a tela"],
+            ["9,2 a 11,6 s", "Cores com nome", "As cores têm motivo", "As cores se juntam na paleta"],
+            ["11,6 a 12,6 s", "Letra em movimento", "A voz da marca", "Corte para a cor viva"],
+            ["12,6 a 13,6 s", "Números que rolam", "O assunto da marca", "A tela se quebra em quadrados"],
+            ["13,6 a 14,2 s", "Símbolo que vira mosaico", "A estampa", "Os quadrados viram o produto"],
+            ["14,2 a 17,4 s", "Produto trabalhando", "O que ela faz", "O produto encolhe até o ícone"],
+            ["17,4 a 26,6 s", "Uma frase, uma prova", "Por que eu quero", "Um objeto da cena abre a outra"],
+            ["26,6 a 28 s", "Parede de aplicações", "Funciona em todo lugar", "A câmera entra em uma peça"],
+            ["28 a 34 s", "Três palavras e assinatura", "O que eu vou lembrar", "Logo parado por 2 segundos"]
+          ]
+        },
+        {
+          type: "table",
+          title: "Adapte para a sua marca",
+          note: "O vídeo de referência é de um aplicativo de finanças. O que muda de um ramo para outro é a foto de abertura, a cena do produto e os três verbos.",
+          headers: ["Tipo de marca", "Foto de abertura", "Produto em uso", "Exemplos de verbos"],
+          rows: [
+            ["Clínica e saúde", "Luz entrando pela cortina, água calma", "Recepção, agenda, cuidado de perto", "Acolha. Cuide. Acompanhe."],
+            ["Restaurante e comida", "Massa, brasa, grãos", "Prato, cardápio, embalagem", "Prepare. Sirva. Repita."],
+            ["Arquitetura e imóveis", "Concreto com sombra, terreno visto de cima", "Planta, maquete, chave na mão", "Projete. Construa. More."],
+            ["Moda e beleza", "Tecido em movimento, pele com luz", "Etiqueta, vitrine, sacola", "Vista. Mude. Brilhe."],
+            ["Educação e cursos", "Papel, lápis, janela da sala", "Aula, material, certificado", "Aprenda. Pratique. Ensine."],
+            ["Tecnologia", "Circuito, luz na água, céu", "Telas redesenhadas, dados", "Conecte. Organize. Avance."],
+            ["Artesanato e loja local", "Madeira, barro, linha", "Mãos trabalhando, peça pronta", "Escolha. Crie. Entregue."]
+          ]
+        },
+        {
+          type: "list",
+          title: "O que separar antes de pedir",
+          items: [
+            "<strong>Logo em SVG,</strong> com cada parte separada. Com PNG não dá para desenhar o contorno nem montar as peças.",
+            "<strong>Assinatura completa</strong> em SVG: símbolo, nome e frase na posição oficial.",
+            "<strong>Cores</strong> com código hex e um nome que combine com a marca.",
+            "<strong>Fonte</strong> com licença para vídeo. As do Google Fonts podem ser usadas em projeto comercial.",
+            "<strong>Uma foto em alta</strong> que represente a marca, com pelo menos 1920 px de largura.",
+            "<strong>De 6 a 12 aplicações:</strong> cartão, fachada, embalagem, tela, uniforme, rede social.",
+            "<strong>Três benefícios</strong> com uma prova real para cada um.",
+            "<strong>Música com licença.</strong> Som de rede social não vale para anúncio nem para o site do cliente."
+          ]
+        },
+        {
+          type: "table",
+          title: "Regras de movimento para o manual",
+          note: "Coloque esta tabela no manual da marca. Assim todo vídeo e todo site se mexem do mesmo jeito.",
+          headers: ["Situação", "Duração", "Jeito de mexer", "Exemplo"],
+          rows: [
+            ["Entrada de texto ou logo", "0,5 a 0,7 s", "Rápido no começo, freia no fim", "Letras do nome"],
+            ["Saída", "0,3 s", "Acelera e some", "Fim de cada cor"],
+            ["Troca de cena", "0,3 a 0,4 s", "Um objeto puxa a próxima cena", "Símbolo que corre para o lado"],
+            ["Atraso entre letras ou peças", "0,03 a 0,05 s", "Uma depois da outra", "Nome da marca"],
+            ["Leitura", "1 s ou mais parado", "Sem movimento", "Frase da marca"],
+            ["Logo final", "2 s parado", "Sem movimento", "Último quadro"]
+          ]
+        },
+        {
+          type: "table",
+          title: "Com que ferramenta fazer",
+          headers: ["Ferramenta", "Serve para", "Precisa de", "Endereço"],
+          rows: [
+            ["HyperFrames", "O caminho mais direto: a IA escreve páginas e elas viram MP4", "Node.js 22 ou mais novo e FFmpeg", "github.com/heygen-com/hyperframes"],
+            ["Remotion", "Vídeo em React, bom para fazer várias versões do mesmo modelo", "Node.js. Confira a licença se for empresa", "remotion.dev"],
+            ["FFmpeg", "Cortar, juntar, mudar tamanho e exportar", "Instalar uma vez", "ffmpeg.org"],
+            ["IA de imagem e vídeo", "Foto de abertura e aplicações que faltam", "Conta na ferramenta escolhida", "Revise tudo que ela criar"]
+          ]
+        },
+        {
+          type: "prompt",
+          title: "Versão curta: só o logotipo",
+          label: "Vinheta de 5 segundos",
+          text: `Crie uma vinheta de 5 segundos para o logo da marca [NOME].
+- Arquivos: símbolo em SVG [arquivo], assinatura em SVG [arquivo]. Cores: [hex].
+- 0 a 1,2 s: linhas-guia finas aparecem e uma luz desenha o contorno do símbolo sobre [cor de fundo].
+- 1,2 a 2 s: as formas se enchem de cor.
+- 2 a 3 s: o símbolo vai para o lado, as letras do nome entram uma por uma e a frase aparece.
+- 3 a 5 s: tudo parado, idêntico ao arquivo original.
+- 1920 x 1080, 60 quadros por segundo.
+Entregue três arquivos: MP4 com fundo, versão com fundo transparente e versão quadrada para redes.
+Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
+        },
+        {
+          type: "prompt",
+          title: "Versão em pé para Reels e Stories",
+          label: "Vertical de 15 segundos",
+          text: `Adapte o vídeo da marca [NOME] para o formato vertical, 1080 x 1920, com 15 segundos.
+- Use só as cenas: logo que nasce da foto, cores com nome, uma frase com prova e assinatura final.
+- O primeiro segundo já mostra movimento e o símbolo. Nada de tela vazia.
+- Deixe livres os 250 px de cima e os 340 px de baixo, porque os botões do aplicativo cobrem essa área.
+- Letras pelo menos 40% maiores que na versão deitada.
+- Funciona sem som: tudo que importa está escrito.
+- Não corte a versão deitada. Reposicione cada elemento para o formato em pé.`
+        },
+        {
+          type: "callout",
+          title: "O que faz o vídeo parecer amador",
+          items: [
+            "Texto que some antes de dar tempo de ler.",
+            "Logo que muda de cor, estica ou gira sem motivo.",
+            "Todas as trocas de cena iguais.",
+            "Desfoque e brilho o tempo todo. Eles só funcionam em movimento rápido.",
+            "Mostrar o logo só no fim, sem apresentar o que a marca faz.",
+            "Copiar as cenas com o mesmo símbolo ou as mesmas cores da referência. Use a estrutura, com a identidade da sua marca."
+          ]
+        },
+        {
+          type: "list",
+          title: "Conferir antes de entregar ao cliente",
+          items: [
+            "O último quadro é igual ao arquivo oficial do logo.",
+            "Os códigos das cores na tela são os do manual.",
+            "Pausei em cada cena e nenhum texto está cortado ou com erro.",
+            "Números e telas de exemplo têm o aviso “ilustrativo”.",
+            "Tenho licença da fonte, da música e das fotos.",
+            "Existe uma versão sem som que se entende sozinha.",
+            "Assisti no celular, no tamanho em que as pessoas vão ver."
+          ]
         }
       ]
     }

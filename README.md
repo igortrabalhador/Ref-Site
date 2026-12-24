@@ -46,6 +46,8 @@ Só `title` e `simple` são obrigatórios. A ficha aparece sozinha na busca, nos
 
 **Termo, código, estilo ou item de checklist:** acrescente uma linha na lista correspondente de `content.js` (`GLOSSARY`, `SNIPPETS`, `STYLES`, `CHECKLIST`).
 
+**Vídeo de referência no topo de um assunto:** no assunto, crie `first: [{ type: "watch", title: "O vídeo de referência", items: [{ code: "CODIGO", scene: "marca/cores-com-nome", label: "Nome", text: "O que observar." }] }]`. O `code` é o pedaço do endereço do Instagram depois de `/p/` ou `/reel/`. O vídeo só carrega depois do clique.
+
 ## Publicar no Cloudflare Pages
 
 1. No painel do Cloudflare, abra **Workers & Pages** e crie uma aplicação.

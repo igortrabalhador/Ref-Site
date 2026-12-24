@@ -192,6 +192,18 @@ body:has(dialog[open]) { overflow: hidden; }
 .feature-image-box img { height: auto; }
 .recipe-card h3, .site-card-title { font-size: 14.5px; font-weight: 700; }
 .recipe-card p, .site-card-desc { font-size: 13px; }
+/* Vídeo de referência e pedido principal, antes das fichas */
+.first .prompt-body { max-height: 360px; overflow: auto; }
+.watch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; margin: 12px 0; }
+.watch { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); align-items: center; gap: 18px; padding: 14px; border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); }
+.watch:only-child { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 22px; }
+.watch:not(:only-child):has(.on) { grid-template-columns: minmax(0, 1fr); }
+.watch-view { position: relative; border-radius: var(--r-inner); overflow: hidden; }
+.watch-view .btn-primary { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.watch-view iframe { display: block; width: 100%; height: 720px; border: 0; background: #fff; }
+.watch-info { display: grid; gap: 10px; justify-items: start; }
+.watch-info h3 { font-size: 18px; letter-spacing: -.02em; }
+.watch-info p { font-size: 14.5px; color: var(--text-secondary); max-width: 52ch; }
 .empty-state h2 { color: #fff; font-size: 20px; margin-bottom: 8px; }
 .empty-state p { color: var(--text-secondary); margin-bottom: 18px; }
 .acc summary .ico { transition: transform .18s; }
@@ -324,7 +336,7 @@ body:has(dialog[open]) { overflow: hidden; }
   #glossQ { min-height: 44px; font-size: 16px; }
   .table-link { display: inline-block; padding: 14px 0; }
   .view-toggle button { padding-inline: 14px; }
-  .home-side, .two, .fields { grid-template-columns: 1fr; }
+  .home-side, .two, .fields, .watch, .watch:only-child { grid-template-columns: 1fr; }
   .anatomy { grid-template-columns: 1fr; }
   .wire { display: grid; grid-template-columns: repeat(2, 1fr); }
   .wire-part { min-height: 44px; }

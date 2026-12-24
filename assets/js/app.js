@@ -78,13 +78,14 @@ const isImpact = (it) => it.t.id === "efeitos" || /alta/i.test(it.c.difficulty |
 const NAV = [
   { label: "Início", to: "#/" }, { label: "Montar página", to: "#/montar" },
   { label: "Seções", topics: ["essenciais", "menus", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer"] },
-  { label: "Animações", topics: ["scroll", "passagens", "transicoes", "texto", "microinteracoes", "efeitos"] },
+  { label: "Animações", topics: ["scroll", "passagens", "detalhes", "transicoes", "texto", "microinteracoes", "efeitos"] },
+  { label: "Marca", topics: ["marca", "video"] },
   { label: "Bibliotecas", topics: ["bibliotecas", "premiados", "alternativas"] },
-  { label: "Skills", topics: ["skills", "skills-instaladas", "video"] },
+  { label: "Skills", topics: ["skills", "skills-instaladas"] },
   { label: "Código", to: "#/codigo" },
   { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Economia de tokens", "#/t/economia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
 ];
-const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus", passagens: "Passagens" };
+const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus", passagens: "Passagens", detalhes: "Detalhes", marca: "Marca" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
 const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
@@ -216,6 +217,8 @@ function blockInner(b, q) {
   }
   if (b.type === "recipes") { const r = b.items.filter((i) => hit(i, q)); return r.length && [plural(r.length, "receita", "receitas"), `<div class="recipes-grid">${r.map((x) => `<div class="recipe-card"><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></div>`).join("")}</div>`]; }
   if (b.type === "prompt") return hit(b, q) && ["pronto para copiar", `<div class="prompt-box"><div class="prompt-head"><span class="prompt-label">${esc(b.label || "Prompt")}</span>${copyBtn(b.text, "Copiar prompt")}</div><pre class="prompt-body" tabindex="0">${esc(b.text)}</pre></div>`];
+  /* Vídeo do Instagram: só carrega depois do clique */
+  if (b.type === "watch") return hit(b, q) && [plural(b.items.length, "vídeo", "vídeos"), `<div class="watch-grid">${b.items.map((v) => `<article class="watch" data-demo><div class="watch-view">${demo(v.scene, v.label)}<button type="button" class="btn-primary" data-act="watch" data-v="${esc(v.code)}" data-title="${esc(v.label)}">${icon("play", 14)} Assistir aqui</button></div><div class="watch-info"><h3>${esc(v.label)}</h3><p>${esc(v.text)}</p><div class="pill-row">${extLink({ label: "Abrir no Instagram", url: `https://www.instagram.com/p/${v.code}/` })}</div></div></article>`).join("")}</div><p class="hint">O vídeo toca direto do Instagram, depois do clique. Se o autor apagar o post, ele deixa de abrir, mas o que está escrito e desenhado aqui continua.</p>`];
   const rows = b.rows.filter((r) => hit(r, q));
   if (!rows.length) return "";
   const cell = (v, h) => {
@@ -281,7 +284,8 @@ function topicBody(t, list, q, h) {
   const sites = t.id === "bibliotecas" && state.diff === "all" ? SITE_REFS.filter((s) => hit(s, q)) : [];
   const pyramid = t.id === "skills" && plain ? `${sub("Pirâmide de 40 skills")}<button type="button" class="feature-image-box" data-act="zoom" data-src="${IMG_BASE}img-108.webp" data-title="Pirâmide de 40 skills" data-sub="Imagem original, p. 125"><img src="${IMG_BASE}img-108.webp" alt="Pirâmide com 40 skills organizadas por nível" width="2160" height="2700" loading="lazy" /><span class="feature-image-caption">Clique para ampliar</span></button>` : "";
   const extra = (plain ? originAcc(t.origin) : "") + blocks;
-  return `${list.length ? grid(list, h) : ""}${sites.length ? sub("Todos os sites citados") + `<div class="sites-grid">${sites.map((s) => siteCard(s)).join("")}</div>` : ""}${pyramid}${extra ? (has ? `<div class="accordion-group">${extra}</div>` : extra) : ""}`;
+  const first = plain && t.first ? `<div class="first">${t.first.map((b) => block(b, "", false)).join("")}</div>${sub(`As ${list.length} fichas`)}` : "";
+  return `${first}${list.length ? grid(list, h) : ""}${sites.length ? sub("Todos os sites citados") + `<div class="sites-grid">${sites.map((s) => siteCard(s)).join("")}</div>` : ""}${pyramid}${extra ? (has ? `<div class="accordion-group">${extra}</div>` : extra) : ""}`;
 }
 const byDiff = (i) => state.diff === "all" || norm(i.c.difficulty || "") === state.diff;
 const diffChips = (list) => { const d = ["Baixa", "Média", "Alta", "Muito alta"].filter((x) => list.some((i) => norm(i.c.difficulty) === norm(x))); return d.length < 2 ? "" : `<span class="chip-sep"></span><span class="chip-label">Dificuldade</span>${["Todas", ...d].map((x) => { const v = x === "Todas" ? "all" : norm(x); return `<button type="button" class="chip ${state.diff === v ? "active" : ""}" aria-pressed="${state.diff === v}" data-act="diff" data-v="${v}" data-k="diff-${v}">${x}</button>`; }).join("")}`; };
@@ -313,7 +317,7 @@ VIEWS.search = (raw) => {
   const q = norm(raw).trim().replace(/\s+/g, " "), ws = q.split(" ");
   const res = [...ITEMS.values()].filter((i) => ws.every((w) => i.nAll.includes(w))).map((i) => [ws.every((w) => i.nTitle.includes(w)) ? 0 : ws.every((w) => norm(i.simple).includes(w)) ? 1 : 2, i]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const gl = GLOSSARY.filter((g) => hit(g.slice(0, 3).join(" "), q)), sn = SNIPPETS.filter((s) => hit(`${s.title} ${s.how}`, q)), si = SITE_REFS.filter((s) => hit(s, q));
-  const bl = DATA.topics.map((t) => [t, [...(t.blocks || []), ...(t.blocksAfter || [])].map((b) => block(b, q, true)).join("")]).filter((x) => x[1]);
+  const bl = DATA.topics.map((t) => [t, [...(t.first || []), ...(t.blocks || []), ...(t.blocksAfter || [])].map((b) => block(b, q, true)).join("")]).filter((x) => x[1]);
   const n = res.length + gl.length + sn.length + si.length + bl.length;
   head(`Busca: ${raw}`, res.length ? plural(res.length, "ficha encontrada", "fichas encontradas") + "." : "Nenhuma ficha com esse termo.");
   filterArea.innerHTML = res.length ? `<div class="filter-strip">${mediaToggle()}</div>` : "";
@@ -550,6 +554,7 @@ const ACT = {
   gloss(b) { state.gloss = b.dataset.v; refresh(); },
   rerun(b) { const f = $(`iframe[data-snip="${b.dataset.v}"]`); runSnippet(f); },
   play(b) { const s = $(".drawer-demo .demo", drawer), on = !s.classList.contains("play"); play(s, on); b.innerHTML = icon(on ? "pause" : "play", 15); },
+  watch(b) { const v = b.closest(".watch-view"), a = b.dataset; v.classList.add("on"); v.innerHTML = `<iframe src="https://www.instagram.com/p/${a.v}/embed/" title="Vídeo: ${esc(a.title)}" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="autoplay; encrypted-media; fullscreen" tabindex="0"></iframe>`; $("iframe", v).focus(); },
   zoom(b) { lbList = $$('[data-act="zoom"]', drawer.open ? drawer : main); showPhoto(lbList.indexOf(b)); },
   close: closeItem,
   motion() { state.motion = !state.motion; store.set("motion", state.motion); motionUi(); $$(".demo.play").forEach((s) => play(s, false)); eye.disconnect(); watch(main); toast(state.motion ? "As ilustrações se movem ao passar o mouse." : "Ilustrações paradas."); },
