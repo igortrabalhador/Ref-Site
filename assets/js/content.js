@@ -204,6 +204,8 @@ const INSTALLED = {
 
 /* Uma frase por tópico e por onde começar */
 const TOPIC_TIPS = {
+  fontes: ["Escolha a letra, toque em baixar e veja com o que combina.", "onest"],
+  "pos-site": ["O site está no ar. Agora faça o Google encontrar.", "google-search-console"],
   servicos: ["A parte da página que responde: o que você faz?", "interactive-list"], portfolio: ["A parte que prova que você sabe fazer.", "hotel-slider"],
   "como-funciona": ["A parte que tira o medo de contratar: o que acontece depois do clique?", "staircase"], hero: ["A primeira tela. Em 5 segundos a pessoa decide se fica.", "swiss-editorial"],
   footer: ["A última impressão. Bom lugar para uma imagem marcante.", "duotone"], imagem: ["Jeitos de a foto conduzir a pessoa pela página.", "edge-to-edge"],
@@ -273,18 +275,6 @@ const PAGE_PARTS = [
   { id: "footer", name: "Rodapé", h: 26, why: "Fecha com os links úteis e uma última imagem.", picks: ["footer/duotone", "footer/high-key", "footer/golden-hour", "footer/starfield", "footer/speed-lines", "footer/sky-swap", "footer/oil-painting", "footer/hatching"] },
 ];
 
-const PRESETS = [
-  { id: "servicos", name: "Serviços e consultoria", scene: "essenciais/hero-dividido", goal: "pedir orçamento", style: "sobrio", skill: "Hallmark", parts: { menu: 0, hero: 0, prova: 0, servicos: 0, processo: 0, equipe: 0, duvidas: 0, cta: 0, footer: 0 } },
-  { id: "clinica", name: "Clínica e saúde", scene: "essenciais/equipe-com-retratos", goal: "agendar consulta", style: "calmo", skill: "Hallmark", parts: { menu: 0, hero: 0, servicos: 0, processo: 1, equipe: 0, duvidas: 0, contato: 1, cta: 0, footer: 1 } },
-  { id: "portfolio", name: "Portfólio criativo", scene: "portfolio/photo-row", goal: "entrar em contato", style: "editorial", skill: "Antialgorithm", parts: { menu: 1, hero: 4, portfolio: 0, galeria: 2, prova: 0, cta: 0, footer: 3 } },
-  { id: "saas", name: "Software e tecnologia", scene: "bibliotecas/boardui", goal: "criar conta de teste", style: "tecnico", skill: "ui-ux-pro-max-skill", parts: { menu: 0, hero: 0, prova: 1, processo: 3, servicos: 3, precos: 1, duvidas: 0, cta: 0, footer: 0 } },
-  { id: "premium", name: "Imóveis e hotelaria", scene: "imagem/image-trio", goal: "agendar visita", style: "luxo", skill: "Antialgorithm", parts: { menu: 1, hero: 3, galeria: 3, portfolio: 0, prova: 0, contato: 1, cta: 1, footer: 2 } },
-  { id: "produto", name: "Produto físico", scene: "efeitos/3d-product-flip", goal: "comprar", style: "vibrante", skill: "Hallmark", parts: { menu: 0, hero: 0, galeria: 8, prova: 2, precos: 0, duvidas: 0, cta: 0, footer: 0 } },
-  { id: "evento", name: "Evento ou curso", scene: "texto/placa-de-aeroporto", goal: "garantir a inscrição", style: "vibrante", skill: "Hallmark", parts: { menu: 1, hero: 2, processo: 0, equipe: 0, prova: 0, precos: 0, duvidas: 0, cta: 0, footer: 4 } },
-  { id: "local", name: "Restaurante e loja local", scene: "essenciais/contato-com-mapa", goal: "reservar ou visitar", style: "artesanal", skill: "Antialgorithm", parts: { menu: 1, hero: 2, galeria: 0, servicos: 0, prova: 0, contato: 1, footer: 6 } },
-];
-
-/* ---------- Estilos: cores e fontes ---------- */
 const STYLES = [
   { id: "sobrio", name: "Sóbrio", mood: "Consultoria, direito, finanças", c: ["#F6F5F1", "#1D2A35", "#B4512D", "#DAD6CB"], f: ["Libre Franklin", "Libre Franklin"], w: 700 },
   { id: "calmo", name: "Calmo", mood: "Saúde, bem-estar, terapia", c: ["#F3F7F4", "#17362E", "#2C7A5F", "#D3E3DA"], f: ["Figtree", "Figtree"], w: 600 },
@@ -484,6 +474,25 @@ const GLOSSARY = [
 
 /* ---------- Checklist ---------- */
 const CHECKLIST = [
+  { name: "Polimento antes de publicar", scene: "g/critica", items: [
+    ["Menos linhas de alinhamento","Textos, botões e imagens começam nas mesmas poucas linhas."],
+    ["Metatags e imagem de prévia","O link compartilhado mostra o nome certo e uma foto, não o título de fábrica."],
+    ["Animação a 24 quadros ou mais","Abaixo disso o movimento parece travado."],
+    ["Tons da mesma família","Os cinzas e fundos puxam para o mesmo matiz."],
+    ["Botão em uma linha só","Encurte o texto ou alargue o botão, principalmente no celular."],
+    ["Degradê suave","Com pontos intermediários, sem a faixa marcada no meio."],
+    ["Zero cortado em códigos","Para ninguém confundir 0 com a letra O. No CSS: font-variant-numeric: slashed-zero."],
+    ["Esmaecer o grupo de uma vez","Peças sobrepostas somem juntas, sem mostrar a de trás."],
+    ["Marcação que sobra um pouco","O destaque de um item passa de leve a borda do texto e o texto não pula."],
+    ["Usar o meu sistema de design","As mesmas cores, fontes e espaços em todas as telas."],
+    ["Manter o anel de foco","Quem usa o teclado precisa ver onde está."],
+    ["Nada rola para o lado","Teste em 375 px; links longos precisam quebrar."],
+    ["Sem texto pequeno e fino","Letra miúda pede peso normal ou mais."],
+    ["Urgência em palavras","Escreva Atrasado ou Últimas vagas; não dependa só da cor, e só se for verdade."],
+    ["Tela cheia com svh","100svh não corta conteúdo quando a barra do celular aparece."],
+    ["Sombra com um toque da cor","Sombra cinza sobre fundo colorido parece sujeira."],
+    ["Aspas penduradas","As aspas ficam para fora e as linhas começam alinhadas. No CSS: hanging-punctuation, com recuo manual onde não houver."]
+  ] },
   { name: "Antes de desenhar", scene: "g/plano", items: [["Sei qual é a única ação que quero do visitante", "Se são duas, escolha a principal."], ["Sei quem é o visitante e de onde ele vem", "Anúncio, Google e Instagram trazem pessoas em momentos diferentes."], ["Separei textos, fotos e depoimentos reais", "Peça autorização de uso por escrito."], ["Escolhi um estilo: cores e fontes", "Veja a página Estilos."], ["Montei o briefing", "Use o Montador deste site."], ["Abri uma conversa nova só para esta página", "Assunto antigo é relido a cada mensagem e gasta o seu limite."]] },
   { name: "Texto", scene: "skills/humanizer", items: [["O título diz o benefício em uma frase", "Leia em voz alta para alguém de fora."], ["Todo botão diz o que acontece", "“Agendar visita” é melhor que “Saiba mais”."], ["Nenhum número ou depoimento inventado", ""], ["Revisei ortografia, telefone e endereço", ""]] },
   { name: "Visual", scene: "g/critica", items: [["No máximo duas famílias de fonte", ""], ["Uma cor de destaque, usada só no que é clicável ou urgente", ""], ["No máximo dois efeitos de impacto na página", ""], ["As imagens são minhas ou têm licença", ""]] },

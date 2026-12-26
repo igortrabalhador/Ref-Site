@@ -38,7 +38,7 @@ Para abrir, dê dois cliques em `index.html`.
 }
 ```
 
-Só `title` e `simple` são obrigatórios. A ficha aparece sozinha na busca, nos favoritos e no Montador.
+Só `title` e `simple` são obrigatórios. A ficha aparece sozinha na busca e nos favoritos.
 
 **Ilustração:** é automática. O site lê o texto da ficha e escolhe a cena mais parecida. Para escolher você mesmo, acrescente `demo: "g/pesquisa"` com o nome de qualquer cena de `demos.js`.
 

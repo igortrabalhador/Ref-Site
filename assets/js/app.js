@@ -76,106 +76,29 @@ const partOf = (key) => PAGE_PARTS.find((p) => p.picks.includes(key))?.id || TOP
 const isImpact = (it) => it.t.id === "efeitos" || /alta/i.test(it.c.difficulty || "");
 
 const NAV = [
-  { label: "Início", to: "#/" }, { label: "Montar página", to: "#/montar" },
+  { label: "Início", to: "#/" },
   { label: "Seções", topics: ["essenciais", "menus", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer"] },
   { label: "Animações", topics: ["scroll", "passagens", "detalhes", "transicoes", "texto", "microinteracoes", "efeitos"] },
-  { label: "Marca", topics: ["marca", "video"] },
+  { label: "Marca", topics: ["marca", "fontes", "video"] },
+  { label: "Pós-site", topics: ["pos-site"] },
   { label: "Bibliotecas", topics: ["bibliotecas", "premiados", "alternativas"] },
   { label: "Skills", topics: ["skills", "skills-instaladas"] },
   { label: "Código", to: "#/codigo" },
   { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Economia de tokens", "#/t/economia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
 ];
-const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus", passagens: "Passagens", detalhes: "Detalhes", marca: "Marca" };
+const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus", passagens: "Passagens", detalhes: "Detalhes", marca: "Marca", fontes: "Fontes", "pos-site": "Pós-site" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
 const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
 let favs = storedList("favs").filter((k) => ITEMS.has(k));
 let checks = storedList("checks");
 
-/* ---------- Projeto ---------- */
-function presetProject(id, keep = {}) {
-  const p = PRESETS.find((x) => x.id === id) || PRESETS[0];
-  return { brand: "", audience: "", must: "", tokens: "", extras: [], ...keep, preset: p.id, goal: p.goal, style: p.style, skill: p.skill, parts: PAGE_PARTS.filter((x) => x.id in p.parts).map((x) => ({ id: x.id, pick: x.picks[p.parts[x.id]] })) };
-}
-let project = store.get("project", null);
-const validProject = (p) => p && Array.isArray(p.parts) && Array.isArray(p.extras);
-if (validProject(project)) {
-  project.parts = project.parts.filter((s) => PART.has(s?.id) && ITEMS.has(s.pick));
-  project.extras = project.extras.filter((k) => ITEMS.has(k));
-} else project = null;
-const saveProject = () => store.set("project", project);
-const inProject = (key) => !!project && (project.parts.some((s) => s.pick === key) || project.extras.includes(key));
-
-function addToProject(key) {
-  const before = JSON.stringify(project);
-  project ||= presetProject("servicos");
-  const part = partOf(key), it = ITEMS.get(key);
-  let msg;
-  if (part) {
-    const cur = project.parts.find((s) => s.id === part);
-    if (cur) { msg = `${PART.get(part).name}: agora com ${it.c.title}.`; cur.pick = key; }
-    else {
-      const order = PAGE_PARTS.map((p) => p.id);
-      const at = project.parts.findIndex((s) => order.indexOf(s.id) > order.indexOf(part));
-      project.parts.splice(at < 0 ? project.parts.length : at, 0, { id: part, pick: key });
-      msg = `${it.c.title} entrou na seção ${PART.get(part).name}.`;
-    }
-  } else { project.extras.push(key); msg = `${it.c.title} entrou nos detalhes do projeto.`; }
-  saveProject();
-  toast(msg, () => { project = JSON.parse(before); saveProject(); });
-}
-
-function projectWarnings(p) {
-  const w = [], all = [...p.parts.map((s) => s.pick), ...p.extras].map((k) => ITEMS.get(k));
-  const heavy = all.filter(isImpact);
-  if (heavy.length > 2) w.push(`São ${heavy.length} efeitos difíceis ou de impacto (${heavy.map((i) => i.c.title).join(", ")}). Fique com dois, no máximo.`);
-  if (!p.parts.some((s) => ["cta", "contato"].includes(s.id))) w.push("Falta uma seção para a pessoa agir. Adicione Chamada final ou Contato.");
-  if (!p.parts.some((s) => s.id === "hero")) w.push("A página está sem hero, que é a primeira tela.");
-  if (!p.parts.some((s) => ["prova", "numeros", "portfolio", "equipe"].includes(s.id))) w.push("Nada na página prova o que você diz. Considere Prova social, Números, Portfólio ou Equipe.");
-  const visual = p.extras.filter((k) => ["hallmark", "antialgorithm", "ui-ux-pro-max-skill", "impeccable", "design-taste-frontend"].includes(k.split("/")[1])).length;
-  if (visual && p.skill) w.push("Há mais de uma skill de direção visual. Use uma só por projeto.");
-  return w;
-}
-
 const howOf = (it) => (it.c.steps?.length ? it.c.steps.join(" ") : it.c.howText || it.c.appears || it.c.lead || it.simple);
-function projectPrompt(p) {
-  const st = STYLES.find((s) => s.id === p.style);
-  const L = [`Crie a landing page de ${p.brand || "[nome da marca]"}, para ${p.audience || "[quem é o público]"}.`, `A ação principal do visitante é: ${p.goal || "[ação principal]"}.`];
-  if (p.must) L.push(`Não pode faltar: ${p.must}`);
-  L.push("", "SEÇÕES, NESTA ORDEM");
-  p.parts.forEach((s, i) => {
-    const it = ITEMS.get(s.pick);
-    L.push(`${i + 1}. ${PART.get(s.id).name}, no padrão "${it.c.title}"`, `   Objetivo: ${PART.get(s.id).why}`, `   Como funciona: ${howOf(it)}`);
-    if (it.c.tech) L.push(`   Técnica: ${it.c.tech}`);
-  });
-  if (p.extras.length) { L.push("", "DETALHES DE ACABAMENTO"); p.extras.forEach((k) => { const it = ITEMS.get(k); L.push(`- ${it.c.title} (${it.t.short}): ${it.isSkill && it.ask ? it.ask : it.simple}`); }); }
-  L.push("", "VISUAL");
-  if (st) L.push(`Estilo ${st.name.toLowerCase()}. Fundo ${st.c[0]}, texto ${st.c[1]}, destaque ${st.c[2]}, linhas e áreas de apoio ${st.c[3]}.`, `Títulos em ${st.f[0]} (peso ${st.w}), textos em ${st.f[1]}.`);
-  else L.push(`Use a identidade da marca: ${p.tokens || "[cores, fontes e logo]"}.`);
-  if (p.skill) L.push(`Direção visual: use a skill ${p.skill}. Não combine com outra skill de direção visual.`);
-  L.push("", "REGRAS",
-    "- Copie a ideia dos padrões, não o visual dos sites de exemplo.",
-    "- Use só texto, foto, número e depoimento reais. Onde faltar, deixe um aviso entre colchetes.",
-    "- Uma ação principal por página, com o mesmo nome em todos os botões.",
-    "- No celular (375 px), troque efeitos de mouse por toque e simplifique o 3D.",
-    "- Anime apenas transform, opacity e clip-path, e respeite prefers-reduced-motion.",
-    "- Contraste mínimo de 4,5 para 1, tudo utilizável pelo teclado, imagens com alt e tamanho definido.",
-    "- No fim, teste em 375, 768 e 1440 px de largura e liste o que ficou pendente.",
-    "", "COMO TRABALHAR, PARA NÃO DESPERDIÇAR TOKENS",
-    "- Antes do código, mostre um plano curto com o que falta eu enviar e espere meu ok.",
-    "- Faça uma seção por vez, começando por cores, fontes, menu e primeira tela. Mostre e espere meu ok.",
-    "- Altere só o trecho necessário e não cole arquivos inteiros na resposta.",
-    "- Deixe as animações para depois que texto e fotos estiverem aprovados.",
-    "- Não pule testes para economizar.");
-  return L.join("\n");
-}
-
 function itemPrompt(it) {
   if (it.ask) return it.ask;
   if (it.t.id === "alternativas") return `Quero usar o ${it.c.title.split(" (")[0]} (${it.c.subtitle.replace(/^N/, "n")}).\n\nPara que serve: ${it.simple}\nO que evitar: ${it.avoid}\n${it.c.tech}\n\nLeia o repositório oficial (${it.c.links.at(-1).url}) e me diga, em português simples:\n1. O passo a passo para instalar no [Windows ou Mac].\n2. O que vou pagar por mês, se houver algo.\n3. Se posso usar em [uso pessoal ou trabalho de cliente].\nNão instale nada antes de eu confirmar.`;
   const c = it.c, steps = c.steps?.length ? c.steps.map((s, i) => `${i + 1}. ${s}`).join("\n") : howOf(it);
-  const p = project && (project.brand || project.audience) ? `\n\nProjeto: ${project.brand || "[marca]"}, para ${project.audience || "[público]"}.` : "";
-  return `Implemente o padrão "${c.title}" (${it.t.short}).\n\nIdeia em uma frase: ${it.simple}\n\nComo funciona:\n${steps}${c.tech ? `\n\nTécnica sugerida: ${c.tech}` : ""}${p}\n\nRequisitos:\n- Cores, fontes e cantos vêm da identidade da marca, não do exemplo.\n- Funciona com toque no celular e com teclado.\n- Respeita prefers-reduced-motion, com uma versão parada completa.\n- Conteúdo real. Onde faltar, deixe um aviso entre colchetes.`;
+  return `Implemente o padrão "${c.title}" (${it.t.short}).\n\nIdeia em uma frase: ${it.simple}\n\nComo funciona:\n${steps}${c.tech ? `\n\nTécnica sugerida: ${c.tech}` : ""}\n\nRequisitos:\n- Cores, fontes e cantos vêm da identidade da marca, não do exemplo.\n- Funciona com toque no celular e com teclado.\n- Respeita prefers-reduced-motion, com uma versão parada completa.\n- Conteúdo real. Onde faltar, deixe um aviso entre colchetes.`;
 }
 
 /* ---------- Peças de tela ---------- */
@@ -192,7 +115,6 @@ function mediaClass(id, img) {
   return id === "bibliotecas" ? "light-stage" : "";
 }
 const favBtn = (key, cls = "round-btn") => { const on = favs.includes(key); return `<button type="button" class="${cls} ${on ? "on" : ""}" data-act="fav" data-key="${key}" aria-pressed="${on}" aria-label="Favoritar ${esc(ITEMS.get(key).c.title)}" title="Favoritar">${icon("heart", 15)}</button>`; };
-const addBtn = (key) => { const on = inProject(key); return `<button type="button" class="round-btn ${on ? "on" : ""}" data-act="add" data-key="${key}" aria-label="${on ? "Já está no projeto" : "Adicionar ao projeto"}: ${esc(ITEMS.get(key).c.title)}" title="${on ? "Já está no projeto" : "Adicionar ao projeto"}" ${on ? "disabled" : ""}>${icon(on ? "check" : "plus", 15)}</button>`; };
 
 function card(it, h = 2) {
   const { c, t, key } = it, print = state.media === "print" && c.img;
@@ -200,7 +122,7 @@ function card(it, h = 2) {
     <div class="card-media ${print ? mediaClass(t.id, c.img) : "is-demo"}">${print ? `<img src="${esc(c.img)}" alt="Print de ${esc(c.title)}" loading="lazy" />` : demo(it.scene, c.title)}</div>
     <div class="card-top"><div><h${h} class="card-title"><a class="card-link" href="#/t/${key}">${esc(c.title)}</a></h${h}>${c.subtitle ? `<div class="card-subtitle">${esc(c.subtitle)}</div>` : ""}</div>${diffBadge(c.difficulty)}</div>
     <p class="card-summary">${esc(it.simple)}</p>
-    <div class="card-footer"><div class="card-links-inline">${(c.links || []).slice(0, 2).map(extLink).join("")}</div><div class="card-tools">${favBtn(key)}${addBtn(key)}</div></div>
+    <div class="card-footer"><div class="card-links-inline">${(c.links || []).slice(0, 2).map(extLink).join("")}</div><div class="card-tools">${favBtn(key)}</div></div>
   </article>`;
 }
 const grid = (list, h) => { state.collection = list.map((i) => i.key); return `<div class="cards-grid">${list.map((i) => card(i, h)).join("")}</div>`; };
@@ -256,23 +178,22 @@ const mediaToggle = () => `<div class="view-toggle" role="group" aria-label="Com
 function anatomy() {
   const p = PART.get(state.part);
   return `<div class="anatomy"><div class="wire" role="group" aria-label="Partes da página">${PAGE_PARTS.map((x) => `<button type="button" class="wire-part ${x.id === p.id ? "active" : ""}" style="--h:${x.h}" aria-pressed="${x.id === p.id}" data-act="part" data-v="${x.id}" data-k="part-${x.id}">${x.name}</button>`).join("")}</div>
-    <div class="wire-info"><h3>${p.name}</h3><p>${p.why}</p><div class="mini-grid">${p.picks.slice(0, 9).map(mini).join("")}</div>${p.picks.length > 9 ? `<p class="hint">Mais ${p.picks.length - 9} opções para esta parte no Montador.</p>` : ""}</div></div>`;
+    <div class="wire-info"><h3>${p.name}</h3><p>${p.why}</p><div class="mini-grid">${p.picks.map(mini).join("")}</div></div></div>`;
 }
 
 VIEWS.home = () => {
   const skills = [...ITEMS.values()].filter((i) => i.isSkill).length;
   const kpi = (n, l) => `<div class="kpi-item"><span class="kpi-val">${n}</span><span class="kpi-cap">${l}</span></div>`;
-  head("O que você vai criar hoje?", "Escolha o tipo de site e receba um briefing pronto, ou procure uma ideia.", `<div class="kpi-strip">${kpi(ITEMS.size - skills, "fichas ilustradas")}${kpi(skills, "skills explicadas")}${kpi(SNIPPETS.length, "códigos prontos")}</div>`, false);
+  head("O que você vai criar hoje?", "Procure uma ideia, abra a ficha e copie o prompt pronto.", `<div class="kpi-strip">${kpi(ITEMS.size - skills, "fichas ilustradas")}${kpi(skills, "skills explicadas")}${kpi(SNIPPETS.length, "códigos prontos")}</div>`, false);
   filterArea.innerHTML = "";
   const easy = ["essenciais/hero-dividido", "servicos/interactive-list", "texto/subir-da-mascara", "efeitos/clip-path-reveal", "essenciais/perguntas-em-sanfona", "microinteracoes/origin-aware-menu"];
   const deck = [["texto", "Animações de texto"], ["efeitos", "Efeitos de site"], ["scroll", "Movimento ao rolar"], ["bibliotecas", "Peças prontas"], ["skills", "Skills para a IA"]];
-  const p = project;
   main.innerHTML = `
     <section class="bento-card start"><form class="big-search" data-search role="search"><label for="homeSearch">Procurar no acervo</label><div>${icon("search", 18)}<input id="homeSearch" name="q" type="search" placeholder="Exemplo: depoimento, menu, botão" autocomplete="off" /><button class="btn-primary" type="submit">Buscar</button></div></form>
-      <h2 class="bento-title">Ou comece pelo tipo de site</h2><div class="preset-grid">${PRESETS.map((x) => `<a class="preset" href="#/montar/${x.id}" data-demo>${demo(x.scene, x.name)}<span>${esc(x.name)}</span></a>`).join("")}</div></section>
+      <div class="pill-row"><span class="chip-label">Atalhos</span>${[["fontes", "Fontes para baixar"], ["pos-site", "Aparecer no Google"], ["marca", "Vídeo de marca"], ["hero", "Primeira tela"], ["detalhes", "Detalhes que encantam"]].map(([id, l]) => `<a class="chip" href="#/t/${id}">${l}</a>`).join("")}</div></section>
     <div class="home-row"><section class="bento-card"><div class="bento-head"><h2 class="bento-title">Clique numa parte da página</h2></div><div id="anatomy">${anatomy()}</div></section>
       <div class="home-side"><section class="bento-card"><div class="bento-head"><h2 class="bento-title">Todos os assuntos</h2><a class="text-link" href="#/tudo">Ver tudo</a></div><div class="topic-grid-cal">${DATA.topics.map((t) => `<a class="cal-tile ${t.id === "essenciais" ? "featured" : ["servicos", "efeitos", "bibliotecas"].includes(t.id) ? "soft" : ""}" href="#/t/${t.id}" title="${esc(t.title)}"><span class="cal-tile-num">${t.num}</span><span class="cal-tile-lbl">${esc(SHORT[t.id] || t.short)}</span></a>`).join("")}</div></section>
-      <section class="bento-card status"><h2 class="bento-title">${p ? esc(p.brand || "Seu projeto") : "Nenhum projeto ainda"}</h2><p>${p ? `${plural(p.parts.length, "seção escolhida", "seções escolhidas")}, estilo ${esc((STYLES.find((s) => s.id === p.style)?.name || "da marca").toLowerCase())}.` : "Monte a primeira página em poucos cliques. Tudo fica salvo neste navegador."}</p><a class="btn-primary" href="#/montar">${p ? "Continuar projeto" : "Montar página"}</a><p class="hint"><a class="text-link" href="#/favoritos">${plural(favs.length, "favorito", "favoritos")}</a> · <a class="text-link" href="#/checklist">${checks.length} de ${CHECKLIST.reduce((n, g) => n + g.items.length, 0)} itens do checklist</a></p></section></div></div>
+      <section class="bento-card status"><h2 class="bento-title">Seus guardados</h2><p>Tudo fica salvo neste navegador.</p><a class="btn-primary" href="#/favoritos">${plural(favs.length, "favorito", "favoritos")}</a><p class="hint"><a class="text-link" href="#/checklist">${checks.length} de ${CHECKLIST.reduce((n, g) => n + g.items.length, 0)} itens do checklist</a></p></section></div></div>
     <section class="bento-card"><div class="bento-head"><h2 class="bento-title">Coleções</h2></div><div class="history-deck">${deck.map(([id, title], i) => { const n = itemsOf(id).length; return `<a class="deck-card ${i ? "" : "featured"}" href="#/t/${id}" data-demo>${demo(itemsOf(id)[i ? 0 : 7].scene, title)}<div><h3 class="deck-title">${title}</h3><p class="deck-desc">${esc(TOPIC_TIPS[id][0])}</p></div><span class="deck-metric">${n}</span></a>`; }).join("")}</div></section>
     ${sub("Fáceis de fazer, com bom resultado")}${grid(easy.map((k) => ITEMS.get(k)), 3)}
     ${sub("Sites para buscar inspiração")}<div class="sites-grid">${SITE_REFS.slice(0, 8).map((s) => siteCard(s)).join("")}</div>`;
@@ -372,7 +293,7 @@ VIEWS.styles = () => {
   head("Cores e fontes", `${STYLES.length} combinações prontas, com contraste calculado.`);
   subnav("#/estilos");
   main.innerHTML = `<div class="style-grid">${STYLES.map((s) => { const [bg, tx, ac, sp] = s.c; return `<article class="style-card"><div class="specimen" style="background:${bg};color:${tx};font-family:'${s.f[1]}',sans-serif"><p class="spec-title" style="font-family:'${s.f[0]}',serif;font-weight:${s.w}">Um título que convida</p><p>Este é o texto de apoio, no tamanho em que as pessoas vão ler.</p><span class="spec-btn" style="background:${ac};color:${onColor(ac)}">Botão principal</span><span class="spec-line" style="background:${sp}"></span></div>
-    <div class="style-info"><h2>${s.name}</h2><p>${s.mood}</p><div class="swatches">${s.c.map((c, i) => `<button type="button" class="swatch" data-act="copy" data-copy="${COPIES.push(c.toUpperCase()) - 1}" aria-label="Copiar ${c}, cor de ${["fundo", "texto", "destaque", "apoio"][i]}"><i style="background:${c}"></i><span>${c.toUpperCase()}</span></button>`).join("")}</div><p class="hint">${s.f[0] === s.f[1] ? `Fonte: ${s.f[0]}` : `Título: ${s.f[0]}. Texto: ${s.f[1]}`}. Contraste do texto: ${ratioTxt(ratio(bg, tx))}.</p><div class="pill-row"><button type="button" class="btn-primary" data-act="use-style" data-v="${s.id}">Usar no projeto</button>${copyBtn(styleCss(s), "Copiar CSS", "chip")}</div></div></article>`; }).join("")}</div>
+    <div class="style-info"><h2>${s.name}</h2><p>${s.mood}</p><div class="swatches">${s.c.map((c, i) => `<button type="button" class="swatch" data-act="copy" data-copy="${COPIES.push(c.toUpperCase()) - 1}" aria-label="Copiar ${c}, cor de ${["fundo", "texto", "destaque", "apoio"][i]}"><i style="background:${c}"></i><span>${c.toUpperCase()}</span></button>`).join("")}</div><p class="hint">${s.f[0] === s.f[1] ? `Fonte: ${s.f[0]}` : `Título: ${s.f[0]}. Texto: ${s.f[1]}`}. Contraste do texto: ${ratioTxt(ratio(bg, tx))}.</p><div class="pill-row">${copyBtn(styleCss(s), "Copiar CSS", "btn-primary")}<a class="chip" href="#/t/fontes">Ver fontes para baixar</a></div></div></article>`; }).join("")}</div>
     ${sub("Teste a sua combinação")}<section class="bento-card contrast"><div class="field"><label for="cTxt">Cor do texto</label><input type="color" id="cTxt" value="#1d2a35" /></div><div class="field"><label for="cBg">Cor do fundo</label><input type="color" id="cBg" value="#f6f5f1" /></div><div id="cOut" aria-live="polite">${contrastBox("#1d2a35", "#f6f5f1")}</div></section>
     ${sub("Três regras que resolvem quase tudo")}<ul class="prose-list numbered"><li>Uma cor de destaque só, usada no que a pessoa pode clicar.</li><li>Uma família de fonte já basta. Duas só quando o contraste entre elas for claro.</li><li>Texto corrido com 16 px ou mais e linhas de até 75 letras.</li></ul>`;
 };
@@ -384,35 +305,6 @@ VIEWS.check = () => {
   head("Checklist", "Do primeiro rascunho ao site no ar. O que você marcar fica salvo neste navegador.");
   subnav("#/checklist");
   main.innerHTML = `<div id="checkBar">${checkBar()}</div><div class="check-grid">${CHECKLIST.map((g) => `<section class="bento-card check-card" data-demo>${demo(g.scene, g.name)}<h2 class="bento-title">${g.name}</h2><ul>${g.items.map(([t, d]) => { const id = slug(g.name + " " + t); return `<li><input type="checkbox" id="k-${id}" data-check="${id}" ${checks.includes(id) ? "checked" : ""} /><label for="k-${id}">${esc(t)}${d ? `<small>${esc(d)}</small>` : ""}</label></li>`; }).join("")}</ul></section>`).join("")}</div>`;
-};
-
-/* Montador */
-const promptBox = () => { const t = projectPrompt(project); return `<div class="prompt-box"><div class="prompt-head"><span class="prompt-label">Seu briefing</span><button type="button" class="copy-btn" data-act="download">Baixar</button></div><pre class="prompt-body" tabindex="0">${esc(t)}</pre></div>`; };
-const warnBox = () => { const w = projectWarnings(project); return w.length ? `<ul class="warns">${w.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : '<p class="ok-line">Nenhum problema encontrado na estrutura.</p>'; };
-VIEWS.build = (preset) => {
-  if (preset && PRESETS.some((p) => p.id === preset)) {
-    const old = project;
-    project = presetProject(preset, old ? { brand: old.brand, audience: old.audience, must: old.must, tokens: old.tokens, extras: old.extras } : {});
-    saveProject();
-    history.replaceState(null, "", "#/montar");
-    state.base = "#/montar";
-    if (old && old.preset !== preset) toast(`Modelo trocado para ${PRESETS.find((p) => p.id === preset).name}.`, () => { project = old; saveProject(); });
-  }
-  if (!project) { project = presetProject("servicos"); saveProject(); }
-  const p = project, missing = PAGE_PARTS.filter((x) => !p.parts.some((s) => s.id === x.id));
-  const txt = (k, l, ph, area) => `<div class="field"><label for="f-${k}">${l}</label>${area ? `<textarea id="f-${k}" data-field="${k}" rows="3" placeholder="${ph}">${esc(p[k])}</textarea>` : `<input id="f-${k}" data-field="${k}" type="text" value="${esc(p[k])}" placeholder="${ph}" autocomplete="off" />`}</div>`;
-  const skills = ["Hallmark", "Antialgorithm", "ui-ux-pro-max-skill", "impeccable", "design-taste-frontend"];
-  head("Montar página", "Escolha as partes, ajuste e copie o briefing pronto para a IA.");
-  filterArea.innerHTML = "";
-  main.innerHTML = `<div class="build"><div class="build-form">
-    <section class="step"><h2>Tipo de site</h2><div class="preset-grid small">${PRESETS.map((x) => `<button type="button" class="preset ${p.preset === x.id ? "active" : ""}" aria-pressed="${p.preset === x.id}" data-act="preset" data-v="${x.id}" data-k="preset-${x.id}" data-demo>${demo(x.scene, x.name)}<span>${esc(x.name)}</span></button>`).join("")}</div></section>
-    <section class="step"><h2>Sobre o projeto</h2><div class="fields">${txt("brand", "Nome da marca", "Exemplo: Padaria Aurora")}${txt("audience", "Para quem é", "Exemplo: moradores do bairro")}${txt("goal", "O que a pessoa deve fazer", "Exemplo: agendar visita")}${txt("must", "O que não pode faltar", "Exemplo: horário, telefone, fotos da equipe", true)}</div></section>
-    <section class="step"><h2>Partes da página</h2><ol class="sec-list">${p.parts.map((s, i) => { const part = PART.get(s.id), opts = part.picks.includes(s.pick) ? part.picks : [s.pick, ...part.picks]; return `<li class="sec-row" data-demo><a class="sec-thumb" href="#/t/${s.pick}" aria-label="Ver ${esc(ITEMS.get(s.pick).c.title)}">${demo(ITEMS.get(s.pick).scene, ITEMS.get(s.pick).c.title)}</a><div class="sec-main"><label for="s-${s.id}">${part.name}</label><select id="s-${s.id}" data-pick="${i}" data-k="pick-${s.id}">${opts.map((k) => `<option value="${k}" ${k === s.pick ? "selected" : ""}>${esc(ITEMS.get(k).c.title)}${ITEMS.get(k).c.difficulty ? `, dificuldade ${ITEMS.get(k).c.difficulty.toLowerCase()}` : ""}</option>`).join("")}</select><p>${esc(ITEMS.get(s.pick).simple)}</p></div><div class="sec-tools"><button type="button" class="round-btn" data-act="move" data-v="${i}" data-d="-1" data-k="up-${s.id}" aria-label="Subir ${part.name}" ${i ? "" : "disabled"}>${icon("up", 15)}</button><button type="button" class="round-btn" data-act="move" data-v="${i}" data-d="1" data-k="down-${s.id}" aria-label="Descer ${part.name}" ${i < p.parts.length - 1 ? "" : "disabled"}>${icon("down", 15)}</button><button type="button" class="round-btn" data-act="del" data-v="${i}" aria-label="Remover ${part.name}">${icon("close", 14)}</button></div></li>`; }).join("")}</ol>
-      ${missing.length ? `<div class="pill-row"><span class="chip-label">Adicionar</span>${missing.map((x) => `<button type="button" class="chip" data-act="add-part" data-v="${x.id}">${icon("plus", 12)} ${x.name}</button>`).join("")}</div>` : ""}
-      ${p.extras.length ? `<h3 class="mini-head">Detalhes de acabamento</h3><div class="pill-row">${p.extras.map((k) => `<button type="button" class="chip" data-act="del-extra" data-v="${k}" aria-label="Remover ${esc(ITEMS.get(k).c.title)}">${esc(ITEMS.get(k).c.title)} ${icon("close", 11)}</button>`).join("")}</div>` : '<p class="hint">Para somar uma animação ou skill, abra a ficha dela e toque em “Adicionar ao projeto”.</p>'}</section>
-    <section class="step"><h2>Visual</h2><div class="style-pick">${STYLES.map((s) => `<button type="button" class="style-opt ${p.style === s.id ? "active" : ""}" aria-pressed="${p.style === s.id}" data-act="style" data-v="${s.id}" data-k="style-${s.id}"><span class="dots">${s.c.slice(0, 3).map((c) => `<i style="background:${c}"></i>`).join("")}</span><b>${s.name}</b><small>${s.mood}</small></button>`).join("")}<button type="button" class="style-opt ${p.style === "marca" ? "active" : ""}" aria-pressed="${p.style === "marca"}" data-act="style" data-v="marca" data-k="style-marca"><b>Minha marca</b><small>Já tenho cores e fontes</small></button></div>${p.style === "marca" ? txt("tokens", "Cores e fontes da marca", "Exemplo: azul #0A2540, fonte Figtree") : ""}
-      <div class="field"><label for="f-skill">Skill de direção visual</label><select id="f-skill" data-field="skill" data-k="skill">${skills.map((s) => `<option ${p.skill === s ? "selected" : ""}>${s}</option>`).join("")}<option value="" ${p.skill ? "" : "selected"}>Nenhuma</option></select></div></section>
-  </div><aside class="build-side" aria-label="Resultado"><div class="build-actions"><button type="button" class="btn-primary" data-act="copy-project">Copiar briefing</button><a class="chip" href="#/checklist">Abrir checklist</a></div><div id="warns" aria-live="polite">${warnBox()}</div><div class="page-map" role="group" aria-label="Prévia da ordem das seções" tabindex="0">${p.parts.map((s) => `<div data-demo><span>${PART.get(s.id).name}</span>${demo(ITEMS.get(s.pick).scene, PART.get(s.id).name)}</div>`).join("")}</div><div id="promptOut">${promptBox()}</div><p class="hint">O briefing já inclui regras para gastar menos tokens. Veja também os <a class="text-link" href="#/t/economia">15 hábitos de economia</a> e as <a class="text-link" href="#/t/premiados">páginas premiadas</a>.</p></aside></div>`;
 };
 
 /* ---------- Ficha completa ---------- */
@@ -428,7 +320,7 @@ function openItem(it) {
   drawer.innerHTML = `<div class="drawer-in"><header class="drawer-head"><div><p class="drawer-sub">${esc(t.short)}</p><h2 class="drawer-title" tabindex="-1">${esc(c.title)}</h2>${c.subtitle ? `<p class="drawer-sub">${esc(c.subtitle)}</p>` : ""}</div><div class="card-tools">${favBtn(key)}<button type="button" class="round-btn" data-act="close" aria-label="Fechar ficha">${icon("close", 15)}</button></div></header>
     <div class="drawer-demo">${demo(it.scene, c.title, true)}<button type="button" class="round-btn solid" data-act="play" aria-label="Pausar ou tocar a ilustração" title="Pausar ou tocar">${icon("pause", 15)}</button></div>
     <p class="drawer-simple">${esc(it.simple)}</p>
-    <div class="drawer-actions">${copyBtn(prompt, it.isSkill ? "Copiar pedido" : "Copiar prompt", "btn-primary")}<button type="button" class="chip" data-act="add" data-key="${key}" ${inProject(key) ? "disabled" : ""}>${inProject(key) ? "Já está no projeto" : "Adicionar ao projeto"}</button>${snip ? `<a class="chip" href="#/codigo/${snip.id}">Ver código pronto</a>` : ""}${c.difficulty ? `<span class="badge">Dificuldade ${esc(c.difficulty.toLowerCase())}</span>` : ""}</div>
+    <div class="drawer-actions">${copyBtn(prompt, it.isSkill ? "Copiar pedido" : "Copiar prompt", "btn-primary")}${snip ? `<a class="chip" href="#/codigo/${snip.id}">Ver código pronto</a>` : ""}${c.difficulty ? `<span class="badge">Dificuldade ${esc(c.difficulty.toLowerCase())}</span>` : ""}</div>
     ${it.isSkill && it.ask ? sec("Como pedir", `<p class="ask">${esc(it.ask)}</p>`) : ""}
     ${sec(esc(c.stepsTitle || "Como funciona"), c.steps?.length ? `<ol class="drawer-list">${c.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : para(c.howText))}
     ${sec("O que aparece na tela", para(c.appears))}${c.lead && c.lead !== it.simple ? sec("Em detalhes", para(c.lead)) : ""}
@@ -460,7 +352,13 @@ const eye = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.target.matches("iframe")) { if (e.isIntersecting && !e.target.getAttribute("src")) runSnippet(e.target); return; }
   play($(".demo", e.target), e.isIntersecting && canMove());
 }), { threshold: 0.35 });
-function watch(root) { $$(touch.matches ? ".stage" : "[data-auto]", root).forEach((el) => eye.observe(el)); $$("iframe[data-snip]", root).forEach((el) => eye.observe(el)); }
+/* Letras da aba Fontes: só baixam quando uma ficha de fonte aparece */
+function loadShelf() {
+  if ($("#shelfFonts")) return;
+  const fam = ["Onest", "Instrument Serif", "Instrument Sans", "Mulish", "Host Grotesk", "Schibsted Grotesk", "Space Grotesk", "Funnel Display", "Bricolage Grotesque", "Chakra Petch", "Inter Tight", "Geist", "Italiana", "Unbounded"].map((f) => "family=" + f.replace(/ /g, "+")).join("&");
+  ["https://fonts.googleapis.com/css2?" + fam + "&display=swap", ...["general-sans", "satoshi"].map((f) => "https://api.fontshare.com/v2/css?f[]=" + f + "@400,700&display=swap")].forEach((href, i) => { const l = document.createElement("link"); l.id = "shelfFonts" + (i || ""); l.rel = "stylesheet"; l.href = href; document.head.append(l); });
+}
+function watch(root) { if ($("[data-ff]", root)) loadShelf(); $$(touch.matches ? ".stage" : "[data-auto]", root).forEach((el) => eye.observe(el)); $$("iframe[data-snip]", root).forEach((el) => eye.observe(el)); }
 let hot = null;
 function setHot(host) { if (host === hot) return; if (hot) play($(".demo", hot), false); hot = host; if (hot && canMove()) play($(".demo", hot), true); }
 if (!touch.matches) document.addEventListener("pointerover", (e) => setHot(e.target.closest("[data-demo]")));
@@ -495,13 +393,12 @@ function showPhoto(i) {
 }
 
 /* ---------- Rotas ---------- */
-const ROUTES = { "": "home", montar: "build", glossario: "gloss", codigo: "code", estilos: "styles", checklist: "check", favoritos: "favs", fotos: "photos", tudo: "all", busca: "search" };
+const ROUTES = { "": "home", glossario: "gloss", codigo: "code", estilos: "styles", checklist: "check", favoritos: "favs", fotos: "photos", tudo: "all", busca: "search" };
 const decode = (v) => { try { return decodeURIComponent(v); } catch { return v; } };
 function renderBase(hash, opts = {}) {
   const [a = "", ...rest] = hash.replace(/^#\/?/, "").split("/"), arg = decode(rest.join("/"));
   if (state.base?.split("/")[1] !== hash.split("/")[1] || a === "t") state.diff = opts.keep ? state.diff : "all";
   state.base = hash; info.textContent = ""; hot = null; eye.disconnect();
-  main.classList.toggle("wide-view", a === "montar");
   if (a === "t" && TOPIC.has(arg)) VIEWS.topic(arg);
   else if (a === "busca" && arg) VIEWS.search(arg);
   else if (Object.hasOwn(ROUTES, a) && a !== "busca") VIEWS[ROUTES[a]](arg);
@@ -531,22 +428,16 @@ function route() {
   if (!first && !document.activeElement?.matches("#searchInput")) $(".hero-title")?.focus({ preventScroll: true });
   first = false;
 }
-/* Atualiza corações e botões de adicionar que já estão na tela */
+/* Atualiza os corações que já estão na tela */
 function syncTools() {
   $$('[data-act="fav"]').forEach((b) => { const on = favs.includes(b.dataset.key); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
-  $$('.round-btn[data-act="add"]').forEach((b) => { if (inProject(b.dataset.key) !== b.disabled) b.outerHTML = addBtn(b.dataset.key); });
-  $$('.chip[data-act="add"]').forEach((b) => { b.disabled = inProject(b.dataset.key); b.textContent = b.disabled ? "Já está no projeto" : "Adicionar ao projeto"; });
 }
 const closeItem = () => { if (location.hash !== state.base) location.hash = state.base; else drawer.close(); };
 
 /* ---------- Ações ---------- */
-const changeProject = (fn, msg) => { const old = JSON.stringify(project); fn(); saveProject(); refresh(); if (msg) toast(msg, () => { project = JSON.parse(old); saveProject(); }); };
 const ACT = {
   copy: (b) => copyText(COPIES[+b.dataset.copy], b),
-  "copy-project": (b) => copyText(projectPrompt(project), b),
-  download() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([projectPrompt(project)], { type: "text/markdown" })); a.download = `briefing-${slug(project.brand) || "projeto"}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
   fav(b) { const k = b.dataset.key, on = favs.includes(k); favs = on ? favs.filter((x) => x !== k) : [k, ...favs]; store.set("favs", favs); if (state.base === "#/favoritos" && !drawer.open) refresh(); else syncTools(); toast(on ? "Saiu dos favoritos." : "Guardado nos favoritos."); },
-  add(b) { addToProject(b.dataset.key); syncTools(); },
   undo() { undoFn?.(); undoFn = null; $("#toast").classList.remove("show"); refresh(); syncTools(); },
   media(b) { state.media = b.dataset.v; store.set("media", state.media); refresh(); },
   diff(b) { state.diff = b.dataset.v; refresh(); },
@@ -560,13 +451,6 @@ const ACT = {
   motion() { state.motion = !state.motion; store.set("motion", state.motion); motionUi(); $$(".demo.play").forEach((s) => play(s, false)); eye.disconnect(); watch(main); toast(state.motion ? "As ilustrações se movem ao passar o mouse." : "Ilustrações paradas."); },
   search: () => { $("#searchWrap").classList.add("open"); $("#searchInput").focus(); },
   "search-close": () => { $("#searchWrap").classList.remove("open"); $("#searchInput").value = ""; if (state.base.startsWith("#/busca")) location.hash = "#/"; },
-  preset(b) { if (b.dataset.v !== project.preset) VIEWS.build(b.dataset.v), refresh(); },
-  move(b) { const i = +b.dataset.v, j = i + +b.dataset.d; changeProject(() => { const [s] = project.parts.splice(i, 1); project.parts.splice(j, 0, s); }); },
-  del(b) { const s = project.parts[+b.dataset.v]; changeProject(() => project.parts.splice(+b.dataset.v, 1), `${PART.get(s.id).name} saiu da página.`); },
-  "add-part"(b) { const p = PART.get(b.dataset.v); addToProject(p.picks[0]); if (!project.parts.some((s) => s.id === p.id)) { project.parts.push({ id: p.id, pick: p.picks[0] }); saveProject(); } refresh(); $(`[data-k="pick-${p.id}"]`)?.focus(); },
-  "del-extra"(b) { changeProject(() => { project.extras = project.extras.filter((k) => k !== b.dataset.v); }, "Detalhe removido."); },
-  style(b) { changeProject(() => { project.style = b.dataset.v; }); },
-  "use-style"(b) { project ||= presetProject("servicos"); project.style = b.dataset.v; saveProject(); toast(`Estilo ${STYLES.find((s) => s.id === b.dataset.v).name.toLowerCase()} aplicado ao projeto.`); },
   "check-reset"() { const old = checks; checks = []; store.set("checks", checks); refresh(); toast("Checklist zerado.", () => { checks = old; store.set("checks", checks); }); },
   skip: () => $(".hero-title").focus(),
   top: () => scrollTo({ top: 0, behavior: "smooth" }),
@@ -574,8 +458,7 @@ const ACT = {
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) ACT[b.dataset.act](b); });
 document.addEventListener("input", (e) => {
   const t = e.target;
-  if (t.dataset.field) { project[t.dataset.field] = t.value; saveProject(); $("#promptOut").innerHTML = promptBox(); $("#warns").innerHTML = warnBox(); }
-  else if (t.id === "glossQ") { state.glossQ = t.value; $("#glossList").innerHTML = glossList(); watch($("#glossList")); }
+  if (t.id === "glossQ") { state.glossQ = t.value; $("#glossList").innerHTML = glossList(); watch($("#glossList")); }
   else if (t.id === "cTxt" || t.id === "cBg") $("#cOut").innerHTML = contrastBox($("#cTxt").value, $("#cBg").value);
   else if (t.id === "searchInput") { clearTimeout(searchT); searchT = setTimeout(() => runSearch(t.value), 160); }
 });
@@ -583,8 +466,7 @@ let searchT;
 function runSearch(v) { const q = v.trim(), h = q ? "#/busca/" + encodeURIComponent(q) : "#/"; if (state.base === h) return; const was = state.base.startsWith("#/busca"); history[was ? "replaceState" : "pushState"](null, "", h); renderBase(h); }
 document.addEventListener("change", (e) => {
   const t = e.target;
-  if (t.dataset.pick) changeProject(() => { project.parts[+t.dataset.pick].pick = t.value; });
-  else if (t.dataset.check) { checks = t.checked ? [...checks, t.dataset.check] : checks.filter((x) => x !== t.dataset.check); store.set("checks", checks); $("#checkBar").innerHTML = checkBar(); }
+  if (t.dataset.check) { checks = t.checked ? [...checks, t.dataset.check] : checks.filter((x) => x !== t.dataset.check); store.set("checks", checks); $("#checkBar").innerHTML = checkBar(); }
 });
 document.addEventListener("submit", (e) => { if (!e.target.matches("[data-search]")) return; e.preventDefault(); const q = new FormData(e.target).get("q").trim(); if (q) { $("#searchWrap").classList.add("open"); $("#searchInput").value = q; location.hash = "#/busca/" + encodeURIComponent(q); } else e.target.q.focus(); });
 document.addEventListener("keydown", (e) => {

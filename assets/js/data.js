@@ -106,6 +106,8 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Hero", jump: "hero", what: "5 layouts e 7 aberturas com movimento", use: "Primeira dobra" },
             { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
             { label: "Vídeo de marca", jump: "marca", what: "12 cenas, roteiro por segundo e pedido completo de um manual de marca em vídeo", use: "Apresentar um logotipo ao cliente" },
+            { label: "Fontes", jump: "fontes", what: "16 fontes grátis com link para baixar", use: "Escolher a letra da marca e do site" },
+            { label: "Depois de publicar", jump: "pos-site", what: "SEO, Google, Bing e negócio local", use: "Fazer o site aparecer depois de ir ao ar" },
             { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude: 5 passos e 6 decisões", use: "Vídeo para a página e para redes" },
             { label: "Menus diferentes", jump: "menus", what: "10 menus de sites reais, tabela de escolha e pedido pronto", use: "Escolher como o menu abre" },
             { label: "Economia de tokens", jump: "economia", what: "15 hábitos, tabelas e regras prontas para copiar", use: "Gastar menos com a IA em cada página" },
@@ -677,7 +679,7 @@ Requisitos:
       short: "Hero",
       title: "5 layouts e 7 aberturas com movimento",
       pages: "p. 38–44 e conteúdo novo",
-      count: "12",
+      count: "19",
       desc: "Cinco layouts de primeira tela para portfólio e sete aberturas com movimento para qualquer tipo de site. Use um movimento só por página.",
       origin: {
         fields: [
@@ -883,6 +885,191 @@ Requisitos:
           tech: "clip-path: circle() que cresce a partir de um canto, uma vez só no carregamento; imagem com fetchpriority=high",
           difficulty: "Baixa",
           links: [{ label: "Site do exemplo", url: "https://www.primeasialeather.com" }, { label: "Assistir no vídeo", url: "https://www.instagram.com/reel/DhRSC2dJZCf/", subtle: true }]
+        },
+        {
+          "num": "Logo que sobe",
+          "difficulty": "Média",
+          "title": "Logo gigante que abre a página",
+          "subtitle": "Visto em Telha Clarke",
+          "simple": "O nome da marca ocupa a tela, as letras deslizam para o lugar e o conjunto sobe para revelar o site.",
+          "steps": [
+            "Tela lisa só com o nome, bem grande.",
+            "As letras entram deslizando, uma depois da outra.",
+            "O nome sobe para o topo e vira o cabeçalho.",
+            "A primeira tela aparece por baixo."
+          ],
+          "when": "Marca com nome curto e letra bonita: estúdio, arquitetura, moda.",
+          "avoid": "Nome comprido, ou quem precisa da informação na hora.",
+          "tech": "Uma camada fixa por cima, com as letras em spans animados por transform. Ao terminar, sai do caminho e não repete na mesma visita.",
+          "ask": "Crie uma abertura em que o nome [MARCA] aparece enorme no centro, as letras entram deslizando em sequência e depois o nome sobe e vira o cabeçalho, revelando a primeira tela. Dure no máximo 2 segundos, rode só na primeira visita e, com movimento reduzido, mostre a página já pronta.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://telhaclarke.com.au"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
+        },
+        {
+          "num": "Entrada curta",
+          "difficulty": "Baixa",
+          "title": "Entrada mínima com o logo",
+          "subtitle": "Visto em ICOMAT",
+          "simple": "Um símbolo pisca rápido, uma faixa passa e a primeira tela surge. Curto e elegante.",
+          "steps": [
+            "Fundo liso com o símbolo pequeno no meio.",
+            "Uma faixa varre a tela uma vez.",
+            "A primeira tela surge aos poucos."
+          ],
+          "when": "Quando você quer um toque de marca sem fazer ninguém esperar.",
+          "avoid": "Repetir a entrada a cada página.",
+          "tech": "CSS puro: duas camadas e @keyframes de opacity e transform. Total abaixo de 1,2 segundo.",
+          "ask": "Crie uma entrada de no máximo 1,2 segundo: o símbolo [arquivo] aparece no centro, uma faixa varre a tela e a primeira tela surge. Só CSS, sem travar o clique e sem repetir na navegação interna.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://www.icomat.co.uk"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
+        },
+        {
+          "num": "Letreiro",
+          "difficulty": "Média",
+          "title": "Letras enormes depois do carregamento",
+          "subtitle": "Visto em Better Off Studio",
+          "simple": "O logo se enche enquanto carrega, a tela de carregamento sobe e aparecem letras gigantes.",
+          "steps": [
+            "O contorno do logo vai se enchendo.",
+            "A tela de carregamento desliza para cima.",
+            "A frase principal aparece do tamanho da tela."
+          ],
+          "when": "Agência, evento, marca com personalidade forte.",
+          "avoid": "Encher uma barra falsa só para fazer suspense.",
+          "tech": "O preenchimento usa clip-path. O título usa font-size com clamp() e vw para caber do celular ao computador.",
+          "ask": "Crie uma abertura em que o logo se enche de cor, a tela sobe e revela um título gigante com a frase [FRASE]. O título precisa caber em 375 px sem rolagem lateral.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://betteroff.studio"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
+        },
+        {
+          "num": "Encolhe",
+          "difficulty": "Média",
+          "title": "Hero que encolhe ao rolar",
+          "subtitle": "Visto em Lassie",
+          "simple": "A primeira tela ocupa tudo e, quando a pessoa começa a rolar, ela diminui e vira um quadro com cantos redondos.",
+          "steps": [
+            "Foto ou vídeo em tela cheia com o título.",
+            "Ao rolar, o bloco encolhe e ganha cantos.",
+            "O conteúdo seguinte aparece em volta."
+          ],
+          "when": "Quando a foto de abertura é muito boa e a página continua logo abaixo.",
+          "avoid": "Encolher tanto que o título fique ilegível.",
+          "tech": "position: sticky e scale calculado pela rolagem (animation-timeline: scroll() onde houver suporte).",
+          "ask": "Faça a primeira tela ocupar 100% e encolher para 88% com cantos de 24 px nos primeiros 60% de rolagem da altura da tela. Só transform e border-radius. Sem suporte ou com movimento reduzido, deixe fixa.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://www.lassie.ai"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
+        },
+        {
+          "num": "Cresce",
+          "difficulty": "Média",
+          "title": "Janela pequena que vira a primeira tela",
+          "subtitle": "Visto em CoMinVi",
+          "simple": "Depois do logo, um quadro pequeno no centro cresce até virar a foto de fundo inteira.",
+          "steps": [
+            "Logo pequeno no centro de um fundo escuro.",
+            "Aparece uma janela com a imagem.",
+            "A janela cresce até as bordas.",
+            "Título e menu entram."
+          ],
+          "when": "Indústria, hotel, imóvel: marcas com imagem forte.",
+          "avoid": "Imagem pequena ou borrada, que fica pior ao crescer.",
+          "tech": "Animar clip-path: inset() da imagem em tela cheia, sem mexer em largura e altura.",
+          "ask": "Crie uma abertura em que uma janela pequena no centro cresce até ocupar a tela usando clip-path, e só então entram título e menu. A imagem é [arquivo], com pelo menos 2400 px de largura.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://www.cominvi.com.mx"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
+        },
+        {
+          "num": "Forma viva",
+          "difficulty": "Baixa",
+          "title": "Vídeo dentro de uma forma",
+          "subtitle": "Visto em Orchid",
+          "simple": "Texto à esquerda e, à direita, um vídeo abstrato que se mexe dentro de um desenho suave.",
+          "steps": [
+            "Título e botão à esquerda.",
+            "À direita, um vídeo curto em repetição, sem bordas duras.",
+            "No celular, o vídeo vai para baixo do texto."
+          ],
+          "when": "Produto difícil de fotografar: serviço, aplicativo, consultoria.",
+          "avoid": "Vídeo pesado ou com som.",
+          "tech": "<video autoplay muted loop playsinline> com mask-image. Arquivo abaixo de 2 MB e uma imagem de capa.",
+          "ask": "Monte um hero com texto à esquerda e um vídeo abstrato à direita, recortado com máscara suave. Vídeo mudo, em repetição, com imagem de capa, pausado quando o usuário pede menos movimento.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://orchid.ai"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
+        },
+        {
+          "num": "Círculo",
+          "difficulty": "Média",
+          "title": "Abertura em círculo",
+          "subtitle": "Visto em United Carriers",
+          "simple": "Um círculo se abre a partir do centro revelando a foto, e o texto entra de leve em seguida.",
+          "steps": [
+            "Tela escura com um ponto no centro.",
+            "O círculo cresce e revela a imagem.",
+            "O título sobe com um leve atraso.",
+            "Uma fonte marcante completa o efeito."
+          ],
+          "when": "Transporte, viagem, tecnologia: qualquer marca com uma foto grande boa.",
+          "avoid": "Somar outros efeitos de entrada ao mesmo tempo.",
+          "tech": "clip-path: circle(0% at 50% 50%) até circle(75%).",
+          "ask": "Revele a primeira tela com um círculo que cresce do centro (clip-path), depois suba o título linha por linha. Máximo de 1,5 segundo, sem repetir na mesma visita.",
+          "links": [
+            {
+              "label": "Ver o site",
+              "url": "https://unitedcarriers.com"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DggL9gwqxbW/"
+            }
+          ]
         }
       ],
       blocks: [
@@ -1648,7 +1835,7 @@ Requisitos:
       short: "Microinterações",
       title: "10 microinterações caprichadas que a IA não faz se você não pedir",
       pages: "p. 86–94",
-      count: "10",
+      count: "20",
       desc: "Dez transições pequenas para botões, menus, campos e ícones que dão acabamento de produto premium.",
       origin: {
         fields: [
@@ -1668,7 +1855,236 @@ Requisitos:
         { num: "07", title: "Origin-aware menu (menu que nasce do botão)", time: "0:26 a 0:31", lead: "O menu cresce a partir do botão que foi clicado, e não do nada no meio da tela.", steps: ["Ao clicar no botão de três pontos, o menu começa pequeno exatamente no canto do botão.", "Ele cresce em escala a partir desse ponto até o tamanho cheio.", "Ao fechar, encolhe de volta para o mesmo ponto. A opção perigosa (Delete) fica em vermelho no fim."], when: "Menus de contexto, dropdowns, popovers e menus de perfil.", tech: "transform-origin no canto do botão clicado; scale de 0.9 a 1 com opacity" },
         { num: "08", title: "Search expand (busca que se desenrola)", time: "0:32 a 0:36", lead: "O ícone de lupa se desenrola até virar o campo de busca e desliza para o lado.", steps: ["No início há só um botão redondo com a lupa.", "Ao clicar, o botão se alarga para a direita e vira um campo de texto, com a lupa deslizando para a ponta esquerda.", "O campo já fica pronto para digitar e mostra o atalho de teclado (⌘K) à direita."], when: "Cabeçalhos com pouco espaço, blogs, lojas e documentação.", tech: "width do container animada; ícone com translate; foco automático no input ao terminar" },
         { num: "09", title: "Velocity tilt (inclinação pela velocidade)", time: "0:37 a 0:40", lead: "O balão com o valor de um slider balança de acordo com a velocidade com que a pessoa arrasta.", steps: ["Ao arrastar o controle do slider, um balão escuro mostra o valor atual acima dele.", "Quanto mais rápido o arraste, mais o balão se inclina para trás, como se tivesse peso.", "Quando a pessoa para, o balão balança um pouco e se endireita."], when: "Sliders de preço, volume, calculadoras e configuradores. Fica melhor em produtos com tom lúdico.", tech: "Velocidade do arraste calculada a cada frame; rotate do balão proporcional, com spring para voltar" },
-        { num: "10", title: "Liquid heart (coração líquido)", time: "0:41 a 0:47", lead: "O coração de curtir se enche como um copo, o líquido balança e depois assenta.", steps: ["O coração começa só com o contorno preto.", "Ao clicar, um líquido vermelho sobe de baixo para cima, com a superfície ondulando.", "Quando enche, o líquido balança mais uma vez e para, e o contorno some."], when: "Curtir, favoritar ou salvar em apps e lojas. Vale para momentos de recompensa, não para ações sérias.", tech: "SVG com clipPath no formato do coração; onda em SVG que sobe com translateY e balança em loop curto" }
+        { num: "10", title: "Liquid heart (coração líquido)", time: "0:41 a 0:47", lead: "O coração de curtir se enche como um copo, o líquido balança e depois assenta.", steps: ["O coração começa só com o contorno preto.", "Ao clicar, um líquido vermelho sobe de baixo para cima, com a superfície ondulando.", "Quando enche, o líquido balança mais uma vez e para, e o contorno some."], when: "Curtir, favoritar ou salvar em apps e lojas. Vale para momentos de recompensa, não para ações sérias.", tech: "SVG com clipPath no formato do coração; onda em SVG que sobe com translateY e balança em loop curto" },
+        {
+          "num": "Tema",
+          "difficulty": "Média",
+          "title": "Troca de tema que escorre",
+          "subtitle": "Claro e escuro com uma onda",
+          "simple": "Ao trocar de claro para escuro, a cor nova se espalha pela tela a partir do botão em vez de piscar.",
+          "steps": [
+            "A pessoa toca no botão de tema.",
+            "Uma forma arredondada nasce do botão.",
+            "Ela cobre a tela e o tema novo fica."
+          ],
+          "when": "Site ou painel com modo escuro.",
+          "avoid": "Demorar mais de 0,6 segundo.",
+          "tech": "View Transitions API com clip-path: circle(). Sem suporte, troca direta.",
+          "ask": "Crie a troca de tema claro e escuro em que o tema novo se espalha em círculo a partir do botão, com View Transitions. Sem suporte ou com movimento reduzido, troque na hora. Lembre a escolha.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            },
+            {
+              "label": "Painel de exemplo (Talmo)",
+              "url": "https://codeandchill.store/templates/talmo",
+              "subtle": true
+            }
+          ]
+        },
+        {
+          "num": "Progresso",
+          "difficulty": "Baixa",
+          "title": "Passos ligados por uma linha",
+          "subtitle": "Connected progress",
+          "simple": "Num formulário em etapas, a linha entre os passos se enche e o passo concluído ganha um certo.",
+          "steps": [
+            "Bolinhas numeradas ligadas por linha.",
+            "Ao avançar, a linha se enche até a próxima.",
+            "O número vira um certo."
+          ],
+          "when": "Cadastro, orçamento, agendamento.",
+          "avoid": "Mais de cinco passos.",
+          "tech": "scaleX na linha e aria-current no passo atual.",
+          "ask": "Crie um indicador de etapas em que a linha se enche até o próximo passo e o passo feito mostra um certo. Leitores de tela precisam ouvir em que passo estão.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Digitando",
+          "difficulty": "Baixa",
+          "title": "Resposta enquanto a pessoa digita",
+          "subtitle": "Input feedback",
+          "simple": "Os requisitos do campo vão ficando verdes um a um enquanto se escreve.",
+          "steps": [
+            "Campo com uma lista de requisitos embaixo.",
+            "Cada requisito atendido acende.",
+            "O botão libera quando todos acendem."
+          ],
+          "when": "Senha, documento, nome de usuário.",
+          "avoid": "Mostrar erro em vermelho antes de a pessoa terminar.",
+          "tech": "Evento input, lista com aria-live polite.",
+          "ask": "No campo [senha], mostre os requisitos abaixo e marque cada um conforme a pessoa digita. Não mostre erro antes de ela sair do campo.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Elástico",
+          "difficulty": "Média",
+          "title": "Fim da lista com elástico",
+          "subtitle": "Elastic overscroll",
+          "simple": "Ao chegar no fim, a lista estica um pouco e volta, mostrando que acabou.",
+          "steps": [
+            "A pessoa arrasta além do fim.",
+            "A lista acompanha com resistência.",
+            "Ao soltar, volta com mola."
+          ],
+          "when": "Listas em tela de toque.",
+          "avoid": "Atrapalhar a rolagem normal da página.",
+          "tech": "Gesto de arrastar com deslocamento reduzido e volta com spring. Use overscroll-behavior: contain.",
+          "ask": "Numa lista rolável, adicione resistência elástica ao passar do fim e volta com mola, sem interferir na rolagem da página.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Arrastar",
+          "difficulty": "Média",
+          "title": "Arrastar para agir",
+          "subtitle": "Swipe actions",
+          "simple": "Arrastar uma linha para o lado revela a ação escondida, como arquivar.",
+          "steps": [
+            "A linha segue o dedo.",
+            "Aparece a cor e o ícone da ação.",
+            "Passou do ponto, a ação acontece, com opção de desfazer."
+          ],
+          "when": "Caixa de entrada, lista de tarefas no celular.",
+          "avoid": "Ser o único jeito de fazer a ação.",
+          "tech": "Pointer events com touch-action: pan-y e um botão equivalente.",
+          "ask": "Permita arrastar a linha para [arquivar], revelando cor e ícone, com desfazer. Ofereça também um botão visível para quem usa teclado.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Barra",
+          "difficulty": "Média",
+          "title": "Barra que aparece na seleção",
+          "subtitle": "Floating toolbar",
+          "simple": "Ao selecionar um texto, uma barrinha de ações surge logo acima dele.",
+          "steps": [
+            "A pessoa seleciona um trecho.",
+            "A barra aparece em cima, com poucos botões.",
+            "Some quando a seleção acaba."
+          ],
+          "when": "Editor de texto, leitor de artigos.",
+          "avoid": "Cobrir o texto selecionado.",
+          "tech": "selectionchange e getBoundingClientRect() da seleção.",
+          "ask": "Mostre uma barra flutuante com [negrito, copiar, compartilhar] acima do texto selecionado, sem sair da tela no celular.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Confete",
+          "difficulty": "Baixa",
+          "title": "Estouro de partículas ao concluir",
+          "subtitle": "Particle feedback",
+          "simple": "Marcar uma tarefa solta umas partículas rápidas, como uma pequena comemoração.",
+          "steps": [
+            "A pessoa marca a caixa.",
+            "Pontinhos saltam dela e somem.",
+            "O texto fica riscado."
+          ],
+          "when": "Conquistas reais: tarefa feita, pedido enviado.",
+          "avoid": "Comemorar qualquer clique.",
+          "tech": "Poucos spans animados com transform e opacity, removidos ao terminar.",
+          "ask": "Ao marcar uma tarefa, solte 8 a 12 partículas por menos de meio segundo e risque o texto. Com movimento reduzido, só o risco.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Pilha",
+          "difficulty": "Média",
+          "title": "Itens selecionados que se empilham",
+          "subtitle": "Multi-selection stacking",
+          "simple": "Vários arquivos escolhidos se juntam numa pilha com o total, prontos para mover.",
+          "steps": [
+            "A pessoa marca vários itens.",
+            "Eles se juntam num montinho com um número.",
+            "A pilha voa para o destino."
+          ],
+          "when": "Galeria, gerenciador de arquivos.",
+          "avoid": "Esconder quais itens estão na pilha.",
+          "tech": "Animação FLIP: medir antes e depois e animar com transform.",
+          "ask": "Permita selecionar vários itens, juntá-los numa pilha com contador e movê-los juntos para uma pasta, com desfazer.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Vazio",
+          "difficulty": "Baixa",
+          "title": "Do cheio ao vazio sem susto",
+          "subtitle": "Empty state transition",
+          "simple": "Quando o último item sai, o aviso de lista vazia entra suavemente no lugar.",
+          "steps": [
+            "O último item é concluído.",
+            "Ele sai e o espaço fecha.",
+            "Entra uma frase e um botão do próximo passo."
+          ],
+          "when": "Listas, carrinho, caixa de entrada.",
+          "avoid": "Tela vazia sem dizer o que fazer.",
+          "tech": "Transição de opacity e altura, ou View Transitions.",
+          "ask": "Ao remover o último item, mostre com uma transição curta uma frase sobre o que fazer agora e um botão para isso.",
+          "links": [
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Dgz3A-WSu2P/"
+            }
+          ]
+        },
+        {
+          "num": "Painel",
+          "difficulty": "Baixa",
+          "title": "Painel que entra em cascata",
+          "subtitle": "Cartões e gráficos um depois do outro",
+          "simple": "Os cartões de um painel entram em sequência e os gráficos sobem em seguida.",
+          "steps": [
+            "Entram os cartões, da esquerda para a direita.",
+            "Os gráficos se desenham depois.",
+            "Tudo termina em menos de um segundo."
+          ],
+          "when": "Painéis e telas de resultado.",
+          "avoid": "Repetir a entrada a cada atualização de dado.",
+          "tech": "animation-delay crescente por índice.",
+          "ask": "Faça os cartões do painel entrarem em cascata, com 60 ms entre cada um, e os gráficos em seguida. Só na primeira abertura.",
+          "links": [
+            {
+              "label": "Painel de exemplo (Talmo)",
+              "url": "https://codeandchill.store/templates/talmo"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhBi2KNTJPP/"
+            }
+          ]
+        }
       ],
       blocks: [
         {
@@ -1792,7 +2208,7 @@ Regras:
       short: "Bibliotecas e sites de UI",
       title: "Bibliotecas e sites de UI",
       pages: "p. 103–109",
-      count: "15",
+      count: "19",
       desc: "Bibliotecas de componentes e sites de referência para montar uma página com menos cara de IA. Aqui entram dez bibliotecas de um Reel, quatro recursos de um post do Threads e o Awwwards.",
       origin: {
         fields: [
@@ -1812,7 +2228,100 @@ Regras:
         { num: "07", title: "Transitions.dev", time: "cerca de 33 s a 37 s", site: "transitions.dev", howText: "18 transições CSS para copiar e colar, por Jakub Antalik, open source. Também existe como skill de agente (veja a aba Skills) (verificado).", when: "Entradas e saídas de elementos, troca de estados, menus. Leve, sem biblioteca extra." },
         { num: "08", title: "Arc UI", time: "cerca de 39 s a 43,5 s", howText: "Biblioteca mostrada com um cartão holográfico e um mapa de clientes em formato de galáxia. Não verificado. Existe outra biblioteca chamada ARC UI (componentes web em Lit), e não tenho certeza de que seja a mesma.", when: "Prova social e seção de clientes com apelo visual." },
         { num: "09", title: "Kobra", time: "cerca de 44 s a 47 s", howText: "Biblioteca mostrada com um componente de paleta de cores. Não verificado fora do vídeo.", when: "Páginas de design system, seletor de tema, demonstração de marca." },
-        { num: "10", title: "Evil Charts", time: "cerca de 48 s a 52 s", site: "evilcharts.com · GitHub", howText: "Gráficos animados sobre shadcn/ui e Recharts, com 49 componentes (verificado).", when: "Seção de resultados, relatórios, qualquer gráfico dentro da página." }
+        { num: "10", title: "Evil Charts", time: "cerca de 48 s a 52 s", site: "evilcharts.com · GitHub", howText: "Gráficos animados sobre shadcn/ui e Recharts, com 49 componentes (verificado).", when: "Seção de resultados, relatórios, qualquer gráfico dentro da página." },
+        {
+          "num": "Shader",
+          "difficulty": "Média",
+          "title": "Canvas UI",
+          "subtitle": "canvasui.dev",
+          "simple": "Efeitos em WebGL aplicados a elementos de verdade: dá para estilhaçar uma tabela de preços como vidro e os botões continuam clicáveis.",
+          "when": "Um momento de destaque numa página.",
+          "avoid": "Usar na tabela de preços que a pessoa precisa ler com calma.",
+          "tech": "Copia o código do componente. Existe para React, Vue, Svelte e JavaScript puro.",
+          "ask": "Use a Canvas UI (canvasui.dev) para aplicar o efeito [nome] em [elemento]. Mantenha os botões clicáveis, pause fora da tela e mostre a versão normal sem WebGL.",
+          "links": [
+            {
+              "label": "Site",
+              "url": "https://canvasui.dev"
+            },
+            {
+              "label": "Post do mengto no Threads",
+              "url": "https://www.threads.com/@mengto/post/DhVk4hsIsa4",
+              "subtle": true
+            }
+          ]
+        },
+        {
+          "num": "Shader",
+          "difficulty": "Média",
+          "title": "Shaders (mais de 200 componentes)",
+          "subtitle": "shader-effects-inc/shaders",
+          "simple": "Componentes prontos em WebGPU para fundos e rastros de cursor, que dá para empilhar em camadas.",
+          "when": "Fundo vivo no hero de uma marca de tecnologia.",
+          "avoid": "Empilhar muitas camadas: pesa no celular barato.",
+          "tech": "WebGPU. Confira o suporte e deixe uma imagem parada de reserva.",
+          "ask": "Use a biblioteca Shaders para um fundo com [efeito] nas cores [hex]. Meça o desempenho num celular simples e deixe uma imagem de reserva.",
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/shader-effects-inc/shaders"
+            },
+            {
+              "label": "Site",
+              "url": "https://shaders.com",
+              "subtle": true
+            },
+            {
+              "label": "Post do mengto no Threads",
+              "url": "https://www.threads.com/@mengto/post/DhVk4hsIsa4",
+              "subtle": true
+            }
+          ]
+        },
+        {
+          "num": "Shader",
+          "difficulty": "Baixa",
+          "title": "Paper Shaders",
+          "subtitle": "shaders.paper.design",
+          "simple": "Shaders leves e sem dependências, por exemplo uma foto vista através de vidro canelado.",
+          "when": "Fundo ou foto de destaque com textura.",
+          "avoid": "Deixar o texto em cima de um fundo que se mexe muito.",
+          "tech": "Sem dependências. Ajuste os valores no site e copie o código.",
+          "ask": "Aplique o efeito de vidro canelado do Paper Shaders na foto [arquivo], com texto legível por cima e versão parada para movimento reduzido.",
+          "links": [
+            {
+              "label": "Site",
+              "url": "https://shaders.paper.design"
+            },
+            {
+              "label": "Post do mengto no Threads",
+              "url": "https://www.threads.com/@mengto/post/DhVk4hsIsa4",
+              "subtle": true
+            }
+          ]
+        },
+        {
+          "num": "Shader",
+          "difficulty": "Alta",
+          "title": "vgpu",
+          "subtitle": "vgpu.sh, da Vercel",
+          "simple": "Roda o mesmo shader no navegador e no Node, então o site e a imagem de compartilhamento usam o mesmo efeito.",
+          "when": "Quando você quer gerar imagens com o efeito do site.",
+          "avoid": "Começar por aqui sem precisar disso.",
+          "tech": "Para quem já programa shaders em WebGPU.",
+          "ask": "Explique em passos simples como usar o vgpu para mostrar o shader [descrição] no site e gerar a imagem de compartilhamento com o mesmo código.",
+          "links": [
+            {
+              "label": "Site",
+              "url": "https://vgpu.sh"
+            },
+            {
+              "label": "Post do mengto no Threads",
+              "url": "https://www.threads.com/@mengto/post/DhVk4hsIsa4",
+              "subtle": true
+            }
+          ]
+        }
       ],
       blocks: [
         {
@@ -1878,7 +2387,7 @@ Regras:
       short: "Skills",
       title: "Skills e ferramentas para o Claude",
       pages: "p. 110–127",
-      count: "52",
+      count: "54",
       desc: "Skills, MCPs e repositórios citados em Reels e posts, organizados por tarefa. Cada item diz o que faz, quando usar e com quais outras ele se confunde. Regra prática: use uma skill de direção visual por projeto.",
       blocks: [
         {
@@ -2018,7 +2527,47 @@ Regras:
         { num: "1 · Direção visual", title: "Stitch Skills", subtitle: "google-labs-code/stitch-skills", simple: "Você descreve a tela e o Stitch, do Google, desenha. A skill traz o desenho para o seu projeto.", ask: "Use as Stitch Skills para desenhar 3 versões da tela inicial de [marca] e passe a escolhida para componentes.", howText: "Coleção do Google Labs que liga o Claude Code ao Stitch, gera telas a partir de texto e converte para código, inclusive componentes React.", when: "Para ver opções de tela rápido, antes de escolher um caminho.", avoid: "Aceitar a primeira tela pronta. Passe por uma skill de direção visual para não ficar genérico.", tech: "Precisa de uma chave do Stitch, guardada fora do projeto. Instalação: npx skills add google-labs-code/stitch-skills. Licença Apache-2.0. Visto em: Reel do nick_saraev.", links: [{ label: "GitHub", url: "https://github.com/google-labs-code/stitch-skills" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
         { num: "5 · Agentes e segurança", title: "Elephant-Goldfish Model", subtitle: "google/elephant-goldfish-model", simple: "Um elefante que lembra de tudo escreve o plano. Um peixinho sem memória lê e aponta o que ficou confuso.", ask: "/egm:egm Quero planejar [funcionalidade] antes de escrever código.", howText: "Plugin do Google em que um agente com todo o contexto escreve a especificação e revisores sem contexto conferem. Você aprova antes de qualquer código.", when: "Funções com muitas regras: área de cliente, agendamento, pagamento.", avoid: "Para uma landing page simples. O planejamento fica maior que o trabalho.", confuse: "Agent Skills, que cobre o caminho inteiro até publicar. Este cuida só do plano e da revisão.", tech: "Instalação: claude plugin marketplace add google/elephant-goldfish-model e depois claude plugin install egm@egm. Licença Apache-2.0. Visto em: Reel do nick_saraev.", links: [{ label: "Site", url: "https://egm.dev" }, { label: "GitHub", url: "https://github.com/google/elephant-goldfish-model" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
         { num: "5 · Agentes e segurança", title: "Agent Skills", subtitle: "addyosmani/agent-skills", simple: "Um roteiro de trabalho completo: definir, planejar, construir, testar, revisar e publicar.", ask: "/spec Quero criar [descreva o projeto]. Faça as perguntas que faltam antes de planejar.", howText: "Pacote com 26 skills que se ativam conforme a etapa, com comandos como /spec, /plan, /build, /test, /review e /ship.", when: "Projeto com código de verdade, que vai receber manutenção.", avoid: "Junto com a superpowers, que já faz esse papel. Escolha uma.", tech: "Fica na conta de Addy Osmani no GitHub, e não numa conta do Google, embora o vídeo apresente junto com os plugins do Google. Instalação: npx skills add addyosmani/agent-skills. Licença MIT. Visto em: Reel do nick_saraev.", links: [{ label: "Site", url: "https://skills.addy.ie" }, { label: "GitHub", url: "https://github.com/addyosmani/agent-skills" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
-        { num: "5 · Agentes e segurança", title: "Google Workspace CLI", subtitle: "googleworkspace/cli", simple: "Deixa a IA usar seu Gmail, Drive, Documentos e Agenda por comando.", ask: "Use o Google Workspace CLI, só em modo de leitura, para listar os arquivos da pasta [nome] no Drive.", howText: "Ferramenta de linha de comando com mais de 100 skills para as APIs do Google Workspace.", when: "Buscar fotos e textos do cliente no Drive ou registrar pedidos numa planilha.", avoid: "Dar acesso completo logo no começo. Ela pode enviar e-mail e apagar arquivo em seu nome.", tech: "O repositório do vídeo (gws) é da comunidade. O Google já lançou a versão oficial, gwscli, indicada pelo próprio projeto: npm install -g @googleworkspace/gwscli. Visto em: Reel do nick_saraev.", links: [{ label: "Versão oficial", url: "https://developers.google.com/workspace/guides/workspace-cli" }, { label: "GitHub", url: "https://github.com/googleworkspace/cli" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] }
+        { num: "5 · Agentes e segurança", title: "Google Workspace CLI", subtitle: "googleworkspace/cli", simple: "Deixa a IA usar seu Gmail, Drive, Documentos e Agenda por comando.", ask: "Use o Google Workspace CLI, só em modo de leitura, para listar os arquivos da pasta [nome] no Drive.", howText: "Ferramenta de linha de comando com mais de 100 skills para as APIs do Google Workspace.", when: "Buscar fotos e textos do cliente no Drive ou registrar pedidos numa planilha.", avoid: "Dar acesso completo logo no começo. Ela pode enviar e-mail e apagar arquivo em seu nome.", tech: "O repositório do vídeo (gws) é da comunidade. O Google já lançou a versão oficial, gwscli, indicada pelo próprio projeto: npm install -g @googleworkspace/gwscli. Visto em: Reel do nick_saraev.", links: [{ label: "Versão oficial", url: "https://developers.google.com/workspace/guides/workspace-cli" }, { label: "GitHub", url: "https://github.com/googleworkspace/cli" }, { label: "Reel", url: "https://www.instagram.com/reel/DhQYMHcvjAz/", subtle: true }] },
+        {
+          "num": "1 · Direção visual",
+          "title": "Astryx",
+          "subtitle": "meta/astryx",
+          "simple": "Sistema de design aberto, criado na Meta, com componentes prontos e temas. O Claude monta telas com peças consistentes.",
+          "howText": "Sistema de design aberto, criado na Meta, com componentes prontos e temas. O Claude monta telas com peças consistentes.",
+          "when": "Em aplicativos e painéis em React que precisam de padrão desde a primeira tela.",
+          "avoid": "Usar numa landing page simples, onde ele é peso demais. O projeto ainda está em beta.",
+          "ask": "Use o design system Astryx (github.com/meta/astryx) neste projeto. Antes de instalar, diga o que entra, quanto pesa e espere meu ok.",
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/meta/astryx"
+            },
+            {
+              "label": "Reel nick_saraev",
+              "url": "https://www.instagram.com/reel/Dgc2pEQAIr2/"
+            }
+          ]
+        },
+        {
+          "num": "1 · Direção visual",
+          "title": "21st.dev MCP",
+          "subtitle": "21st.dev/mcp",
+          "simple": "Dá ao Claude a busca numa biblioteca grande de componentes e modelos prontos.",
+          "howText": "Dá ao Claude a busca numa biblioteca grande de componentes e modelos prontos.",
+          "when": "Quando você quer um componente bonito sem desenhar do zero.",
+          "avoid": "Buscar é grátis, mas pegar o código tem limite diário no plano gratuito. Pede uma chave: crie você mesmo.",
+          "ask": "Procure no 21st um componente de [tipo], me mostre três opções e só adicione a que eu escolher, com as cores da minha marca.",
+          "links": [
+            {
+              "label": "Site oficial",
+              "url": "https://21st.dev/mcp"
+            },
+            {
+              "label": "Reel nick_saraev",
+              "url": "https://www.instagram.com/reel/Dgc2pEQAIr2/"
+            }
+          ]
+        }
       ],
       blocksAfter: [
         {
@@ -2393,7 +2942,7 @@ Espere minha aprovação da lista antes de misturar.` }
 Não mexa em [o que está bom]. Altere só o trecho necessário e não cole o arquivo inteiro na resposta.`, links: [{ label: "Boas práticas oficiais", url: "https://code.claude.com/docs/en/best-practices" }] },
         { num: "Pedido", title: "Plano antes do código", simple: "Corrigir dez linhas de plano é barato. Refazer uma página pronta é caro.", steps: ["Peça que a IA faça perguntas até entender o projeto.", "Ela escreve um plano curto, com as seções, o texto de cada uma e o que falta.", "Você corrige o plano, que ainda é só texto.", "Salve como PLANO.md e abra uma conversa nova para construir, já com tudo decidido."], when: "Página nova, seção nova ou mudança grande.", avoid: "Pedir plano para trocar a cor de um botão. Tarefa pequena vai direto.", ask: "Quero criar [página] para [público]. Antes de escrever código, me faça perguntas, uma de cada vez, até ter o necessário. Depois escreva PLANO.md em até 40 linhas: objetivo, seções na ordem, o texto principal de cada uma, visual e o que ainda falta eu enviar. Espere meu ok.", links: [{ label: "Boas práticas oficiais", url: "https://code.claude.com/docs/en/best-practices" }] },
         { num: "Construção", title: "Uma seção por vez", simple: "Faça, veja, aprove e siga. Erro achado cedo é erro barato.", steps: ["Comece pela base: cores, fontes, menu e rodapé.", "Depois a primeira tela, que define o estilo do resto.", "As outras seções seguem o que já foi aprovado.", "Deixe as animações para o fim, quando o texto e as fotos não mudam mais."], when: "Toda página com mais de três seções.", avoid: "Pedir a página inteira com todos os efeitos de uma vez e depois refazer metade.", ask: "Siga o PLANO.md. Faça agora só a seção [nome], usando as cores, fontes e espaços já definidos. Confira no celular e no computador, me mostre e espere meu ok antes da próxima.", links: [{ label: "Guia oficial de custos", url: "https://code.claude.com/docs/en/costs" }] },
-        { num: "Construção", title: "Reaproveitar o que já está pronto", simple: "Escrever é a parte cara. Entregue a peça pronta e peça só a adaptação.", steps: ["Escolha as partes no Montador e copie o briefing.", "Pegue o código em Código pronto e entregue junto com o pedido.", "Peça para adaptar cor, texto e tamanho, sem recriar.", "Guarde suas melhores seções numa pasta para o próximo site."], when: "Menu, perguntas, galeria, depoimentos, rodapé e efeitos que já existem aqui.", avoid: "Descrever um efeito em três parágrafos quando o código dele cabe em um clique.", ask: `Adapte o código abaixo para a minha página. Troque só cores, fontes, textos e tamanhos pelos que já usamos. Não reescreva a lógica nem acrescente biblioteca.
+        { num: "Construção", title: "Reaproveitar o que já está pronto", simple: "Escrever é a parte cara. Entregue a peça pronta e peça só a adaptação.", steps: ["Escolha as fichas aqui e copie o prompt de cada uma.", "Pegue o código em Código pronto e entregue junto com o pedido.", "Peça para adaptar cor, texto e tamanho, sem recriar.", "Guarde suas melhores seções numa pasta para o próximo site."], when: "Menu, perguntas, galeria, depoimentos, rodapé e efeitos que já existem aqui.", avoid: "Descrever um efeito em três parágrafos quando o código dele cabe em um clique.", ask: `Adapte o código abaixo para a minha página. Troque só cores, fontes, textos e tamanhos pelos que já usamos. Não reescreva a lógica nem acrescente biblioteca.
 
 [cole aqui o código copiado do Ref]` },
         { num: "Escolha", title: "Modelo e esforço na medida", simple: "Tarefa simples pede modelo menor. Tarefa difícil pede o melhor. Escolha antes de começar.", steps: ["Trocar textos, cores e links: um modelo mais leve, como o Sonnet.", "Criar a página, decidir o visual ou achar um erro difícil: o Opus.", "Errou por não saber fazer: suba o modelo. Errou por pressa, sem ler ou testar: suba o esforço.", "Escolha no começo da conversa. Trocar no meio faz a IA reler tudo pelo preço cheio."], when: "No início de cada conversa.", avoid: "Usar o menor modelo na parte difícil. Três tentativas erradas custam mais que uma certa.", ask: "Vou fazer estas tarefas hoje: [lista]. Separe em simples e difíceis e sugira o modelo e o nível de esforço para cada grupo, com uma frase de motivo.", links: [{ label: "Modelo e esforço (Anthropic)", url: "https://claude.com/blog/claude-model-and-effort-level-in-claude-code" }] },
@@ -2411,7 +2960,7 @@ Não mexa em [o que está bom]. Altere só o trecho necessário e não cole o ar
           type: "recipes",
           title: "Uma landing page econômica, da ideia ao ar",
           items: [
-            { title: "1. Briefing, neste site", text: "Monte a página no Montador e copie o briefing. Decidir aqui não gasta nenhum token." },
+            { title: "1. Briefing, neste site", text: "Escolha aqui as referências e copie o prompt de cada ficha. Decidir antes não gasta nenhum token." },
             { title: "2. Plano, primeira conversa", text: "Cole o briefing, responda às perguntas e aprove o PLANO.md. Separe textos e fotos reais agora." },
             { title: "3. Base e primeira tela, segunda conversa", text: "Cores, fontes, menu, rodapé e hero. É aqui que vale o melhor modelo." },
             { title: "4. As outras seções, uma por vez", text: "Entregue o código pronto do Ref quando existir. Ficou longo? Resuma e siga numa conversa nova." },
@@ -2888,7 +3437,7 @@ Teste rolando devagar, rápido e de volta, no computador e no celular. Depois me
       short: "Detalhes que encantam",
       title: "16 detalhes de sites que contam a história do produto",
       pages: "conteúdo novo",
-      count: "16",
+      count: "23",
       desc: "Cinco sites animados, estudados cena por cena. Cada ficha pega um detalhe só, explica como ele funciona e traz o pedido pronto para fazer com a sua marca.",
       origin: {
         fields: [
@@ -3014,7 +3563,219 @@ Passos: 1. [passo] 2. [passo] 3. [passo] 4. [passo]
 - Botões próprios de tocar, som e tela cheia, com 44 px ou mais e nome para leitores de tela.
 - Barra de progresso na cor [cor], que funciona com arraste e com as setas do teclado.
 - Legenda ligada desde o começo, com as palavras-chave em [cor].
-- O vídeo só carrega depois do clique. Antes disso, mostre uma capa leve.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] }
+- O vídeo só carrega depois do clique. Antes disso, mostre uma capa leve.`, links: [{ label: "Ver no vídeo", url: "https://www.instagram.com/p/Dgh-yjkAC7K/", subtle: true }] },
+        {
+          "num": "Cartão 1",
+          "difficulty": "Média",
+          "title": "Interface por cima da foto",
+          "subtitle": "UI overlay no cartão",
+          "simple": "Ao passar o mouse, surge sobre a foto um pedaço de tela do produto: um painel, uma lista marcada ou um gráfico.",
+          "steps": [
+            "O cartão mostra só a foto.",
+            "No hover, a foto escurece um pouco.",
+            "A telinha do produto sobe e aparece."
+          ],
+          "when": "Para mostrar o que o produto faz sem abrir outra página.",
+          "avoid": "Telinha com texto miúdo que ninguém lê.",
+          "tech": "Camada absoluta com opacity e translateY. No celular, mostre já aberta.",
+          "ask": "Nos cartões de [serviço], mostre no hover uma pequena interface por cima da foto. No toque e no teclado, a interface precisa aparecer também.",
+          "links": [
+            {
+              "label": "Exemplo: Clear Street",
+              "url": "https://www.clearstreet.io"
+            },
+            {
+              "label": "Exemplo: Biograph",
+              "url": "https://www.biograph.com",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        },
+        {
+          "num": "Cartão 2",
+          "difficulty": "Média",
+          "title": "Foto que aparece no cartão",
+          "subtitle": "Image reveal",
+          "simple": "Os cartões começam só com número e texto. No hover, uma foto toma o cartão inteiro.",
+          "steps": [
+            "Cartões claros, com número grande.",
+            "Passe o mouse em um.",
+            "A foto cresce de um canto até cobrir tudo."
+          ],
+          "when": "Números de destaque, plantas, unidades, produtos.",
+          "avoid": "Esconder na foto uma informação essencial.",
+          "tech": "clip-path: inset() ou circle() na imagem.",
+          "ask": "Crie cartões com número grande que, no hover e no foco, revelam uma foto cobrindo o cartão a partir de um canto, mantendo o texto legível.",
+          "links": [
+            {
+              "label": "Exemplo: Horizonte Village",
+              "url": "https://horizonte-village.com"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        },
+        {
+          "num": "Cartão 3",
+          "difficulty": "Baixa",
+          "title": "Canto que muda de forma",
+          "subtitle": "Shape change",
+          "simple": "No hover, um canto do cartão se recorta ou se arredonda, como uma etiqueta abrindo.",
+          "steps": [
+            "Cartão com cantos retos.",
+            "No hover, um canto muda de forma.",
+            "No recorte pode surgir uma seta ou um ícone."
+          ],
+          "when": "Detalhe discreto que dá vida sem distrair.",
+          "avoid": "Mudar o tamanho do cartão e empurrar os vizinhos.",
+          "tech": "clip-path: polygon() com o mesmo número de pontos nos dois estados.",
+          "ask": "No hover do cartão, recorte o canto superior direito com clip-path animado e mostre uma seta no espaço aberto. Nada ao redor pode se mover.",
+          "links": [
+            {
+              "label": "Exemplo: ORECA",
+              "url": "https://www.oreca.com"
+            },
+            {
+              "label": "Exemplo: Terminal",
+              "url": "https://terminal-industries.com",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        },
+        {
+          "num": "Cartão 4",
+          "difficulty": "Baixa",
+          "title": "Texto que sobe no hover",
+          "subtitle": "Text reveal",
+          "simple": "O cartão continua igual e o texto extra sobe de baixo quando a pessoa passa o mouse.",
+          "steps": [
+            "Foto com nome curto embaixo.",
+            "No hover, o bloco de texto sobe.",
+            "Sai o mouse, o texto desce."
+          ],
+          "when": "Depoimentos, equipe, portfólio.",
+          "avoid": "Deixar o texto só no hover: no celular ele some.",
+          "tech": "translateY dentro de um contêiner com overflow hidden.",
+          "ask": "Nos cartões de [depoimento ou equipe], faça o texto completo subir no hover e no foco. No celular, o texto fica sempre visível.",
+          "links": [
+            {
+              "label": "Exemplo: Noovo",
+              "url": "https://noovolife.com"
+            },
+            {
+              "label": "Exemplo: Widelab",
+              "url": "https://www.widelab.co",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        },
+        {
+          "num": "Cartão 5",
+          "difficulty": "Baixa",
+          "title": "Fundo do cartão que muda",
+          "subtitle": "Background change",
+          "simple": "No hover, o fundo do cartão troca de cor, vira um degradê ou ganha uma textura.",
+          "steps": [
+            "Cartões iguais e neutros.",
+            "No hover, o fundo de um muda.",
+            "O texto troca de cor junto para continuar legível."
+          ],
+          "when": "Lista de serviços ou planos.",
+          "avoid": "Degradê que derruba o contraste do texto.",
+          "tech": "Pseudo-elemento com o fundo novo e transição de opacity.",
+          "ask": "No hover e no foco, troque o fundo do cartão por [cor ou degradê da marca], mantendo contraste de 4,5 para 1.",
+          "links": [
+            {
+              "label": "Exemplo: Neverhack",
+              "url": "https://neverhack.com"
+            },
+            {
+              "label": "Exemplo: Agrumea Farm",
+              "url": "https://www.agrumeafarm.it",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        },
+        {
+          "num": "Cartão 6",
+          "difficulty": "Média",
+          "title": "Peças de dentro que se mexem",
+          "subtitle": "Micro interactions",
+          "simple": "No hover, os elementos dentro do cartão se movem: um cubo gira, um ícone pula, um quadrado marca.",
+          "steps": [
+            "Cada cartão tem um objeto próprio.",
+            "No hover, só o objeto daquele cartão se mexe.",
+            "Ao sair, ele volta suave."
+          ],
+          "when": "Três ou quatro serviços que você quer diferenciar.",
+          "avoid": "Todos os objetos se mexendo sem parar.",
+          "tech": "CSS transform no SVG interno, disparado pelo hover do cartão.",
+          "ask": "Dê a cada cartão um desenho simples em SVG que se move só quando o cartão recebe hover ou foco, combinando com o assunto do cartão.",
+          "links": [
+            {
+              "label": "Exemplo: Dapper",
+              "url": "https://www.dapper.agency"
+            },
+            {
+              "label": "Exemplo: Form&Fun",
+              "url": "https://formandfun.co",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        },
+        {
+          "num": "Cartão 7",
+          "difficulty": "Média",
+          "title": "Lista e prévia ligadas",
+          "subtitle": "Linked preview",
+          "simple": "Passando o mouse numa linha da lista, a imagem correspondente troca em outro canto da seção.",
+          "steps": [
+            "De um lado, a lista. Do outro, a imagem.",
+            "No hover de uma linha, a imagem troca.",
+            "A linha escolhida fica destacada."
+          ],
+          "when": "Programação de evento, artigos, projetos.",
+          "avoid": "Carregar todas as imagens grandes de uma vez.",
+          "tech": "Um data-img em cada linha e troca de src com transição de opacity.",
+          "ask": "Monte uma lista de [itens] em que o hover ou foco em cada linha troca a imagem ao lado com uma transição curta. No celular, mostre a imagem dentro de cada linha.",
+          "links": [
+            {
+              "label": "Exemplo: OFFF",
+              "url": "https://www.offforum.com"
+            },
+            {
+              "label": "Exemplo: Anuc Home",
+              "url": "https://www.anuchome.com",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
+            }
+          ]
+        }
       ],
       blocks: [
         {
@@ -3379,6 +4140,1048 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
             "Existe uma versão sem som que se entende sozinha.",
             "Assisti no celular, no tamanho em que as pessoas vão ver."
           ]
+        }
+      ]
+    },
+    {
+      id: "fontes",
+      num: "25",
+      short: "Fontes",
+      title: "Fontes grátis, com o link para baixar",
+      pages: "conteúdo novo",
+      count: "16",
+      desc: "Dezesseis fontes que um estúdio diz usar nos sites que entrega, todas de uso gratuito, com o botão de baixar, quando usar e com o que combinar.",
+      origin: {
+        "fields": [
+          [
+            "Vídeo",
+            "Reel de thedzianis, 24 de dezembro de 2026."
+          ],
+          [
+            "Conferido",
+            "Os nomes foram conferidos no Google Fonts e no Fontshare. As descrições são minhas."
+          ]
+        ],
+        "links": [
+          {
+            "label": "Abrir no Instagram",
+            "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+          }
+        ]
+      },
+      cards: [
+        {
+          "num": "Sem serifa",
+          "title": "Onest",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "Limpa e simpática, serve tanto para título quanto para texto corrido.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Site de serviço, aplicativo, painel. É a escolha segura.",
+          "avoid": "Quando a marca precisa de muita personalidade.",
+          "tech": "font-family: \"Onest\", sans-serif; Combina com: Instrument Serif nos destaques.",
+          "ask": "Use a fonte Onest em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Instrument Serif nos destaques.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Onest"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Serifa",
+          "title": "Instrument Serif",
+          "subtitle": "Serifa · Google Fonts",
+          "simple": "Serifa fina e estreita, com cara de revista. Tem um peso só, com itálico.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Títulos grandes de marca sofisticada.",
+          "avoid": "Texto pequeno ou parágrafos longos.",
+          "tech": "font-family: \"Instrument Serif\", serif; Combina com: Instrument Sans ou Onest.",
+          "ask": "Use a fonte Instrument Serif em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Instrument Sans ou Onest.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Instrument+Serif"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Instrument Sans",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "Irmã sem serifa da anterior, com várias larguras e pesos.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Texto e botões ao lado da Instrument Serif.",
+          "avoid": "Misturar muitas larguras na mesma página.",
+          "tech": "font-family: \"Instrument Sans\", sans-serif; Combina com: Instrument Serif.",
+          "ask": "Use a fonte Instrument Sans em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Instrument Serif.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Instrument+Sans"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Mulish",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "Geométrica discreta, com muitos pesos.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Textos longos e interfaces.",
+          "avoid": "Peso muito fino em texto pequeno.",
+          "tech": "font-family: \"Mulish\", sans-serif; Combina com: Italiana nos títulos.",
+          "ask": "Use a fonte Mulish em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Italiana nos títulos.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Mulish"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "General Sans",
+          "subtitle": "Sem serifa · Fontshare",
+          "simple": "Neutra e bem desenhada, comum em sites de estilo editorial.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Marca que quer parecer atual sem chamar atenção para a letra.",
+          "avoid": "Redistribuir o arquivo da fonte: a licença não permite.",
+          "tech": "font-family: \"General Sans\", sans-serif; Combina com: Instrument Serif.",
+          "ask": "Use a fonte General Sans em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Instrument Serif.",
+          "links": [
+            {
+              "label": "Baixar o ZIP",
+              "url": "https://api.fontshare.com/v2/fonts/download/general-sans"
+            },
+            {
+              "label": "Ver no Fontshare",
+              "url": "https://www.fontshare.com/fonts/general-sans",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Satoshi",
+          "subtitle": "Sem serifa · Fontshare",
+          "simple": "Geométrica moderna, muito usada em produtos de tecnologia.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Startup, aplicativo, portfólio.",
+          "avoid": "Redistribuir o arquivo da fonte: a licença não permite.",
+          "tech": "font-family: \"Satoshi\", sans-serif; Combina com: uma serifa fina nos destaques.",
+          "ask": "Use a fonte Satoshi em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com uma serifa fina nos destaques.",
+          "links": [
+            {
+              "label": "Baixar o ZIP",
+              "url": "https://api.fontshare.com/v2/fonts/download/satoshi"
+            },
+            {
+              "label": "Ver no Fontshare",
+              "url": "https://www.fontshare.com/fonts/satoshi",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Host Grotesk",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "Grotesca macia, ótima para ler em tela.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Sites de serviço e blogs.",
+          "avoid": "Esperar muito contraste dela: é calma.",
+          "tech": "font-family: \"Host Grotesk\", sans-serif; Combina com: Funnel Display nos títulos.",
+          "ask": "Use a fonte Host Grotesk em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Funnel Display nos títulos.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Host+Grotesk"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Schibsted Grotesk",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "Nasceu para um grupo de jornais: firme e muito legível.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Notícia, conteúdo, institucional.",
+          "avoid": "Marca infantil ou muito delicada.",
+          "tech": "font-family: \"Schibsted Grotesk\", sans-serif; Combina com: ela mesma em pesos diferentes.",
+          "ask": "Use a fonte Schibsted Grotesk em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com ela mesma em pesos diferentes.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Schibsted+Grotesk"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Space Grotesk",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "Grotesca com detalhes curiosos, ar de laboratório.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Tecnologia e criativos.",
+          "avoid": "Usar em tudo: já é bem vista por aí.",
+          "tech": "font-family: \"Space Grotesk\", sans-serif; Combina com: Geist no texto.",
+          "ask": "Use a fonte Space Grotesk em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Geist no texto.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Space+Grotesk"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Destaque",
+          "title": "Funnel Display",
+          "subtitle": "Destaque · Google Fonts",
+          "simple": "Letra de título com cortes marcantes.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Manchetes e números grandes.",
+          "avoid": "Texto corrido.",
+          "tech": "font-family: \"Funnel Display\", sans-serif; Combina com: Host Grotesk.",
+          "ask": "Use a fonte Funnel Display em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Host Grotesk.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Funnel+Display"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Destaque",
+          "title": "Bricolage Grotesque",
+          "subtitle": "Destaque · Google Fonts",
+          "simple": "Grotesca expressiva, que muda de desenho conforme o tamanho.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Marca autoral, estúdio, evento.",
+          "avoid": "Marca que pede sobriedade total.",
+          "tech": "font-family: \"Bricolage Grotesque\", sans-serif; Combina com: Onest no texto.",
+          "ask": "Use a fonte Bricolage Grotesque em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Onest no texto.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Bricolage+Grotesque"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Destaque",
+          "title": "Chakra Petch",
+          "subtitle": "Destaque · Google Fonts",
+          "simple": "Quadrada, com cantos chanfrados, cara de painel de máquina.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Jogo, carro, eletrônicos.",
+          "avoid": "Clínica, escritório, marca acolhedora.",
+          "tech": "font-family: \"Chakra Petch\", sans-serif; Combina com: Inter Tight no texto.",
+          "ask": "Use a fonte Chakra Petch em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Inter Tight no texto.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Chakra+Petch"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Inter Tight",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "A Inter com as letras mais juntas, pensada para títulos.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Títulos compactos e interfaces.",
+          "avoid": "Texto muito pequeno: as letras juntas cansam.",
+          "tech": "font-family: \"Inter Tight\", sans-serif; Combina com: Inter no texto.",
+          "ask": "Use a fonte Inter Tight em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Inter no texto.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Inter+Tight"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Sem serifa",
+          "title": "Geist",
+          "subtitle": "Sem serifa · Google Fonts",
+          "simple": "A fonte da Vercel: seca, técnica e clara.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Ferramentas para desenvolvedores e painéis.",
+          "avoid": "Querer que a marca pareça artesanal.",
+          "tech": "font-family: \"Geist\", sans-serif; Combina com: Geist Mono nos números.",
+          "ask": "Use a fonte Geist em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Geist Mono nos números.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Geist"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Serifa",
+          "title": "Italiana",
+          "subtitle": "Serifa · Google Fonts",
+          "simple": "Traço muito fino e elegante, inspirada na caligrafia italiana. Um peso só.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Moda, beleza, hotel, gastronomia.",
+          "avoid": "Tamanho pequeno: as linhas somem.",
+          "tech": "font-family: \"Italiana\", serif; Combina com: Mulish no texto.",
+          "ask": "Use a fonte Italiana em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Mulish no texto.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Italiana"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        },
+        {
+          "num": "Destaque",
+          "title": "Unbounded",
+          "subtitle": "Destaque · Google Fonts",
+          "simple": "Muito larga e arredondada, ocupa bastante espaço.",
+          "steps": [
+            "Abra o link de baixar. No Google Fonts, toque em Get font e depois em Download all.",
+            "Abra o ZIP, selecione os arquivos .ttf ou .otf, clique com o botão direito e escolha Instalar.",
+            "Feche e abra de novo o programa de design para a fonte aparecer."
+          ],
+          "when": "Uma palavra grande, um evento, uma marca jovem.",
+          "avoid": "Frases longas, principalmente no celular.",
+          "tech": "font-family: \"Unbounded\", sans-serif; Combina com: Onest no texto.",
+          "ask": "Use a fonte Unbounded em [títulos ou textos] deste site. Hospede os arquivos WOFF2 junto do site, carregue só os pesos usados com font-display: swap, confira os acentos do português e combine com Onest no texto.",
+          "links": [
+            {
+              "label": "Baixar no Google Fonts",
+              "url": "https://fonts.google.com/specimen/Unbounded"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhWE1SeOMu0/"
+            }
+          ]
+        }
+      ],
+      blocks: [
+        {
+          "type": "table",
+          "title": "Combinações prontas",
+          "headers": [
+            "Clima",
+            "Título",
+            "Texto"
+          ],
+          "rows": [
+            [
+              "Revista, sofisticado",
+              "Instrument Serif",
+              "Instrument Sans"
+            ],
+            [
+              "Moda e beleza",
+              "Italiana",
+              "Mulish"
+            ],
+            [
+              "Estúdio criativo",
+              "Bricolage Grotesque",
+              "Onest"
+            ],
+            [
+              "Tecnologia",
+              "Space Grotesk",
+              "Geist"
+            ],
+            [
+              "Jogo e máquina",
+              "Chakra Petch",
+              "Inter Tight"
+            ],
+            [
+              "Jovem e chamativo",
+              "Unbounded",
+              "Onest"
+            ],
+            [
+              "Manchete firme",
+              "Funnel Display",
+              "Host Grotesk"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Licença, sem complicação",
+          "items": [
+            "<strong>Google Fonts:</strong> de uso livre, inclusive comercial. Cada fonte traz a licença junto no ZIP.",
+            "<strong>Fontshare (General Sans e Satoshi):</strong> grátis para uso pessoal e comercial pela licença ITF, mas não pode revender nem repassar o arquivo da fonte.",
+            "<strong>Para o cliente:</strong> mande o link para ele baixar, em vez do arquivo."
+          ]
+        }
+      ]
+    },
+    {
+      id: "pos-site",
+      num: "26",
+      short: "Depois de publicar",
+      title: "Depois de publicar: como aparecer no Google e trazer clientes",
+      pages: "conteúdo novo",
+      count: "16",
+      desc: "O que fazer quando a landing page ou o site vai ao ar, em ordem: avisar os buscadores, arrumar o que impede de aparecer, cuidar do negócio local e acompanhar o resultado.",
+      origin: {
+        "fields": [
+          [
+            "Vídeos",
+            "Reels de nicholas.kw.cheung (10 passos depois de publicar) e danielsocrates.seo (10 correções)."
+          ],
+          [
+            "Conferido",
+            "Regras checadas nos guias oficiais do Google, ligados em cada ficha."
+          ]
+        ],
+        "links": [
+          {
+            "label": "Vídeo dos 10 passos",
+            "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+          },
+          {
+            "label": "Vídeo das 10 correções",
+            "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+          },
+          {
+            "label": "Guia inicial de SEO do Google",
+            "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=pt-br"
+          }
+        ]
+      },
+      first: [
+        {
+          "type": "table",
+          "title": "Ordem para seguir",
+          "headers": [
+            "Quando",
+            "O que fazer"
+          ],
+          "rows": [
+            [
+              "No dia de publicar",
+              "robots.txt e noindex, título e imagem de prévia, Search Console, sitemap, página 404"
+            ],
+            [
+              "Na primeira semana",
+              "Perfil da Empresa, mesmo nome em todo lugar, Bing, velocidade"
+            ],
+            [
+              "No primeiro mês",
+              "Páginas por serviço, links internos, pedir avaliações, Clarity"
+            ],
+            [
+              "Todo mês",
+              "Olhar o Search Console, melhorar a página que quase aparece, responder avaliações"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "O que esperar de verdade",
+          "items": [
+            "Ninguém garante a primeira posição. Desconfie de quem promete.",
+            "Os resultados costumam levar semanas ou meses.",
+            "Texto útil e verdadeiro sobre o que você faz vale mais que qualquer truque."
+          ]
+        }
+      ],
+      cards: [
+        {
+          "num": "1º dia",
+          "difficulty": "Baixa",
+          "title": "Google Search Console",
+          "subtitle": "O painel gratuito do Google para o seu site",
+          "simple": "Mostra se o Google encontrou o site, por quais buscas ele aparece e o que está com problema.",
+          "steps": [
+            "Entre com sua conta Google e adicione o domínio.",
+            "Faça a verificação que ele pede (no Cloudflare é um registro DNS).",
+            "Use Inspeção de URL na página inicial e peça a indexação.",
+            "Volte toda semana no relatório de desempenho."
+          ],
+          "when": "Todo site, no dia em que for ao ar.",
+          "avoid": "Esperar posição no dia seguinte: pode levar semanas.",
+          "tech": "Verificação por propriedade de domínio cobre http, https e subdomínios.",
+          "ask": "Me guie, um passo por vez, para cadastrar [domínio] no Google Search Console usando o Cloudflare. Eu faço o login; você só explica.",
+          "links": [
+            {
+              "label": "Abrir o Search Console",
+              "url": "https://search.google.com/search-console/about"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "1º dia",
+          "difficulty": "Baixa",
+          "title": "Sitemap XML",
+          "subtitle": "A lista das suas páginas para os buscadores",
+          "simple": "Um arquivo que lista as páginas do site, para o Google não depender de achar tudo por links.",
+          "steps": [
+            "Gere o sitemap.xml com os endereços que devem aparecer.",
+            "Publique em seudominio.com/sitemap.xml.",
+            "Envie no Search Console, em Sitemaps.",
+            "Aponte para ele no robots.txt."
+          ],
+          "when": "Qualquer site, e principalmente os com muitas páginas.",
+          "avoid": "Listar página bloqueada, repetida ou que não existe.",
+          "tech": "Só endereços canônicos, com lastmod verdadeiro.",
+          "ask": "Gere o sitemap.xml deste site só com as páginas públicas e canônicas, e adicione a linha Sitemap no robots.txt.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "1º dia",
+          "difficulty": "Baixa",
+          "title": "robots.txt e noindex esquecido",
+          "subtitle": "Os dois jeitos mais comuns de sumir do Google",
+          "simple": "Uma linha errada fecha o site inteiro para os buscadores ou para os robôs de inteligência artificial.",
+          "steps": [
+            "Abra seudominio.com/robots.txt.",
+            "Confira se não há Disallow: / valendo para todos.",
+            "Veja se não bloqueou sem querer os robôs de IA que você quer que leiam o site.",
+            "Procure por noindex no código e no painel do construtor de sites."
+          ],
+          "when": "Antes de publicar e sempre que trocar de hospedagem ou tema.",
+          "avoid": "Usar robots.txt para esconder página secreta: ele é público e não protege nada.",
+          "tech": "robots.txt controla o rastreio. Para tirar da busca, use noindex numa página que o robô consiga abrir. No Cloudflare, confira também a opção de bloquear robôs de IA.",
+          "ask": "Revise o robots.txt, as metatags robots e os cabeçalhos deste site. Liste o que está bloqueado, para quem, e sugira a correção antes de mudar.",
+          "links": [
+            {
+              "label": "robots.txt (Google)",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/robots/intro?hl=pt-br"
+            },
+            {
+              "label": "noindex (Google)",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/block-indexing?hl=pt-br",
+              "subtle": true
+            },
+            {
+              "label": "Robôs da OpenAI",
+              "url": "https://developers.openai.com/api/docs/bots",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "Conteúdo",
+          "difficulty": "Baixa",
+          "title": "Título, descrição e imagem de compartilhamento",
+          "subtitle": "O que aparece no Google e no grupo do WhatsApp",
+          "simple": "Cada página precisa de um título claro, uma descrição curta e uma imagem de prévia bonita.",
+          "steps": [
+            "Título único, com o serviço e a cidade quando fizer sentido.",
+            "Descrição de uma ou duas frases, em português de gente.",
+            "Imagem de prévia de 1200 x 630.",
+            "Teste colando o link numa conversa com você mesmo."
+          ],
+          "when": "Em toda página publicada.",
+          "avoid": "Deixar o título que vem de fábrica, como Create Next App.",
+          "tech": "title, meta description, og:title, og:description, og:image e og:url.",
+          "ask": "Escreva title, meta description e as tags Open Graph de cada página deste site, sem promessas inventadas, e me diga que imagem de 1200 x 630 falta.",
+          "links": [
+            {
+              "label": "Títulos (Google)",
+              "url": "https://developers.google.com/search/docs/appearance/title-link?hl=pt-br"
+            },
+            {
+              "label": "Open Graph",
+              "url": "https://ogp.me",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhVjfqToN_j/"
+            }
+          ]
+        },
+        {
+          "num": "Conteúdo",
+          "difficulty": "Média",
+          "title": "Uma página para cada serviço",
+          "subtitle": "Com o nome do serviço e a região no título",
+          "simple": "Quem procura um serviço específico cai numa página só sobre ele, com título no formato serviço em cidade.",
+          "steps": [
+            "Liste os serviços que você realmente presta.",
+            "Crie uma página para cada um, com texto próprio.",
+            "Título no formato [serviço] em [região atendida].",
+            "Inclua fotos, perguntas e contato daquele serviço."
+          ],
+          "when": "Negócio local com serviços diferentes.",
+          "avoid": "Copiar a mesma página trocando só o nome da cidade. O Google trata isso como página porta de entrada, que é spam.",
+          "tech": "Um H1 por página e links entre os serviços.",
+          "ask": "Para os serviços [lista] na região [região], proponha a estrutura de uma página por serviço com texto realmente diferente. Não crie página para cidade onde eu não atendo.",
+          "links": [
+            {
+              "label": "Regras de spam (Google)",
+              "url": "https://developers.google.com/search/docs/essentials/spam-policies?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "Conteúdo",
+          "difficulty": "Baixa",
+          "title": "Links internos com nome claro",
+          "subtitle": "Nada de clique aqui",
+          "simple": "O texto do link diz para onde ele vai, e isso ajuda o Google a entender cada página.",
+          "steps": [
+            "Troque clique aqui pelo nome do serviço.",
+            "Ligue as páginas parecidas entre si.",
+            "Use link de verdade, com href."
+          ],
+          "when": "Em todo o site.",
+          "avoid": "Botão feito só com JavaScript no lugar de link.",
+          "tech": "<a href=\"/limpeza-de-pele\">limpeza de pele</a>",
+          "ask": "Encontre neste site os links com texto genérico ou sem href e proponha o texto certo para cada um.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            }
+          ]
+        },
+        {
+          "num": "Negócio local",
+          "difficulty": "Baixa",
+          "title": "Perfil da Empresa no Google",
+          "subtitle": "Aparecer no mapa e na caixa ao lado",
+          "simple": "O cadastro gratuito que mostra endereço, horário, fotos e avaliações na busca e no Maps.",
+          "steps": [
+            "Cadastre a empresa e faça a verificação.",
+            "Preencha categoria, horário, telefone e site.",
+            "Publique fotos reais.",
+            "Responda às avaliações."
+          ],
+          "when": "Quem atende pessoalmente, no seu endereço ou no do cliente.",
+          "avoid": "Empresa só online não pode. Não invente endereço.",
+          "tech": "Use o mesmo nome, endereço e telefone que estão no site.",
+          "ask": "Escreva a descrição do Perfil da Empresa para [negócio], sem exageros, e a lista de fotos que devo tirar.",
+          "links": [
+            {
+              "label": "Abrir",
+              "url": "https://business.google.com"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "Negócio local",
+          "difficulty": "Baixa",
+          "title": "Avaliações e perfis",
+          "subtitle": "Onde o cliente confere se você existe",
+          "simple": "Ter perfil nos sites de avaliação do seu ramo e pedir a opinião de quem foi atendido.",
+          "steps": [
+            "Veja quais sites de avaliação seus clientes usam.",
+            "Crie o perfil com os mesmos dados do site.",
+            "Mande o link de avaliação depois do atendimento.",
+            "Responda todas, inclusive as ruins, com calma."
+          ],
+          "when": "Depois de cada atendimento.",
+          "avoid": "Dar desconto ou brinde em troca de avaliação, comprar avaliação ou pedir só a quem gostou. As regras do Google proíbem.",
+          "tech": "O Perfil da Empresa gera um link curto para pedir avaliação.",
+          "ask": "Escreva uma mensagem curta pedindo avaliação, sem oferecer nada em troca, para mandar depois do atendimento.",
+          "links": [
+            {
+              "label": "Como pedir (Google)",
+              "url": "https://support.google.com/business/answer/3474122?hl=pt-BR"
+            },
+            {
+              "label": "O que é proibido",
+              "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=pt-BR",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "Negócio local",
+          "difficulty": "Média",
+          "title": "Mesmo nome em todo lugar e dados de negócio local",
+          "subtitle": "Para o Google ver uma empresa só",
+          "simple": "Nome, endereço e telefone iguais no site e nas redes, mais um bloco no código que liga tudo.",
+          "steps": [
+            "Escolha a grafia oficial do nome.",
+            "Corrija redes, mapa e diretórios.",
+            "Adicione o bloco LocalBusiness no site.",
+            "Em sameAs, liste seus perfis.",
+            "Teste no verificador do Google."
+          ],
+          "when": "Negócio local com redes sociais.",
+          "avoid": "Marcar no código algo que não aparece na página.",
+          "tech": "JSON-LD com @type LocalBusiness e sameAs.",
+          "ask": "Gere o JSON-LD LocalBusiness com sameAs usando exatamente estes dados: [nome, endereço, telefone, horário, perfis]. Não preencha o que eu não informar.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/appearance/structured-data/local-business?hl=pt-br"
+            },
+            {
+              "label": "Testar",
+              "url": "https://search.google.com/test/rich-results",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            }
+          ]
+        },
+        {
+          "num": "Técnica",
+          "difficulty": "Média",
+          "title": "Conteúdo que aparece sem JavaScript",
+          "subtitle": "Renderização no servidor",
+          "simple": "Se o texto só existe depois que o JavaScript roda, alguns robôs, inclusive de IA, podem não ler nada.",
+          "steps": [
+            "Desligue o JavaScript no navegador e abra o site.",
+            "Veja se o texto principal ainda aparece.",
+            "Se não, gere as páginas no servidor ou na publicação."
+          ],
+          "when": "Sites feitos em React, Vue e parecidos.",
+          "avoid": "Confiar só no que você vê no seu navegador.",
+          "tech": "SSR ou geração estática. O Google roda JavaScript, mas nem todo robô roda.",
+          "ask": "Verifique se o conteúdo principal deste site está no HTML inicial. Se não estiver, proponha a menor mudança para gerar no servidor ou na publicação.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            }
+          ]
+        },
+        {
+          "num": "Técnica",
+          "difficulty": "Média",
+          "title": "Endereço oficial (canonical)",
+          "subtitle": "Quando duas páginas são quase iguais",
+          "simple": "Uma marca no código diz qual é a versão principal, para o Google não dividir a força entre cópias.",
+          "steps": [
+            "Ache páginas com o mesmo conteúdo em endereços diferentes.",
+            "Escolha a principal.",
+            "Aponte o canonical das outras para ela."
+          ],
+          "when": "Lojas, filtros, endereços com parâmetros.",
+          "avoid": "Apontar todas as páginas para a inicial.",
+          "tech": "<link rel=\"canonical\" href=\"https://seudominio.com/pagina\">",
+          "ask": "Liste as páginas deste site que podem ser acessadas por mais de um endereço e adicione o canonical correto em cada uma.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            }
+          ]
+        },
+        {
+          "num": "Técnica",
+          "difficulty": "Média",
+          "title": "Redirecionamento 301",
+          "subtitle": "Mudou o endereço, leve junto",
+          "simple": "O endereço antigo manda direto para o novo, sem perder quem chega por links velhos.",
+          "steps": [
+            "Antes de trocar, anote os endereços antigos.",
+            "Crie o redirecionamento de cada um para o equivalente novo.",
+            "Teste um por um."
+          ],
+          "when": "Troca de site, de domínio ou de nome de página.",
+          "avoid": "Mandar tudo para a página inicial ou criar cadeia de redirecionamentos.",
+          "tech": "No Cloudflare Pages, arquivo _redirects com uma linha por endereço.",
+          "ask": "Compare os endereços antigos [lista] com os novos e escreva o arquivo _redirects com 301, sem cadeias.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/301-redirects?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            }
+          ]
+        },
+        {
+          "num": "Técnica",
+          "difficulty": "Baixa",
+          "title": "Página 404 de verdade",
+          "subtitle": "Página que não existe tem que dizer isso",
+          "simple": "O endereço errado responde com erro 404 e mostra um caminho de volta.",
+          "steps": [
+            "Crie uma página de erro com link para o início.",
+            "Abra um endereço inventado.",
+            "Confira no navegador se o código é 404."
+          ],
+          "when": "Todo site.",
+          "avoid": "Mostrar página em branco ou a inicial com código 200.",
+          "tech": "No Cloudflare Pages, um arquivo 404.html na raiz.",
+          "ask": "Crie um 404.html com a identidade do site e confirme que endereços inexistentes respondem 404.",
+          "links": [
+            {
+              "label": "Guia do Google",
+              "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors?hl=pt-br"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            }
+          ]
+        },
+        {
+          "num": "Acompanhar",
+          "difficulty": "Baixa",
+          "title": "Velocidade no PageSpeed",
+          "subtitle": "A nota de carregamento do site",
+          "simple": "Mede se a página abre rápido e responde bem no celular e diz o que arrumar.",
+          "steps": [
+            "Cole o endereço no PageSpeed Insights.",
+            "Olhe primeiro o resultado de celular.",
+            "Corrija imagens pesadas e scripts.",
+            "Meça de novo."
+          ],
+          "when": "No lançamento e a cada mudança grande.",
+          "avoid": "Perseguir nota 100 e estragar o site.",
+          "tech": "Metas: LCP até 2,5 s, INP até 200 ms, CLS até 0,1.",
+          "ask": "Com este relatório do PageSpeed [cole aqui], corrija primeiro o que mais pesa no celular e explique cada mudança em uma frase.",
+          "links": [
+            {
+              "label": "Testar",
+              "url": "https://pagespeed.web.dev"
+            },
+            {
+              "label": "O que são as metas",
+              "url": "https://web.dev/articles/vitals",
+              "subtle": true
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "Acompanhar",
+          "difficulty": "Baixa",
+          "title": "Bing Webmaster Tools",
+          "subtitle": "O Bing alimenta também o Copilot",
+          "simple": "O painel do Bing, parecido com o do Google, com um relatório de quando a IA da Microsoft cita o seu site.",
+          "steps": [
+            "Entre e importe o site direto do Search Console.",
+            "Envie o sitemap.",
+            "Veja o relatório AI Performance."
+          ],
+          "when": "Logo depois de configurar o Search Console.",
+          "avoid": "Achar que citação é o mesmo que visita: o relatório não mostra cliques.",
+          "tech": "O relatório de IA estava em fase de prévia em 2026.",
+          "ask": "Me guie para importar meu site do Search Console no Bing Webmaster Tools e explique o relatório AI Performance.",
+          "links": [
+            {
+              "label": "Abrir",
+              "url": "https://www.bing.com/webmasters/about"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/DhDR8H5ve9z/"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        },
+        {
+          "num": "Acompanhar",
+          "difficulty": "Baixa",
+          "title": "Microsoft Clarity",
+          "subtitle": "Ver onde as pessoas clicam e desistem",
+          "simple": "Gravações anônimas de visitas e mapas de calor, de graça.",
+          "steps": [
+            "Crie o projeto e cole o código no site.",
+            "Espere juntar visitas.",
+            "Veja os cliques sem resposta e até onde rolam."
+          ],
+          "when": "Quando o site recebe visitas e não gera contato.",
+          "avoid": "Instalar sem avisar na política de privacidade. A LGPD exige transparência, e campos sensíveis precisam ficar mascarados.",
+          "tech": "Se o site tiver CSP, libere os domínios do Clarity.",
+          "ask": "Adicione o Microsoft Clarity a este site com aviso de privacidade e campos mascarados, carregando depois do consentimento.",
+          "links": [
+            {
+              "label": "Abrir",
+              "url": "https://clarity.microsoft.com"
+            },
+            {
+              "label": "Ver no vídeo",
+              "url": "https://www.instagram.com/reel/Df2ElprRld2/"
+            }
+          ]
+        }
+      ],
+      blocks: [
+        {
+          "type": "prompt",
+          "title": "Revisão completa em um pedido",
+          "label": "Auditoria de SEO depois de publicar",
+          "text": "Faça uma revisão de SEO do site [endereço ou pasta], sem mudar nada ainda.\n\nConfira: robots.txt, noindex, sitemap, título e descrição de cada página, imagem de compartilhamento, um H1 por página, links internos, canonical, redirecionamentos, página 404, texto no HTML sem JavaScript, dados de negócio local, peso das imagens.\n\nEntregue uma tabela com o problema, onde está, o quanto atrapalha e como corrigir. Depois espere eu escolher o que arrumar. Não invente texto sobre o negócio e não prometa posição no Google."
         }
       ]
     }
