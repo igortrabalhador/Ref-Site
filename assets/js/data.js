@@ -2208,8 +2208,8 @@ Regras:
       short: "Bibliotecas e sites de UI",
       title: "Bibliotecas e sites de UI",
       pages: "p. 103–109",
-      count: "19",
-      desc: "Bibliotecas de componentes e sites de referência para montar uma página com menos cara de IA. Aqui entram dez bibliotecas de um Reel, quatro recursos de um post do Threads e o Awwwards.",
+      count: "20",
+      desc: "Bibliotecas de componentes e sites de referência para montar uma página com menos cara de IA. Aqui entram dez bibliotecas de um Reel, quatro recursos de um post do Threads, o Awwwards e a galeria de portfólios do One Page Love.",
       origin: {
         fields: [
           ["Vídeo", "Reel de artofthepossible.ai, 18/12/2026, 1 min 1 s"],
@@ -2229,6 +2229,7 @@ Regras:
         { num: "08", title: "Arc UI", time: "cerca de 39 s a 43,5 s", howText: "Biblioteca mostrada com um cartão holográfico e um mapa de clientes em formato de galáxia. Não verificado. Existe outra biblioteca chamada ARC UI (componentes web em Lit), e não tenho certeza de que seja a mesma.", when: "Prova social e seção de clientes com apelo visual." },
         { num: "09", title: "Kobra", time: "cerca de 44 s a 47 s", howText: "Biblioteca mostrada com um componente de paleta de cores. Não verificado fora do vídeo.", when: "Páginas de design system, seletor de tema, demonstração de marca." },
         { num: "10", title: "Evil Charts", time: "cerca de 48 s a 52 s", site: "evilcharts.com · GitHub", howText: "Gráficos animados sobre shadcn/ui e Recharts, com 49 componentes (verificado).", when: "Seção de resultados, relatórios, qualquer gráfico dentro da página." },
+        { num: "Galeria", title: "One Page Love, portfólios", subtitle: "onepagelove.com", simple: "Galeria de portfólios de verdade feitos em uma página só, para ver como outras pessoas se apresentam.", steps: ["Abra o link e role a galeria.", "Escolha três sites de que gostou.", "Anote uma coisa de cada um: a primeira tela, a lista de projetos ou o contato.", "Peça a página usando essas anotações."], when: "Antes de começar um portfólio, seu ou de cliente.", avoid: "Copiar o visual inteiro de um site. Leve a ideia, não o desenho.", tech: "Os sites pertencem aos autores. Use só como referência.", ask: "Crie um portfólio de uma página para [nome e área]. Ordem: quem sou em uma frase, de três a seis projetos reais, como trabalho e contato. Das referências que escolhi, quero: [suas anotações]. Não copie o visual de nenhum site.", links: [{ label: "Ver a galeria", url: "https://onepagelove.com/genre/portfolio" }] },
         {
           "num": "Shader",
           "difficulty": "Média",
