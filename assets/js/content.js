@@ -204,6 +204,7 @@ const INSTALLED = {
 
 /* Uma frase por tópico e por onde começar */
 const TOPIC_TIPS = {
+  livros: ["Regras para o site ficar bonito e fácil de usar.", "nao-me-faca-pensar"],
   fontes: ["Escolha a letra, toque em baixar e veja com o que combina.", "onest"],
   "pos-site": ["O site está no ar. Agora faça o Google encontrar.", "google-search-console"],
   servicos: ["A parte da página que responde: o que você faz?", "interactive-list"], portfolio: ["A parte que prova que você sabe fazer.", "hotel-slider"],

@@ -107,6 +107,7 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
             { label: "Vídeo de marca", jump: "marca", what: "12 cenas, roteiro por segundo e pedido completo de um manual de marca em vídeo", use: "Apresentar um logotipo ao cliente" },
             { label: "Fontes", jump: "fontes", what: "16 fontes grátis com link para baixar", use: "Escolher a letra da marca e do site" },
+            { label: "Regras de design", jump: "livros", what: "9 livros e guias que viraram skills", use: "Revisar o visual e a facilidade de uso" },
             { label: "Depois de publicar", jump: "pos-site", what: "SEO, Google, Bing e negócio local", use: "Fazer o site aparecer depois de ir ao ar" },
             { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude: 5 passos e 6 decisões", use: "Vídeo para a página e para redes" },
             { label: "Menus diferentes", jump: "menus", what: "10 menus de sites reais, tabela de escolha e pedido pronto", use: "Escolher como o menu abre" },
@@ -3438,7 +3439,7 @@ Teste rolando devagar, rápido e de volta, no computador e no celular. Depois me
       short: "Detalhes que encantam",
       title: "16 detalhes de sites que contam a história do produto",
       pages: "conteúdo novo",
-      count: "23",
+      count: "28",
       desc: "Cinco sites animados, estudados cena por cena. Cada ficha pega um detalhe só, explica como ele funciona e traz o pedido pronto para fazer com a sua marca.",
       origin: {
         fields: [
@@ -3776,7 +3777,12 @@ Passos: 1. [passo] 2. [passo] 3. [passo] 4. [passo]
               "url": "https://www.instagram.com/reel/DhY3e0rKtXH/"
             }
           ]
-        }
+        },
+        {"num":"Sanfona 1","difficulty":"Média","title":"Sanfona de fotos","subtitle":"Image panels","simple":"Painéis lado a lado com fotos grandes. O escolhido se abre e mostra o texto.","steps":["Três a cinco painéis na horizontal.","No hover ou toque, um cresce e os outros encolhem.","O texto aparece só no painel aberto."],"when":"Serviços, destinos, linhas de produto.","avoid":"Foto escura demais atrás de texto claro sem contraste.","tech":"flex-grow com transition; botões para funcionar no teclado.","ask":"Crie uma sanfona horizontal de fotos com [itens]: um painel aberto por vez, no toque e no teclado. No celular, empilhe na vertical.","links":[{"label":"Exemplo","url":"https://www.usavionix.com"},{"label":"Vídeo","url":"https://www.instagram.com/reel/DhbVCy7KUYM/"}]},
+        {"num":"Sanfona 2","difficulty":"Média","title":"Sanfona de funções do produto","subtitle":"Product features","simple":"Fechada dá a visão geral; ao passar o mouse, a coluna mostra como a função trabalha.","steps":["Uma coluna por função, na ordem de uso.","Ao abrir, entram a explicação e uma imagem do produto.","As outras continuam mostrando o nome."],"when":"Sistema, aplicativo ou serviço com etapas.","avoid":"Esconder o essencial atrás do hover.","tech":"CSS grid com colunas animadas e foco igual ao hover.","ask":"Mostre as etapas [lista] em colunas que se expandem com mouse, foco ou toque, cada uma com texto curto e uma tela do produto.","links":[{"label":"Exemplo","url":"https://calendly.com"},{"label":"Vídeo","url":"https://www.instagram.com/reel/DhbVCy7KUYM/"}]},
+        {"num":"Sanfona 3","difficulty":"Média","title":"Sanfona de tela inteira","subtitle":"Fullscreen accordion","simple":"Cada painel ocupa quase a tela toda e parece uma página própria, com número e letra grande.","steps":["Painéis fechados viram faixas estreitas numeradas.","O aberto ganha título grande e imagem.","Clicar em outra faixa troca o painel."],"when":"Portfólio, agência, apresentação de poucos capítulos.","avoid":"Mais de cinco painéis.","tech":"Altura com 100svh e largura animada com flex.","ask":"Faça uma sanfona de tela cheia com [3 a 4] capítulos, faixas laterais numeradas e texto grande no aberto. No celular, vire seções normais.","links":[{"label":"Exemplo","url":"https://wearetheromans.com"},{"label":"Vídeo","url":"https://www.instagram.com/reel/DhbVCy7KUYM/"}]},
+        {"num":"Sanfona 4","difficulty":"Média","title":"Sanfona de depoimentos","subtitle":"Client testimonials","simple":"Depoimentos lado a lado: o aberto mostra a frase inteira e quem falou.","steps":["Cada faixa tem o nome ou logo do cliente.","A aberta ganha espaço para a frase.","O resto fica visível para convidar o clique."],"when":"Quando há depoimentos reais e um pouco mais longos.","avoid":"Depoimento inventado ou sem autorização.","tech":"Botões com aria-expanded e flex-grow.","ask":"Crie uma sanfona horizontal com os depoimentos reais que vou colar. Um aberto por vez, com nome e cargo. Não invente nenhum.","links":[{"label":"Exemplo","url":"https://rogo.com"},{"label":"Vídeo","url":"https://www.instagram.com/reel/DhbVCy7KUYM/"}]},
+        {"num":"Sanfona 5","difficulty":"Média","title":"Sanfona com microinterações","subtitle":"Micro interactions","simple":"A sanfona clássica, com cuidado no hover, na entrada do texto e em uma imagem que aparece junto.","steps":["No hover, a linha muda de cor ou o ícone gira.","Ao abrir, o texto entra suave.","Uma imagem pequena acompanha a resposta."],"when":"Perguntas frequentes com a cara da marca.","avoid":"Abertura lenta.","tech":"details e summary, com transição e prefers-reduced-motion.","ask":"Melhore minhas perguntas frequentes com hover, ícone que vira de mais para menos e texto entrando suave, sem perder o teclado.","links":[{"label":"Vídeo","url":"https://www.instagram.com/reel/DhbVCy7KUYM/"}]}
       ],
       blocks: [
         {
@@ -5183,6 +5189,289 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
           "title": "Revisão completa em um pedido",
           "label": "Auditoria de SEO depois de publicar",
           "text": "Faça uma revisão de SEO do site [endereço ou pasta], sem mudar nada ainda.\n\nConfira: robots.txt, noindex, sitemap, título e descrição de cada página, imagem de compartilhamento, um H1 por página, links internos, canonical, redirecionamentos, página 404, texto no HTML sem JavaScript, dados de negócio local, peso das imagens.\n\nEntregue uma tabela com o problema, onde está, o quanto atrapalha e como corrigir. Depois espere eu escolher o que arrumar. Não invente texto sobre o negócio e não prometa posição no Google."
+        },
+        {"type":"table","title":"SEO para respostas de IA: 11 termos","note":"Do vídeo de ryandoesaiseo, explicado pelo Ref. São nomes de mercado, sem garantia de resultado. Faça primeiro as fichas desta aba.","headers":["Termo","Em linguagem simples"],"rows":[["Query fan-out","A IA divide uma pergunta em várias buscas menores. Responda também às perguntas ao redor do tema."],["Schema","Marcação no código que diz o que é cada coisa: empresa, serviço, preço, avaliação."],["OBLs (links de saída)","Links da sua página para fontes confiáveis."],["Entity stacking","A marca descrita do mesmo jeito em vários perfis ligados entre si."],["Menções sem busca pelo nome","Aparecer quando perguntam pelo serviço, sem citar a sua marca."],["Sites que a IA cita","Descubra quais sites a IA usa como fonte no seu assunto e procure estar neles."],["Rede de conteúdo","Páginas ligadas que cobrem o assunto inteiro, não textos soltos."],["Trechos bem resolvidos","Cada parágrafo responde sozinho a uma pergunta."],["Frases em trio","Quem faz o quê, de forma direta: a clínica X atende em domicílio em Y."],["Listas de terceiros","Entrar em listas do tipo melhores da cidade, sem pagar por posição enganosa."],["Comunicado à imprensa","Uma notícia real publicada em vários veículos. Links pagos precisam ser marcados."]]}
+      ]
+    },
+    {
+      "id": "livros",
+      "num": "27",
+      "short": "Regras de design",
+      "title": "9 referências de design que viraram regras e skills",
+      "pages": "conteúdo novo",
+      "count": "9",
+      "desc": "O que cada livro ou guia ensina, em linguagem simples, quando usar e o pedido pronto para aplicar no seu site. Em ordem: visual, facilidade de uso, destaque e o que melhorar.",
+      "origin": {
+        "fields": [
+          [
+            "Vídeo",
+            "Reel de mike.motivation.you: nove referências de design transformadas em skills do Claude."
+          ],
+          [
+            "Skills",
+            "Coleção aberta wondelai/skills, licença MIT. Conferi os nomes no repositório. Não instalei nem testei."
+          ],
+          [
+            "Regras",
+            "Resumo do Ref, com palavras próprias. Não substitui os livros."
+          ]
+        ],
+        "links": [
+          {
+            "label": "Vídeo",
+            "url": "https://www.instagram.com/reel/Dhb9_eLBboO/"
+          },
+          {
+            "label": "Repositório das skills",
+            "url": "https://github.com/wondelai/skills"
+          }
+        ]
+      },
+      "first": [
+        {
+          "type": "table",
+          "title": "Qual usar, e quando",
+          "headers": [
+            "Se você quer",
+            "Comece por"
+          ],
+          "rows": [
+            [
+              "Deixar o visual arrumado",
+              "Refactoring UI e On Web Typography"
+            ],
+            [
+              "Que a pessoa não se perca",
+              "Não me faça pensar, O design do dia a dia e o guia da Apple"
+            ],
+            [
+              "Que o site seja lembrado",
+              "Microinteractions e Top Design"
+            ],
+            [
+              "Saber o que consertar primeiro",
+              "Lean UX e a revisão no estilo Steve Jobs"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Como instalar as skills (só se quiser)",
+          "items": [
+            "No Claude Code, digite /plugin marketplace add wondelai/skills",
+            "Depois digite /plugin install ux-design@wondelai-skills",
+            "O pacote traz 11 skills. Antes de instalar, abra o repositório e veja o que cada uma faz.",
+            "Depois de instaladas, peça pelo nome, por exemplo: use a refactoring-ui neste site."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "num": "Visual",
+          "title": "Refactoring UI",
+          "subtitle": "Adam Wathan e Steve Schoger",
+          "simple": "Regras práticas para quem programa e quer uma tela com cara de desenhada.",
+          "steps": [
+            "Crie hierarquia com peso e cor, não só com tamanho.",
+            "Comece com bastante espaço e tire o que sobrar.",
+            "Use uma escala fixa de espaços e tamanhos.",
+            "Monte a paleta antes: vários cinzas, uma cor principal e poucas de apoio.",
+            "Use menos bordas: separe com espaço, fundo ou sombra leve."
+          ],
+          "when": "Quando a página funciona mas parece amadora.",
+          "avoid": "Deixar tudo grande e forte. Se tudo grita, nada aparece.",
+          "tech": "Skill refactoring-ui, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Revise o visual deste site com as regras do Refactoring UI: hierarquia, espaçamento em escala, cor, contraste e excesso de bordas. Liste os problemas do mais grave ao menor e só depois corrija.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/refactoring-ui"
+            }
+          ]
+        },
+        {
+          "num": "Visual",
+          "title": "On Web Typography",
+          "subtitle": "Jason Santa Maria",
+          "simple": "Como escolher e arrumar letras para a leitura ser confortável na tela.",
+          "steps": [
+            "Escolha a letra pensando no que o texto precisa fazer.",
+            "Texto corrido com 16 px ou mais.",
+            "Linhas com cerca de 45 a 75 caracteres.",
+            "Entrelinha folgada no texto e justa no título.",
+            "No máximo duas famílias, com papéis claros."
+          ],
+          "when": "Sites com bastante texto e marcas com tom próprio.",
+          "avoid": "Letra enfeitada em parágrafo longo.",
+          "tech": "Skill web-typography, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Revise a tipografia deste site: família, escala de tamanhos, largura da linha, entrelinha e contraste no celular. Mostre antes e depois.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/web-typography"
+            }
+          ]
+        },
+        {
+          "num": "Uso fácil",
+          "title": "Não me faça pensar",
+          "subtitle": "Don't Make Me Think, de Steve Krug",
+          "simple": "Cada tela deve se explicar sozinha, sem a pessoa parar para entender.",
+          "steps": [
+            "As pessoas passam os olhos, não leem tudo.",
+            "O que dá para clicar precisa parecer clicável.",
+            "Corte metade das palavras e veja se ainda se entende.",
+            "Mostre sempre onde a pessoa está e como voltar.",
+            "Peça para alguém usar e observe onde trava."
+          ],
+          "when": "Antes de publicar qualquer página.",
+          "avoid": "Nome criativo em botão ou menu que ninguém entende.",
+          "tech": "Skill ux-heuristics, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Audite este site como quem passa os olhos pela primeira vez. Em cada tela, diga o que confunde, o que parece clicável e não é, e que texto pode sair.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/ux-heuristics"
+            }
+          ]
+        },
+        {
+          "num": "Uso fácil",
+          "title": "O design do dia a dia",
+          "subtitle": "The Design of Everyday Things, de Don Norman",
+          "simple": "Quando a pessoa erra, o problema costuma estar no desenho, não nela.",
+          "steps": [
+            "O objeto deve sugerir como usar.",
+            "Sinais claros mostram onde clicar ou arrastar.",
+            "Toda ação recebe uma resposta visível.",
+            "O controle fica perto do que ele muda.",
+            "Previna o erro e deixe desfazer."
+          ],
+          "when": "Formulários, agendamento, compra e tudo que tem passos.",
+          "avoid": "Mensagem de erro que não diz como resolver.",
+          "tech": "Skill design-everyday-things, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Revise os formulários e botões deste site: a pessoa sabe o que dá para fazer, recebe resposta a cada ação e consegue corrigir um erro? Ajuste o que faltar.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/design-everyday-things"
+            }
+          ]
+        },
+        {
+          "num": "Uso fácil",
+          "title": "Guia da Apple",
+          "subtitle": "Human Interface Guidelines",
+          "simple": "As orientações da Apple para telas claras, consistentes e acessíveis, principalmente em apps.",
+          "steps": [
+            "Área de toque de pelo menos 44 por 44 pontos.",
+            "O conteúdo vem primeiro e os controles não disputam atenção.",
+            "Use os padrões que a pessoa já conhece.",
+            "Respeite texto ampliado, modo escuro e movimento reduzido.",
+            "Deixe livres as bordas e o recorte da câmera."
+          ],
+          "when": "Aplicativo de iPhone e tela de celular que precisa parecer nativa.",
+          "avoid": "Copiar o visual de app em um site institucional.",
+          "tech": "Skill ios-hig-design, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Confira a versão de celular deste site com o bom senso do guia da Apple: toque de 44 px, texto legível, áreas seguras, movimento reduzido e padrões conhecidos.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/ios-hig-design"
+            }
+          ]
+        },
+        {
+          "num": "Destaque",
+          "title": "Microinteractions",
+          "subtitle": "Dan Saffer",
+          "simple": "Os pequenos momentos, como curtir, salvar ou enviar, são o que faz o produto parecer cuidado.",
+          "steps": [
+            "Gatilho: o que começa a ação.",
+            "Regras: o que pode acontecer.",
+            "Resposta: o que a pessoa vê, ouve ou sente.",
+            "Repetição: o que muda na décima vez.",
+            "Aproveite o que já está na tela em vez de abrir mais uma janela."
+          ],
+          "when": "Depois que o essencial funciona.",
+          "avoid": "Animação demorada em ação que se repete muito.",
+          "tech": "Skill microinteractions, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Escolha três ações importantes deste site e desenhe a microinteração de cada uma com gatilho, regras, resposta e repetição. Respeite movimento reduzido.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/microinteractions"
+            }
+          ]
+        },
+        {
+          "num": "Destaque",
+          "title": "Top Design",
+          "subtitle": "Técnicas de estúdios premiados",
+          "simple": "Não é um livro: reúne o jeito de trabalhar de estúdios de sites premiados.",
+          "steps": [
+            "Uma ideia central manda na página inteira.",
+            "Tipografia grande e composição fora do óbvio.",
+            "Movimento com ritmo, ligado à rolagem.",
+            "Detalhe até no carregamento, no cursor e no rodapé.",
+            "Velocidade continua valendo."
+          ],
+          "when": "Portfólio, lançamento e marca que quer ser lembrada.",
+          "avoid": "Efeito pesado em página que só precisa gerar contato.",
+          "tech": "Skill top-design, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Proponha uma versão mais marcante da primeira tela deste site, com uma ideia central, tipografia forte e um único momento de movimento. Não deixe o site lento.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/top-design"
+            }
+          ]
+        },
+        {
+          "num": "O que melhorar",
+          "title": "Lean UX",
+          "subtitle": "Jeff Gothelf e Josh Seiden",
+          "simple": "Em vez de discutir gosto, faça uma aposta, teste pequeno e aprenda.",
+          "steps": [
+            "Escreva a suposição: acreditamos que X ajuda Y.",
+            "Defina antes o número ou sinal que confirma.",
+            "Faça a menor versão que dá para testar.",
+            "Mostre para pessoas de verdade.",
+            "Mantenha o que funcionou e descarte o resto."
+          ],
+          "when": "Página no ar que não traz contato ou dúvida entre duas versões.",
+          "avoid": "Mudar tudo de uma vez e não saber o que fez efeito.",
+          "tech": "Skill lean-ux, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Meu site [endereço] quer que a pessoa [ação]. Liste três suposições, o teste mais simples para cada uma e o sinal que mostra se deu certo.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/lean-ux"
+            }
+          ]
+        },
+        {
+          "num": "O que melhorar",
+          "title": "Revisão no estilo Steve Jobs",
+          "subtitle": "Inspirada na biografia e em livros sobre a Apple",
+          "simple": "Uma crítica dura e simples: o que dá para tirar e o que ainda não está bom o bastante.",
+          "steps": [
+            "Comece pela experiência da pessoa, não pela tecnologia.",
+            "Diga não para o que só ocupa espaço.",
+            "Reduza os passos até a ação.",
+            "Cuide até do que quase ninguém vê.",
+            "Pergunte se você teria orgulho de mostrar."
+          ],
+          "when": "Última revisão antes de publicar.",
+          "avoid": "Cortar informação que o cliente precisa, como preço, prazo e contato.",
+          "tech": "Skill steve-jobs-design-review, do pacote ux-design. Sem a skill, o pedido abaixo também funciona.",
+          "ask": "Faça uma revisão exigente deste site: o que tirar, quantos passos até o contato e o que parece feito pela metade. Entregue três mudanças, da mais importante à menor.",
+          "links": [
+            {
+              "label": "Ver a skill",
+              "url": "https://github.com/wondelai/skills/tree/main/steve-jobs-design-review"
+            }
+          ]
         }
       ]
     }
