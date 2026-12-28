@@ -181,6 +181,60 @@ function anatomy() {
     <div class="wire-info"><h3>${p.name}</h3><p>${p.why}</p><div class="mini-grid">${p.picks.map(mini).join("")}</div></div></div>`;
 }
 
+/* um ícone por aba, para o painel da tela inicial */
+const TILE_ICONS = {
+  essenciais: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
+  menus: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  hero: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M9 13h6"/><path d="M10 17h4"/>',
+  servicos: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/>',
+  portfolio: '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+  "como-funciona": '<circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 010 6H9a3 3 0 000 6h7.5"/>',
+  imagem: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',
+  footer: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18M7 18h4"/>',
+  paineis: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  scroll: '<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/>',
+  passagens: '<path d="M3 8h14l-3-3M21 16H7l3 3"/>',
+  detalhes: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M10.5 8v5M8 10.5h5"/>',
+  transicoes: '<rect x="3" y="7" width="11" height="14" rx="2"/><path d="M9 4h10a2 2 0 012 2v11"/>',
+  texto: '<path d="M4 7V4h16v3M12 4v16M8 20h8"/>',
+  microinteracoes: '<path d="M9 9l10 4-4.5 1.5L13 19z"/><path d="M5 3v3M3 5h3M13 4l-1 2M4 13l2-1"/>',
+  efeitos: '<path d="M12 3l2 5.5L20 10l-6 1.5L12 17l-2-5.5L4 10l6-1.5z"/><path d="M19 16v4M17 18h4"/>',
+  "cenas-3d": '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  marca: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/>',
+  fontes: '<path d="M3 19L8.5 5 14 19M5 14h7"/><circle cx="18" cy="15.5" r="3"/><path d="M21 12v7"/>',
+  video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+  "pos-site": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  bibliotecas: '<path d="M4 4v16M8 4v16M13 5l5 15"/>',
+  premiados: '<path d="M8 4h8v5a4 4 0 01-8 0zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 13v4M8 20h8"/>',
+  alternativas: '<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9c-5 0-5-6 0-2 5-4 5 2 0 2"/>',
+  skills: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  "skills-instaladas": '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12l3 3 5-6"/>',
+  guia: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  livros: '<path d="M12 6c-2-1.500-5-2-9-1v14c4-1 7-.5 9 1 2-1.500 5-2 9-1V5c-4-1-7-.5-9 1zM12 6v14"/>',
+  economia: '<circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.5-1.5-3-1.500-2 0-3 1-3 2s1 1.8 3 2.300 3 1.200 3 2.400-1.200 2.300-3 2.300c-1.500 0-2.700-.6-3.200-1.800M12 5.5v13"/>',
+  codigo: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+  glossario: '<path d="M5 4h12a2 2 0 012 2v14H7a2 2 0 01-2-2z"/><path d="M9 9h6M9 13h4"/>',
+  estilos: '<path d="M12 3a9 9 0 100 18c2 0 1.5-2 1.5-3s1-2 2.500-2H18a3 3 0 003-3c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="11" cy="7.500" r="1"/><circle cx="16" cy="9" r="1"/>',
+  checklist: '<path d="M10 6h11M10 12h11M10 18h11M3 6l1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17"/>',
+  favoritos: '<path d="M12 20s-8-4.800-8-10.500A4.300 4.300 0 0112 7a4.300 4.300 0 018 2.500C20 15.2 12 20 12 20z"/>',
+  tudo: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+};
+function tiles() {
+  const tile = (key, label, to, n) => `<a class="big-tile" href="${to}"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_ICONS[key] || TILE_ICONS.tudo}</svg><span>${esc(label)}</span>${n ? `<small>${n}</small>` : ""}</a>`;
+  const names = { "cenas-3d": "Cenas 3D", "como-funciona": "Como funciona", microinteracoes: "Microinterações", transicoes: "Transições", "skills-instaladas": "Skills instaladas", alternativas: "Gratuitas", premiados: "Sites premiados", "pos-site": "Pós-site", livros: "Regras de design", economia: "Economia de tokens", guia: "Guia de uso" };
+  const topic = (id) => { const t = DATA.topics.find((x) => x.id === id), n = itemsOf(id).length; return tile(id, names[id] || SHORT[id] || t.short, "#/t/" + id, n ? n + (n > 1 ? " fichas" : " ficha") : ""); };
+  const groups = NAV.filter((g) => g.topics).map((g) => [g.label, g.topics.map(topic)]);
+  const merged = [];
+  for (const [label, list] of groups) { // grupos pequenos ficam lado a lado numa mesma fileira
+    if (label === "Pós-site") merged[merged.length - 1][0] += " e pós-site", merged[merged.length - 1][1].push(...list);
+    else if (label === "Skills") merged[merged.length - 1][0] += " e skills", merged[merged.length - 1][1].push(...list);
+    else merged.push([label, list]);
+  }
+  const used = new Set(NAV.flatMap((g) => g.topics || []));
+  merged.push(["Aprender e consultar", [...DATA.topics.filter((t) => !used.has(t.id)).map((t) => topic(t.id)), tile("codigo", "Código pronto", "#/codigo", SNIPPETS.length + " códigos"), tile("estilos", "Cores e fontes", "#/estilos"), tile("glossario", "Glossário", "#/glossario"), tile("checklist", "Checklist", "#/checklist", checks.length ? checks.length + " marcados" : ""), tile("favoritos", "Favoritos", "#/favoritos", favs.length ? plural(favs.length, "guardado", "guardados") : ""), tile("tudo", "Ver tudo", "#/tudo")]]);
+  return merged.map(([label, list]) => `<section class="tile-group"><h2>${esc(label)}</h2><div class="big-tiles">${list.join("")}</div></section>`).join("");
+}
+
 VIEWS.home = () => {
   const skills = [...ITEMS.values()].filter((i) => i.isSkill).length;
   const kpi = (n, l) => `<div class="kpi-item"><span class="kpi-val">${n}</span><span class="kpi-cap">${l}</span></div>`;
@@ -190,10 +244,9 @@ VIEWS.home = () => {
   const deck = [["texto", "Animações de texto"], ["efeitos", "Efeitos de site"], ["scroll", "Movimento ao rolar"], ["bibliotecas", "Peças prontas"], ["skills", "Skills para a IA"]];
   main.innerHTML = `
     <section class="bento-card start"><form class="big-search" data-search role="search"><label for="homeSearch">Procurar no acervo</label><div>${icon("search", 18)}<input id="homeSearch" name="q" type="search" placeholder="Exemplo: depoimento, menu, botão" autocomplete="off" /><button class="btn-primary" type="submit">Buscar</button></div></form>
-      <div class="pill-row"><span class="chip-label">Atalhos</span>${[["fontes", "Fontes para baixar"], ["pos-site", "Aparecer no Google"], ["marca", "Vídeo de marca"], ["livros", "Regras de design"], ["cenas-3d", "Cenas 3D"], ["hero", "Primeira tela"], ["detalhes", "Detalhes que encantam"]].map(([id, l]) => `<a class="chip" href="#/t/${id}">${l}</a>`).join("")}</div></section>
-    <div class="home-row"><section class="bento-card"><div class="bento-head"><h2 class="bento-title">Clique numa parte da página</h2></div><div id="anatomy">${anatomy()}</div></section>
-      <div class="home-side"><section class="bento-card"><div class="bento-head"><h2 class="bento-title">Todos os assuntos</h2><a class="text-link" href="#/tudo">Ver tudo</a></div><div class="topic-grid-cal">${DATA.topics.map((t) => `<a class="cal-tile ${t.id === "essenciais" ? "featured" : ["servicos", "efeitos", "bibliotecas"].includes(t.id) ? "soft" : ""}" href="#/t/${t.id}" title="${esc(t.title)}"><span class="cal-tile-num">${t.num}</span><span class="cal-tile-lbl">${esc(SHORT[t.id] || t.short)}</span></a>`).join("")}</div></section>
-      <section class="bento-card status"><h2 class="bento-title">Seus guardados</h2><p>Tudo fica salvo neste navegador.</p><a class="btn-primary" href="#/favoritos">${plural(favs.length, "favorito", "favoritos")}</a><p class="hint"><a class="text-link" href="#/checklist">${checks.length} de ${CHECKLIST.reduce((n, g) => n + g.items.length, 0)} itens do checklist</a></p></section></div></div>
+    </section>
+    ${tiles()}
+    <section class="bento-card anatomy-card"><div class="bento-head"><h2 class="bento-title">Ou clique numa parte da página</h2></div><div id="anatomy">${anatomy()}</div></section>
     <section class="bento-card"><div class="bento-head"><h2 class="bento-title">Coleções</h2></div><div class="history-deck">${deck.map(([id, title], i) => { const n = itemsOf(id).length; return `<a class="deck-card ${i ? "" : "featured"}" href="#/t/${id}" data-demo>${demo(itemsOf(id)[i ? 0 : 7].scene, title)}<div><h3 class="deck-title">${title}</h3><p class="deck-desc">${esc(TOPIC_TIPS[id][0])}</p></div><span class="deck-metric">${n}</span></a>`; }).join("")}</div></section>
     ${sub("Fáceis de fazer, com bom resultado")}${grid(easy.map((k) => ITEMS.get(k)), 3)}
     ${sub("Sites para buscar inspiração")}<div class="sites-grid">${SITE_REFS.slice(0, 8).map((s) => siteCard(s)).join("")}</div>`;
