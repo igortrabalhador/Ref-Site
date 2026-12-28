@@ -204,6 +204,7 @@ const INSTALLED = {
 
 /* Uma frase por tópico e por onde começar */
 const TOPIC_TIPS = {
+  "cenas-3d": ["Diga o nome de cada efeito, um de cada vez.", "ceu-hdri"], paineis: ["Mostre a coisa, não só a tabela.", "o-objeto-no-centro-do-painel"],
   livros: ["Regras para o site ficar bonito e fácil de usar.", "nao-me-faca-pensar"],
   fontes: ["Escolha a letra, toque em baixar e veja com o que combina.", "onest"],
   "pos-site": ["O site está no ar. Agora faça o Google encontrar.", "google-search-console"],

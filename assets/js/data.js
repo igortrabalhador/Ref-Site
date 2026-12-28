@@ -107,6 +107,8 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Alternativas gratuitas", jump: "alternativas", what: "9 programas de código aberto no lugar de assinaturas", use: "Reduzir custo sem surpresa" },
             { label: "Vídeo de marca", jump: "marca", what: "12 cenas, roteiro por segundo e pedido completo de um manual de marca em vídeo", use: "Apresentar um logotipo ao cliente" },
             { label: "Fontes", jump: "fontes", what: "16 fontes grátis com link para baixar", use: "Escolher a letra da marca e do site" },
+            { label: "Cenas 3D", jump: "cenas-3d", what: "14 efeitos com o nome certo", use: "Pedir uma cena 3D realista" },
+            { label: "Painéis", jump: "paineis", what: "8 mecânicas de dashboard", use: "Desenhar um sistema visual" },
             { label: "Regras de design", jump: "livros", what: "9 livros e guias que viraram skills", use: "Revisar o visual e a facilidade de uso" },
             { label: "Depois de publicar", jump: "pos-site", what: "SEO, Google, Bing e negócio local", use: "Fazer o site aparecer depois de ir ao ar" },
             { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude: 5 passos e 6 decisões", use: "Vídeo para a página e para redes" },
@@ -4653,7 +4655,7 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
       title: "Depois de publicar: como aparecer no Google e trazer clientes",
       pages: "conteúdo novo",
       count: "16",
-      desc: "O que fazer quando a landing page ou o site vai ao ar, em ordem: avisar os buscadores, arrumar o que impede de aparecer, cuidar do negócio local e acompanhar o resultado.",
+      desc: "O que fazer quando a landing page ou o site vai ao ar, em ordem: avisar os buscadores, arrumar o que impede de aparecer, cuidar do negócio local e acompanhar o resultado. Inclui 40 requisitos de segurança e de lei.",
       origin: {
         "fields": [
           [
@@ -4715,7 +4717,8 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
             "Os resultados costumam levar semanas ou meses.",
             "Texto útil e verdadeiro sobre o que você faz vale mais que qualquer truque."
           ]
-        }
+        },
+        {"type":"callout","title":"40 requisitos para não ter problema (leia antes)","items":["Lista do vídeo de dudumontenegro_, explicada pelo Ref. Está nas quatro tabelas no fim desta aba.","Uma landing page simples usa só parte dela. Um app com login e pagamento usa quase tudo.","Isto não é orientação jurídica. Para dados de saúde, pagamentos ou contrato, fale com um advogado."]}
       ],
       cards: [
         {
@@ -5190,7 +5193,12 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
           "label": "Auditoria de SEO depois de publicar",
           "text": "Faça uma revisão de SEO do site [endereço ou pasta], sem mudar nada ainda.\n\nConfira: robots.txt, noindex, sitemap, título e descrição de cada página, imagem de compartilhamento, um H1 por página, links internos, canonical, redirecionamentos, página 404, texto no HTML sem JavaScript, dados de negócio local, peso das imagens.\n\nEntregue uma tabela com o problema, onde está, o quanto atrapalha e como corrigir. Depois espere eu escolher o que arrumar. Não invente texto sobre o negócio e não prometa posição no Google."
         },
-        {"type":"table","title":"SEO para respostas de IA: 11 termos","note":"Do vídeo de ryandoesaiseo, explicado pelo Ref. São nomes de mercado, sem garantia de resultado. Faça primeiro as fichas desta aba.","headers":["Termo","Em linguagem simples"],"rows":[["Query fan-out","A IA divide uma pergunta em várias buscas menores. Responda também às perguntas ao redor do tema."],["Schema","Marcação no código que diz o que é cada coisa: empresa, serviço, preço, avaliação."],["OBLs (links de saída)","Links da sua página para fontes confiáveis."],["Entity stacking","A marca descrita do mesmo jeito em vários perfis ligados entre si."],["Menções sem busca pelo nome","Aparecer quando perguntam pelo serviço, sem citar a sua marca."],["Sites que a IA cita","Descubra quais sites a IA usa como fonte no seu assunto e procure estar neles."],["Rede de conteúdo","Páginas ligadas que cobrem o assunto inteiro, não textos soltos."],["Trechos bem resolvidos","Cada parágrafo responde sozinho a uma pergunta."],["Frases em trio","Quem faz o quê, de forma direta: a clínica X atende em domicílio em Y."],["Listas de terceiros","Entrar em listas do tipo melhores da cidade, sem pagar por posição enganosa."],["Comunicado à imprensa","Uma notícia real publicada em vários veículos. Links pagos precisam ser marcados."]]}
+        {"type":"table","title":"SEO para respostas de IA: 11 termos","note":"Do vídeo de ryandoesaiseo, explicado pelo Ref. São nomes de mercado, sem garantia de resultado. Faça primeiro as fichas desta aba.","headers":["Termo","Em linguagem simples"],"rows":[["Query fan-out","A IA divide uma pergunta em várias buscas menores. Responda também às perguntas ao redor do tema."],["Schema","Marcação no código que diz o que é cada coisa: empresa, serviço, preço, avaliação."],["OBLs (links de saída)","Links da sua página para fontes confiáveis."],["Entity stacking","A marca descrita do mesmo jeito em vários perfis ligados entre si."],["Menções sem busca pelo nome","Aparecer quando perguntam pelo serviço, sem citar a sua marca."],["Sites que a IA cita","Descubra quais sites a IA usa como fonte no seu assunto e procure estar neles."],["Rede de conteúdo","Páginas ligadas que cobrem o assunto inteiro, não textos soltos."],["Trechos bem resolvidos","Cada parágrafo responde sozinho a uma pergunta."],["Frases em trio","Quem faz o quê, de forma direta: a clínica X atende em domicílio em Y."],["Listas de terceiros","Entrar em listas do tipo melhores da cidade, sem pagar por posição enganosa."],["Comunicado à imprensa","Uma notícia real publicada em vários veículos. Links pagos precisam ser marcados."]]},
+        {"type":"table","title":"40 requisitos, parte 1: segurança (1 a 10)","headers":["Item","Em linguagem simples"],"rows":[["1. Autenticação segura","Login protegido, de preferência com verificação em duas etapas."],["2. Controle de acesso","Cada pessoa vê e faz só o que pode, conferido no servidor."],["3. Criptografia de dados","Dados sensíveis guardados embaralhados."],["4. HTTPS / TLS","Cadeado no endereço, sem página em http."],["5. Hash de senhas","A senha nunca é guardada como foi digitada."],["6. Injeção de SQL","O que a pessoa digita não vira comando no banco."],["7. XSS e CSRF","Ninguém injeta script nem age em nome de outro."],["8. Limite de tentativas","Bloqueia repetição excessiva e robôs."],["9. Proteção de APIs","Portas de dados exigem identificação e validam a entrada."],["10. Auditoria de dependências","Conferir se as bibliotecas usadas têm falhas conhecidas."]]},
+        {"type":"table","title":"40 requisitos, parte 2: privacidade e LGPD (11 a 20)","headers":["Item","Em linguagem simples"],"rows":[["11. Política de privacidade","O que coleta, por quê, com quem divide e como falar com você."],["12. Bases legais","Qual permissão da lei vale para cada uso de dado."],["13. Minimização","Pedir só o necessário."],["14. Finalidades documentadas","Escrito para que serve cada dado."],["15. Consentimento","Registrar o aceite e deixar retirar."],["16. Política de cookies","Avisar e deixar recusar os que não são necessários."],["17. Direitos dos titulares","A pessoa pede para ver, corrigir ou levar os dados."],["18. Exclusão de dados","Existe um caminho para apagar."],["19. Retenção","Prazo para guardar e depois apagar."],["20. Contratos com operadores","Acordo com quem processa dados por você."]]},
+        {"type":"table","title":"40 requisitos, parte 3: venda e consumidor (21 a 30)","headers":["Item","Em linguagem simples"],"rows":[["21. Termos de uso","As regras do serviço, em linguagem clara."],["22. Preços transparentes","Valor total visível antes de pagar."],["23. Cobranças claras","Quando e quanto será cobrado, sobretudo na renovação."],["24. Cancelamento de assinatura","Tão fácil quanto assinar."],["25. Reembolso","Prazo e forma. Compra pela internet tem 7 dias de arrependimento."],["26. Identificação do fornecedor","Nome, CNPJ ou CPF, endereço e contato no site."],["27. Publicidade transparente","Anúncio identificado como anúncio."],["28. Depoimentos autênticos","Só reais e autorizados."],["29. Licenças de uso","Ter direito de usar fontes, fotos, músicas e código."],["30. Transparência sobre IA","Avisar quando a pessoa fala com uma IA ou vê conteúdo gerado."]]},
+        {"type":"table","title":"40 requisitos, parte 4: operação (31 a 40)","headers":["Item","Em linguagem simples"],"rows":[["31. Backups automáticos","Cópias regulares e teste de restauração."],["32. Logs seguros","Registro do que acontece, sem senha nem dado sensível."],["33. Monitoramento de ameaças","Alerta quando algo estranho acontece."],["34. Resposta a incidentes","Plano escrito de quem faz o quê."],["35. Notificação de incidentes","Avisar a ANPD e as pessoas quando a lei exigir."],["36. Testes de segurança","Procurar falhas antes dos outros."],["37. Revisão de código","Alguém confere antes de publicar, inclusive o que a IA escreveu."],["38. Privilégios de administrador","Poucos, individuais e revisados."],["39. Gestão de vulnerabilidades","Lista de falhas com prazo para corrigir."],["40. Auditoria de conformidade","Revisão de LGPD, Código de Defesa do Consumidor, Marco Civil e suas regras internas."]]},
+        {"type":"prompt","label":"Auditar com a IA","text":"Audite este site ou app contra os 40 requisitos de segurança, LGPD, consumidor e operação. Para cada um responda: atende, não atende ou não se aplica, com a prova no código ou na página. Comece pelos riscos mais graves e não altere nada sem eu aprovar. Diga o que precisa de advogado."}
       ]
     },
     {
@@ -5472,6 +5480,687 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
               "url": "https://github.com/wondelai/skills/tree/main/steve-jobs-design-review"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "cenas-3d",
+      "num": "28",
+      "short": "Cenas 3D",
+      "title": "Cenas 3D: as palavras que deixam a cena realista",
+      "pages": "conteúdo novo",
+      "count": "14",
+      "desc": "Pedir “deixa realista” não resolve: diga o nome de cada efeito. As doze primeiras fichas seguem a ordem do vídeo e as duas últimas são do Ref. Peça um por vez e ajuste antes do próximo.",
+      "origin": {
+        "fields": [
+          [
+            "Vídeo",
+            "Reel de marcos.kalango: um rali na neve em three.js, feito com o Claude em doze pedidos."
+          ],
+          [
+            "Como escrevi",
+            "Nomes e exemplos do vídeo; explicações, cuidados e pedidos são do Ref."
+          ]
+        ],
+        "links": [
+          {
+            "label": "Vídeo",
+            "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+          },
+          {
+            "label": "three.js",
+            "url": "https://threejs.org/"
+          },
+          {
+            "label": "HDRIs gratuitos (Poly Haven)",
+            "url": "https://polyhaven.com/hdris"
+          }
+        ]
+      },
+      "first": [
+        {
+          "type": "table",
+          "title": "A ordem que funciona",
+          "headers": [
+            "Etapa",
+            "Peça"
+          ],
+          "rows": [
+            [
+              "1. Base",
+              "Cena simples com o objeto, o chão e a câmera"
+            ],
+            [
+              "2. Superfícies",
+              "Ruído, normais, rugosidade"
+            ],
+            [
+              "3. Luz",
+              "Oclusão, céu HDRI, sombras, reflexo, dispersão"
+            ],
+            [
+              "4. Vida",
+              "Partículas, facho de luz, desfoque"
+            ],
+            [
+              "5. Acabamento",
+              "Correção de cor e otimização"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "num": "01",
+          "difficulty": "Média",
+          "title": "Ruído procedural",
+          "subtitle": "Procedural noise",
+          "simple": "Variações criadas por fórmula. Uma superfície lisa como papel ganha cara de neve, terra ou pedra.",
+          "steps": [
+            "Sorteie pequenas alturas e manchas por fórmula.",
+            "Misture um ruído grande com um fino.",
+            "Ajuste a força até parecer natural."
+          ],
+          "when": "Chão, neve, areia, parede, água.",
+          "avoid": "Padrão repetido que dá para perceber.",
+          "tech": "Simplex ou Perlin no shader ou na geometria.",
+          "ask": "Na cena em three.js, troque a superfície lisa de [chão] por uma com ruído procedural em duas escalas, sem repetição visível.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "difficulty": "Média",
+          "title": "Mapa de normais",
+          "subtitle": "Normal map",
+          "simple": "Simula relevo na luz sem aumentar o peso do modelo: a marca do pneu parece afundada.",
+          "steps": [
+            "Gere ou desenhe o mapa de relevo.",
+            "Aplique no material.",
+            "Confira com a luz vindo de lado."
+          ],
+          "when": "Marcas, tecido, tijolo, textura de produto.",
+          "avoid": "Relevo exagerado, com cara de plástico amassado.",
+          "tech": "normalMap e normalScale em MeshStandardMaterial.",
+          "ask": "Adicione mapa de normais em [objeto] para criar [marcas ou textura] sem aumentar os polígonos.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "difficulty": "Média",
+          "title": "Mapa de rugosidade",
+          "subtitle": "Roughness map",
+          "simple": "Define onde brilha e onde é fosco: o gelo reflete, a borracha não.",
+          "steps": [
+            "Separe os materiais por parte.",
+            "Clareie o que é fosco e escureça o que brilha.",
+            "Teste girando a luz."
+          ],
+          "when": "Sempre que há metal, vidro, gelo, couro ou borracha juntos.",
+          "avoid": "Tudo com o mesmo brilho.",
+          "tech": "roughness e roughnessMap; metalness só em metal.",
+          "ask": "Revise os materiais da cena: diga o que deve brilhar e o que é fosco e aplique mapas de rugosidade em cada um.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "04",
+          "difficulty": "Média",
+          "title": "Oclusão de ambiente",
+          "subtitle": "Ambient occlusion",
+          "simple": "Escurece os cantos e o que está encostado. O objeto para de flutuar.",
+          "steps": [
+            "Ligue a oclusão na cena.",
+            "Ajuste o raio para o tamanho dos objetos.",
+            "Mantenha discreta."
+          ],
+          "when": "Produto apoiado, árvores, interiores.",
+          "avoid": "Manchas pretas em volta de tudo.",
+          "tech": "SSAO ou GTAO no pós-processamento, ou sombra pintada no mapa.",
+          "ask": "Adicione oclusão de ambiente sutil para assentar os objetos no chão, com versão mais leve no celular.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "05",
+          "difficulty": "Baixa",
+          "title": "Céu HDRI",
+          "subtitle": "HDRI sky",
+          "simple": "Uma foto de 360 graus vira o céu e a iluminação: o dia muda para fim de tarde.",
+          "steps": [
+            "Escolha o horário e o clima.",
+            "Carregue o HDRI como ambiente.",
+            "Ajuste exposição."
+          ],
+          "when": "Quase toda cena. É o ganho maior com menos trabalho.",
+          "avoid": "Arquivo enorme. Use 1k ou 2k.",
+          "tech": "RGBELoader com scene.environment. Há HDRIs livres no Poly Haven.",
+          "ask": "Use um HDRI de [fim de tarde ou estúdio] como fundo e iluminação da cena, em resolução leve.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "06",
+          "difficulty": "Média",
+          "title": "Sombras suaves",
+          "subtitle": "Soft shadows",
+          "simple": "Sombras longas com borda macia dão volume e hora do dia.",
+          "steps": [
+            "Escolha de onde vem o sol.",
+            "Ligue sombras só no que aparece.",
+            "Suavize a borda."
+          ],
+          "when": "Cenas com chão visível.",
+          "avoid": "Sombra em todos os objetos, que trava o celular.",
+          "tech": "PCFSoftShadowMap e área de sombra justa.",
+          "ask": "Adicione sombras suaves vindas de [direção], só nos objetos principais, mantendo 60 quadros no computador.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "07",
+          "difficulty": "Média",
+          "title": "Reflexo planar",
+          "subtitle": "Planar reflection",
+          "simple": "Uma superfície plana vira espelho: lago, piso polido, vitrine.",
+          "steps": [
+            "Escolha uma única superfície.",
+            "Reflita em resolução menor.",
+            "Misture com ruído para não ficar perfeito."
+          ],
+          "when": "Lançamento de produto, água, piso de estúdio.",
+          "avoid": "Vários espelhos na mesma cena.",
+          "tech": "Reflector do three.js.",
+          "ask": "Faça o [piso ou lago] refletir a cena de forma suave, em meia resolução.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "08",
+          "difficulty": "Alta",
+          "title": "Dispersão de luz no material",
+          "subtitle": "Subsurface scattering",
+          "simple": "A luz entra um pouco no material e acende por dentro: neve, pele, cera, folha.",
+          "steps": [
+            "Aplique só no material translúcido.",
+            "Coloque a luz atrás.",
+            "Deixe sutil."
+          ],
+          "when": "Neve, vela, comida, pele, plantas.",
+          "avoid": "Objeto parecendo que brilha sozinho.",
+          "tech": "Shader próprio ou transmission e thickness em MeshPhysicalMaterial.",
+          "ask": "Dê a [material] a aparência de luz atravessando as bordas, de forma sutil.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "09",
+          "difficulty": "Média",
+          "title": "Partículas",
+          "subtitle": "Particles",
+          "simple": "Muitos pontos pequenos em movimento: neve voando, poeira, faíscas, vapor.",
+          "steps": [
+            "Diga de onde nascem e para onde vão.",
+            "Limite a quantidade.",
+            "Faça sumirem aos poucos."
+          ],
+          "when": "Para mostrar movimento e clima.",
+          "avoid": "Chuva de pontos cobrindo o produto.",
+          "tech": "Points ou InstancedMesh.",
+          "ask": "Adicione partículas de [neve ou poeira] saindo de [origem], com metade da quantidade no celular.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "10",
+          "difficulty": "Alta",
+          "title": "Luz volumétrica",
+          "subtitle": "Volumetric light",
+          "simple": "O facho de luz fica visível no ar, como farol na neblina.",
+          "steps": [
+            "Escolha uma luz principal.",
+            "Crie o facho com pouca opacidade.",
+            "Combine com neblina leve."
+          ],
+          "when": "Farol, palco, janela, cena noturna.",
+          "avoid": "Fachos em toda parte.",
+          "tech": "Cone com shader aditivo ou pós-processamento.",
+          "ask": "Crie um facho de luz visível saindo de [fonte], discreto, com neblina leve.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "11",
+          "difficulty": "Média",
+          "title": "Desfoque de movimento",
+          "subtitle": "Motion blur",
+          "simple": "Borra o que passa rápido. Sem isso, a velocidade não convence.",
+          "steps": [
+            "Borre o cenário, não o objeto principal.",
+            "Aumente junto com a velocidade.",
+            "Desligue com movimento reduzido."
+          ],
+          "when": "Carro, esporte, transições de câmera.",
+          "avoid": "Borrar texto ou botões.",
+          "tech": "Pós-processamento, ou abertura do campo de visão da câmera.",
+          "ask": "Ligue um desfoque de movimento leve no cenário quando a velocidade aumentar, com o objeto principal nítido.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "12",
+          "difficulty": "Baixa",
+          "title": "Correção de cor",
+          "subtitle": "Color grading",
+          "simple": "O último passo: cores, contraste e vinheta iguais dão cara de filme.",
+          "steps": [
+            "Escolha uma referência de filme ou foto.",
+            "Ajuste tom, contraste e saturação.",
+            "Compare ligado e desligado."
+          ],
+          "when": "Sempre, no fim.",
+          "avoid": "Filtro forte que muda a cor da marca ou do produto.",
+          "tech": "Tone mapping ACES e um passe de cor.",
+          "ask": "Faça a correção de cor da cena com o clima de [referência], sem alterar as cores da marca.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "13",
+          "difficulty": "Baixa",
+          "title": "Câmera e informações na tela",
+          "subtitle": "O que dá ritmo à cena",
+          "simple": "A câmera acompanha o objeto e uma camada simples mostra o nome de cada coisa.",
+          "steps": [
+            "Defina o ângulo principal e um ou dois secundários.",
+            "Mova a câmera com suavidade.",
+            "Escreva o texto em HTML por cima, com bom contraste."
+          ],
+          "when": "Jogo, passeio de produto e história rolando a página.",
+          "avoid": "Câmera girando sem a pessoa pedir.",
+          "tech": "PerspectiveCamera com interpolação; HTML sobre o canvas.",
+          "ask": "Faça a câmera seguir [objeto] com suavidade e mostre um painel simples em HTML com [informações].",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        },
+        {
+          "num": "14",
+          "difficulty": "Média",
+          "title": "3D leve no site",
+          "subtitle": "Antes de publicar",
+          "simple": "A cena bonita precisa abrir rápido e funcionar em celular comum.",
+          "steps": [
+            "Comprima os modelos e as imagens.",
+            "Carregue o 3D depois do texto.",
+            "Pause fora da tela.",
+            "Mostre uma imagem parada quando não houver WebGL."
+          ],
+          "when": "Toda cena 3D que vai para um site.",
+          "avoid": "Tela branca de carregamento na primeira dobra.",
+          "tech": "glTF com Draco ou Meshopt, texturas KTX2 e IntersectionObserver.",
+          "ask": "Otimize esta cena three.js para site: compressão, carregamento depois do texto, pausa fora da tela, imagem de reserva e versão leve no celular. Meça antes e depois.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/Dhc1xVjyRaA/"
+            },
+            {
+              "label": "three.js",
+              "url": "https://threejs.org/"
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "prompt",
+          "label": "Pedido para começar",
+          "text": "Crie uma cena 3D em three.js de [o que é], para [onde vai ser usada]. Comece simples: objeto principal, chão, câmera e uma luz. Vou pedir os efeitos um de cada vez; depois de cada um, mostre a cena e espere eu aprovar. Precisa funcionar no celular."
+        }
+      ]
+    },
+    {
+      "id": "paineis",
+      "num": "29",
+      "short": "Painéis",
+      "title": "Painéis (dashboard) que mostram a coisa, não só a tabela",
+      "pages": "conteúdo novo",
+      "count": "8",
+      "desc": "Um painel chato de transporte refeito para mostrar o próprio caminhão e a carga. Oito mecânicas do vídeo para usar em qualquer sistema.",
+      "origin": {
+        "fields": [
+          [
+            "Vídeo",
+            "Reel de pierredelcourr: redesenho de um painel de cargas (Haulr)."
+          ],
+          [
+            "Como escrevi",
+            "Observei a tela quadro a quadro. Explicações e pedidos são do Ref; os desenhos não são cópia da tela."
+          ]
+        ],
+        "links": [
+          {
+            "label": "Vídeo",
+            "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+          }
+        ]
+      },
+      "first": [
+        {
+          "type": "table",
+          "title": "A receita do redesenho",
+          "headers": [
+            "Antes",
+            "Depois"
+          ],
+          "rows": [
+            [
+              "Tabela de medidas",
+              "O objeto desenhado com o conteúdo dentro"
+            ],
+            [
+              "Porcentagem solta",
+              "Área livre apontada no próprio desenho"
+            ],
+            [
+              "Várias telas",
+              "Lista de um lado, detalhe no centro, mapa do outro"
+            ],
+            [
+              "Muitas cores",
+              "Cinza, preto e uma cor só para o que importa"
+            ]
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "num": "01",
+          "difficulty": "Média",
+          "title": "O objeto no centro do painel",
+          "subtitle": "Mostrar a coisa, não só a tabela",
+          "simple": "O painel do vídeo trocou linhas de tabela pelo próprio caminhão, com a carga visível dentro.",
+          "steps": [
+            "Descubra qual é o objeto principal do negócio.",
+            "Coloque o desenho ou a foto dele no centro.",
+            "Ligue os números às partes do objeto."
+          ],
+          "when": "Frota, estoque, obra, leitos, mesas, salas.",
+          "avoid": "Ilustração bonita que não muda com os dados.",
+          "tech": "SVG ou imagem com camadas controladas pelos dados.",
+          "ask": "Redesenhe este painel colocando [objeto] no centro, com os dados desenhados sobre ele. Cada número precisa vir dos dados reais.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "difficulty": "Média",
+          "title": "Espaço livre marcado no lugar",
+          "subtitle": "17% livre, ali mesmo",
+          "simple": "Em vez de só dizer a porcentagem, o painel aponta onde está o espaço vazio.",
+          "steps": [
+            "Calcule o que está ocupado.",
+            "Desenhe a área livre com linhas e seta.",
+            "Escreva a porcentagem dentro."
+          ],
+          "when": "Capacidade, agenda, armazenamento, ocupação.",
+          "avoid": "Marcação que não bate com o número.",
+          "tech": "Retângulo tracejado posicionado pelo cálculo.",
+          "ask": "Mostre sobre [desenho] a área livre, com linhas tracejadas, seta e a porcentagem, atualizando com os dados.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "difficulty": "Média",
+          "title": "Lista lateral com miniaturas",
+          "subtitle": "Escolher e ver ao lado",
+          "simple": "Uma coluna com cada item, imagem pequena e medidas. O escolhido ganha borda e troca o centro.",
+          "steps": [
+            "Mostre imagem, nome e dois dados.",
+            "Destaque o selecionado.",
+            "Troque o painel sem mudar de página."
+          ],
+          "when": "Vários itens do mesmo tipo.",
+          "avoid": "Miniaturas iguais, sem diferença entre si.",
+          "tech": "Lista com botões e aria-current.",
+          "ask": "Crie uma lista lateral de [itens] com miniatura e dois dados; ao escolher, o centro mostra o detalhe. Funcione também no teclado.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "04",
+          "difficulty": "Média",
+          "title": "Barra de ocupação com marcador",
+          "subtitle": "De 0% a 100%",
+          "simple": "Uma linha fina com um ponto e o número grande ao lado diz o quanto falta.",
+          "steps": [
+            "Use uma cor de destaque só no preenchido.",
+            "Coloque o número grande.",
+            "Marque o limite, se houver."
+          ],
+          "when": "Meta, lotação, progresso.",
+          "avoid": "Várias barras coloridas competindo.",
+          "tech": "meter nativo estilizado ou SVG.",
+          "ask": "Adicione uma barra de ocupação de [valor] com número grande e aviso quando passar de [limite].",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "05",
+          "difficulty": "Média",
+          "title": "Divisão por setor em blocos",
+          "subtitle": "Seção 1 e seção 2",
+          "simple": "Cada parte mostra blocos preenchidos, peso e porcentagem. A que pede atenção fica colorida.",
+          "steps": [
+            "Divida o todo em partes reais.",
+            "Desenhe blocos cheios e vazios.",
+            "Pinte só a parte que precisa de ação."
+          ],
+          "when": "Caminhão, prateleiras, turnos, equipes.",
+          "avoid": "Cor sem texto explicando.",
+          "tech": "Grid de spans calculado pelos dados.",
+          "ask": "Mostre a distribuição de [recurso] por [setores] em blocos segmentados, destacando o que está fora do ideal e explicando em texto.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "06",
+          "difficulty": "Média",
+          "title": "Mapa ao vivo com linha do tempo",
+          "subtitle": "Onde está e a que horas",
+          "simple": "Um cartão escuro com rota, ponto atual, estado online e uma régua das horas do dia.",
+          "steps": [
+            "Mostre a rota e a posição.",
+            "Diga quando foi a última atualização.",
+            "Permita voltar no tempo pela régua."
+          ],
+          "when": "Entregas, atendimento em domicílio, equipes externas.",
+          "avoid": "Dizer ao vivo com posição antiga. Localização de pessoas exige aviso e base legal.",
+          "tech": "Leaflet ou MapLibre.",
+          "ask": "Crie um cartão de acompanhamento com mapa, rota, horário da última atualização e linha do tempo do dia.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "07",
+          "difficulty": "Média",
+          "title": "Itens adicionados com quantidade",
+          "subtitle": "Imagem, medida e vezes",
+          "simple": "A lista do que foi incluído usa foto do item, medidas e um selo com a quantidade.",
+          "steps": [
+            "Uma linha por tipo de item.",
+            "Imagem pequena reconhecível.",
+            "Botão para adicionar no topo."
+          ],
+          "when": "Carga, pedido, orçamento, kit.",
+          "avoid": "Quantidade escondida no meio do texto.",
+          "tech": "Lista com botão de adicionar e remover.",
+          "ask": "Monte a lista de itens adicionados a [pedido] com imagem, medidas, quantidade e adicionar ou remover.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        },
+        {
+          "num": "08",
+          "difficulty": "Média",
+          "title": "Abas que trocam a lente",
+          "subtitle": "Carga, eixo, refrigeração",
+          "simple": "Abaixo do desenho, abas mostram outros aspectos do mesmo objeto.",
+          "steps": [
+            "Escolha de três a cinco assuntos.",
+            "Mantenha o desenho e troque as marcações.",
+            "Deixe clara a aba ativa."
+          ],
+          "when": "Um mesmo item com muitos dados.",
+          "avoid": "Abas que escondem um alerta importante.",
+          "tech": "role=tablist e painéis.",
+          "ask": "Adicione abas sob [desenho] que mostram [assuntos] no mesmo objeto, sem trocar de página.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhcaDCmzXqz/"
+            }
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "type": "prompt",
+          "label": "Pedido completo",
+          "text": "Redesenhe o painel de [sistema]. O centro é [objeto principal] desenhado, com os dados sobre ele e a área livre marcada. À esquerda, lista com miniaturas; à direita, [mapa ou contato] e itens adicionados com quantidade. Embaixo, divisão por setor e abas. Fundo claro, tons neutros e uma cor de destaque. Trate estados vazio, carregando e erro, e adapte para celular. Use só dados reais ou marcados como exemplo."
         }
       ]
     }
