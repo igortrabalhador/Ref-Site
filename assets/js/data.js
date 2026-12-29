@@ -2212,8 +2212,8 @@ Regras:
       short: "Bibliotecas e sites de UI",
       title: "Bibliotecas e sites de UI",
       pages: "p. 103–109",
-      count: "20",
-      desc: "Bibliotecas de componentes e sites de referência para montar uma página com menos cara de IA. Aqui entram dez bibliotecas de um Reel, quatro recursos de um post do Threads, o Awwwards e a galeria de portfólios do One Page Love.",
+      count: "21",
+      desc: "Bibliotecas de componentes e sites de referência para montar uma página com menos cara de IA. Aqui entram dez bibliotecas de um Reel, quatro recursos de um post do Threads, o Awwwards, a galeria de portfólios do One Page Love e o Dribbble.",
       origin: {
         fields: [
           ["Vídeo", "Reel de artofthepossible.ai, 18/12/2026, 1 min 1 s"],
@@ -2234,6 +2234,7 @@ Regras:
         { num: "09", title: "Kobra", time: "cerca de 44 s a 47 s", howText: "Biblioteca mostrada com um componente de paleta de cores. Não verificado fora do vídeo.", when: "Páginas de design system, seletor de tema, demonstração de marca." },
         { num: "10", title: "Evil Charts", time: "cerca de 48 s a 52 s", site: "evilcharts.com · GitHub", howText: "Gráficos animados sobre shadcn/ui e Recharts, com 49 componentes (verificado).", when: "Seção de resultados, relatórios, qualquer gráfico dentro da página." },
         { num: "Galeria", title: "One Page Love, portfólios", subtitle: "onepagelove.com", simple: "Galeria de portfólios de verdade feitos em uma página só, para ver como outras pessoas se apresentam.", steps: ["Abra o link e role a galeria.", "Escolha três sites de que gostou.", "Anote uma coisa de cada um: a primeira tela, a lista de projetos ou o contato.", "Peça a página usando essas anotações."], when: "Antes de começar um portfólio, seu ou de cliente.", avoid: "Copiar o visual inteiro de um site. Leve a ideia, não o desenho.", tech: "Os sites pertencem aos autores. Use só como referência.", ask: "Crie um portfólio de uma página para [nome e área]. Ordem: quem sou em uma frase, de três a seis projetos reais, como trabalho e contato. Das referências que escolhi, quero: [suas anotações]. Não copie o visual de nenhum site.", links: [{ label: "Ver a galeria", url: "https://onepagelove.com/genre/portfolio" }] },
+        {"num":"Galeria","title":"Dribbble, ideias visuais","subtitle":"dribbble.com","simple":"Galeria onde designers publicam telas, identidades e animações. Boa para escolher cores, composição e estilo.","steps":["Abra o link e busque pelo que vai fazer, como landing page ou dashboard.","Separe três imagens de que gostou.","Anote uma coisa de cada uma: cor, letra ou arrumação.","Peça a página usando essas anotações."],"when":"Antes de definir o visual de um site, sistema ou marca.","avoid":"Copiar a arte de alguém. Muitas telas são só conceito e não funcionariam num site real.","tech":"As artes pertencem aos autores. Use só como referência.","ask":"Crie [o que é] para [nome e público]. Das referências que escolhi no Dribbble, quero: [suas anotações de cor, letra e arrumação]. Não copie nenhum desenho, garanta boa leitura e funcione no celular.","links":[{"label":"Abrir o Dribbble","url":"https://dribbble.com"}]},
         {
           "num": "Shader",
           "difficulty": "Média",
