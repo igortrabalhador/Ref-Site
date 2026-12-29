@@ -109,6 +109,7 @@ Ao final, revise com [unslop-anything ou Hallmark audit] e entregue a lista do q
             { label: "Fontes", jump: "fontes", what: "16 fontes grátis com link para baixar", use: "Escolher a letra da marca e do site" },
             { label: "Cenas 3D", jump: "cenas-3d", what: "14 efeitos com o nome certo", use: "Pedir uma cena 3D realista" },
             { label: "Painéis", jump: "paineis", what: "8 mecânicas de dashboard", use: "Desenhar um sistema visual" },
+            { label: "Parecer rápido", jump: "rapidez", what: "9 regras para a espera parecer menor", use: "Obrigatório em todo projeto" },
             { label: "Regras de design", jump: "livros", what: "9 livros e guias que viraram skills", use: "Revisar o visual e a facilidade de uso" },
             { label: "Depois de publicar", jump: "pos-site", what: "SEO, Google, Bing e negócio local", use: "Fazer o site aparecer depois de ir ao ar" },
             { label: "Vídeo com IA", jump: "video", what: "Editor de vídeo com o Claude: 5 passos e 6 decisões", use: "Vídeo para a página e para redes" },
@@ -6163,6 +6164,281 @@ Antes de animar, mostre uma imagem do primeiro, do meio e do último quadro.`
           "text": "Redesenhe o painel de [sistema]. O centro é [objeto principal] desenhado, com os dados sobre ele e a área livre marcada. À esquerda, lista com miniaturas; à direita, [mapa ou contato] e itens adicionados com quantidade. Embaixo, divisão por setor e abas. Fundo claro, tons neutros e uma cor de destaque. Trate estados vazio, carregando e erro, e adapte para celular. Use só dados reais ou marcados como exemplo."
         }
       ]
+    },
+    {
+      "id": "rapidez",
+      "num": "30",
+      "short": "Rapidez",
+      "title": "9 regras para o site parecer mais rápido",
+      "pages": "conteúdo novo",
+      "count": "9",
+      "desc": "Pequenas animações e respostas que fazem a espera parecer menor. Cada ficha tem o pedido pronto. A regra do Ref: usar em todo projeto o que couber nele.",
+      "origin": {
+        "fields": [
+          [
+            "Vídeo",
+            "Reel de jorgedaweb: 9 regras para qualquer app parecer mais rápido."
+          ],
+          [
+            "Como escrevi",
+            "Nomes e exemplos do vídeo, vistos quadro a quadro; explicações, cuidados e pedidos são do Ref."
+          ]
+        ],
+        "links": [
+          {
+            "label": "Vídeo",
+            "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+          },
+          {
+            "label": "Leis de UX (lawsofux.com)",
+            "url": "https://lawsofux.com/"
+          }
+        ]
+      },
+      "first": [
+        {
+          "type": "prompt",
+          "label": "Pedido obrigatório: cole em todo projeto",
+          "text": "Aplique neste projeto as regras de rapidez percebida que couberem: formulários que aceitam qualquer formato e validam no campo; botão que reage em até 100 ms e confirma; tela esqueleto no que carrega; etapas reais nas esperas longas; progresso com prazo; opções secundárias em Mais; interface otimista só no que dá para desfazer; opção mais comum já marcada, nunca paga. Respeite movimento reduzido. No fim, diga quais aplicou e quais não couberam, e por quê."
+        }
+      ],
+      "cards": [
+        {
+          "num": "01",
+          "difficulty": "Baixa",
+          "title": "Aceitar o que a pessoa digita",
+          "subtitle": "Lei de Postel",
+          "simple": "A pessoa digita o telefone do jeito dela e o site arruma sozinho, sem bronca de formato.",
+          "steps": [
+            "Aceite com ou sem espaço, parêntese e traço.",
+            "Formate enquanto a pessoa digita.",
+            "Só avise erro se faltar informação de verdade."
+          ],
+          "when": "Telefone, CPF, CEP, data, valor.",
+          "avoid": "Máscara que apaga o que foi colado ou não deixa corrigir.",
+          "tech": "inputmode, autocomplete e limpeza do valor no código.",
+          "ask": "Nos formulários, aceite [telefone, CEP] em qualquer formato, formate sozinho, abra o teclado certo no celular e não apague o que a pessoa colou.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "02",
+          "difficulty": "Média",
+          "title": "Mostrar o trabalho sendo feito",
+          "subtitle": "Ilusão do trabalho",
+          "simple": "Em vez de só girar uma rodinha, a tela conta o que está fazendo: 21 de 40 companhias.",
+          "steps": [
+            "Liste as etapas reais.",
+            "Marque cada uma quando terminar.",
+            "Mostre o resultado assim que der."
+          ],
+          "when": "Busca, cálculo, análise, geração com IA.",
+          "avoid": "Inventar etapas ou atrasar de propósito para parecer trabalhoso.",
+          "tech": "Lista atualizada pelo andamento real, com aria-live.",
+          "ask": "Enquanto [a busca] carrega, mostre as etapas reais com marcação de concluído. Não invente etapa nem atraso.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "03",
+          "difficulty": "Baixa",
+          "title": "Validação na hora",
+          "subtitle": "O erro aparece no campo",
+          "simple": "O aviso surge ao sair do campo, diz o que faltou e o campo certo ganha um visto.",
+          "steps": [
+            "Confira ao sair do campo, não a cada tecla.",
+            "Escreva o que corrigir: faltou o ponto.",
+            "Tire o erro assim que for corrigido."
+          ],
+          "when": "Todo formulário.",
+          "avoid": "Vermelho antes de a pessoa terminar de digitar.",
+          "tech": "blur, aria-invalid e aria-describedby.",
+          "ask": "Valide cada campo do formulário ao sair dele, com mensagem que diz como corrigir e visto quando estiver certo.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "04",
+          "difficulty": "Média",
+          "title": "Mostrar aos poucos",
+          "subtitle": "Revelação progressiva",
+          "simple": "Ficam à vista as opções mais usadas e o resto entra em um botão Mais.",
+          "steps": [
+            "Escolha de três a cinco ações principais.",
+            "Guarde o resto em Mais.",
+            "Abra sem trocar de página."
+          ],
+          "when": "Menus, compartilhar, filtros, planos com muitos detalhes.",
+          "avoid": "Esconder preço, condição ou o botão principal.",
+          "tech": "details ou botão com aria-expanded.",
+          "ask": "Deixe visíveis só as [três] ações mais usadas e coloque as outras em um botão Mais, acessível pelo teclado.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "05",
+          "difficulty": "Baixa",
+          "title": "Tela esqueleto",
+          "subtitle": "O formato antes do conteúdo",
+          "simple": "Blocos cinza no lugar das fotos e textos mostram que já está chegando, sem tela branca.",
+          "steps": [
+            "Desenhe blocos do mesmo tamanho do conteúdo.",
+            "Brilho suave, só enquanto carrega.",
+            "Troque sem a página pular."
+          ],
+          "when": "Listas, galerias, painéis, o que vem do servidor.",
+          "avoid": "Esqueleto em conteúdo que abre na hora.",
+          "tech": "CSS com aspect-ratio; pare o brilho com movimento reduzido.",
+          "ask": "Enquanto [a lista] carrega, mostre uma tela esqueleto com o mesmo formato do conteúdo, sem pulo na troca, com estados de vazio e erro.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "06",
+          "difficulty": "Alta",
+          "title": "Interface otimista",
+          "subtitle": "Aparece antes da confirmação",
+          "simple": "A mensagem enviada entra na conversa na hora; o envio termina por trás.",
+          "steps": [
+            "Mostre o resultado imediatamente.",
+            "Envie em segundo plano.",
+            "Se falhar, desfaça, avise e ofereça tentar de novo."
+          ],
+          "when": "Curtir, salvar, favoritar, enviar mensagem.",
+          "avoid": "Pagamento, exclusão e tudo que não dá para desfazer.",
+          "tech": "Atualizar o estado, chamar o servidor e reverter no erro.",
+          "ask": "Faça [curtir e salvar] aparecerem na hora, com envio em segundo plano; se falhar, desfaça e mostre Tentar de novo. Não use em pagamento.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "07",
+          "difficulty": "Baixa",
+          "title": "Resposta em 0,1 segundo",
+          "subtitle": "O botão reage ao toque",
+          "simple": "O botão muda na hora para Salvando. O resultado pode demorar, a resposta não.",
+          "steps": [
+            "Afunde o botão no toque.",
+            "Troque o texto para a ação em curso.",
+            "Termine com Salvo e um visto."
+          ],
+          "when": "Todo botão do site.",
+          "avoid": "Botão que parece não ter funcionado e é clicado duas vezes.",
+          "tech": ":active, estado desativado e aria-live.",
+          "ask": "Todo botão deve reagir em até 100 ms, mostrar o que está fazendo, impedir clique duplo e confirmar quando terminar.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "08",
+          "difficulty": "Baixa",
+          "title": "Opção já marcada",
+          "subtitle": "Efeito do padrão",
+          "simple": "A escolha mais comum já vem selecionada, e a pessoa só confirma.",
+          "steps": [
+            "Descubra a escolha mais comum de verdade.",
+            "Deixe marcada e fácil de trocar.",
+            "Escreva Mais escolhido só se for verdade."
+          ],
+          "when": "Entrega, forma de contato, plano, quantidade.",
+          "avoid": "Marcar algo pago, assinatura ou autorização de marketing por conta da pessoa.",
+          "tech": "radio com checked no HTML.",
+          "ask": "Em [a escolha], deixe marcada a opção mais comum, sem custo extra, fácil de trocar. Não marque aceite nem adicional pago.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        },
+        {
+          "num": "09",
+          "difficulty": "Média",
+          "title": "Espera com prazo",
+          "subtitle": "Quanto falta",
+          "simple": "Barra de progresso com o tempo restante, no lugar de Exportando sem fim.",
+          "steps": [
+            "Calcule pelo andamento real.",
+            "Mostre a barra e o que falta.",
+            "Permita cancelar se for demorado."
+          ],
+          "when": "Envio de arquivo, exportação, processamento.",
+          "avoid": "Barra que chega a 99% e fica parada.",
+          "tech": "progress nativo ou barra com aria-valuenow.",
+          "ask": "Na [exportação], mostre barra de progresso real com tempo estimado e opção de cancelar.",
+          "links": [
+            {
+              "label": "Vídeo",
+              "url": "https://www.instagram.com/reel/DhgnWqSsdqw/"
+            },
+            {
+              "label": "Leis de UX (lawsofux.com)",
+              "url": "https://lawsofux.com/"
+            }
+          ]
+        }
+      ],
+      "blocks": []
     }
   ]
 };

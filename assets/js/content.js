@@ -205,6 +205,7 @@ const INSTALLED = {
 /* Uma frase por tópico e por onde começar */
 const TOPIC_TIPS = {
   "cenas-3d": ["Diga o nome de cada efeito, um de cada vez.", "ceu-hdri"], paineis: ["Mostre a coisa, não só a tabela.", "o-objeto-no-centro-do-painel"],
+  rapidez: ["Use em todo projeto o que couber.", "tela-esqueleto"],
   livros: ["Regras para o site ficar bonito e fácil de usar.", "nao-me-faca-pensar"],
   fontes: ["Escolha a letra, toque em baixar e veja com o que combina.", "onest"],
   "pos-site": ["O site está no ar. Agora faça o Google encontrar.", "google-search-console"],
@@ -476,6 +477,17 @@ const GLOSSARY = [
 
 /* ---------- Checklist ---------- */
 const CHECKLIST = [
+  { name: "Parecer rápido (obrigatório)", scene: "rapidez/tela-esqueleto", items: [
+    ["Aceitar o que a pessoa digita","A pessoa digita o telefone do jeito dela e o site arruma sozinho, sem bronca de formato."],
+    ["Mostrar o trabalho sendo feito","Em vez de só girar uma rodinha, a tela conta o que está fazendo: 21 de 40 companhias."],
+    ["Validação na hora","O aviso surge ao sair do campo, diz o que faltou e o campo certo ganha um visto."],
+    ["Mostrar aos poucos","Ficam à vista as opções mais usadas e o resto entra em um botão Mais."],
+    ["Tela esqueleto","Blocos cinza no lugar das fotos e textos mostram que já está chegando, sem tela branca."],
+    ["Interface otimista","A mensagem enviada entra na conversa na hora; o envio termina por trás."],
+    ["Resposta em 0,1 segundo","O botão muda na hora para Salvando. O resultado pode demorar, a resposta não."],
+    ["Opção já marcada","A escolha mais comum já vem selecionada, e a pessoa só confirma."],
+    ["Espera com prazo","Barra de progresso com o tempo restante, no lugar de Exportando sem fim."]
+  ]},
   { name: "Polimento antes de publicar", scene: "g/critica", items: [
     ["Menos linhas de alinhamento","Textos, botões e imagens começam nas mesmas poucas linhas."],
     ["Metatags e imagem de prévia","O link compartilhado mostra o nome certo e uma foto, não o título de fábrica."],

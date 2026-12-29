@@ -78,7 +78,7 @@ const isImpact = (it) => it.t.id === "efeitos" || /alta/i.test(it.c.difficulty |
 const NAV = [
   { label: "Início", to: "#/" },
   { label: "Seções", topics: ["essenciais", "menus", "hero", "servicos", "portfolio", "como-funciona", "imagem", "footer", "paineis"] },
-  { label: "Animações", topics: ["scroll", "passagens", "detalhes", "transicoes", "texto", "microinteracoes", "efeitos", "cenas-3d"] },
+  { label: "Animações", topics: ["scroll", "passagens", "detalhes", "transicoes", "texto", "microinteracoes", "efeitos", "cenas-3d", "rapidez"] },
   { label: "Marca", topics: ["marca", "fontes", "video"] },
   { label: "Pós-site", topics: ["pos-site"] },
   { label: "Bibliotecas", topics: ["bibliotecas", "premiados", "alternativas"] },
@@ -86,7 +86,7 @@ const NAV = [
   { label: "Código", to: "#/codigo" },
   { label: "Aprender", subs: [["Guia de uso", "#/t/guia"], ["Regras de design", "#/t/livros"], ["Economia de tokens", "#/t/economia"], ["Glossário", "#/glossario"], ["Cores e fontes", "#/estilos"], ["Checklist", "#/checklist"]] },
 ];
-const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus", passagens: "Passagens", detalhes: "Detalhes", marca: "Marca", fontes: "Fontes", "cenas-3d": "3D", paineis: "Painéis", "pos-site": "Pós-site" };
+const SHORT = { guia: "Guia", essenciais: "Essenciais", servicos: "Serviços", portfolio: "Portfólio", "como-funciona": "Processo", hero: "Hero", footer: "Rodapé", imagem: "Imagem", scroll: "Scroll", transicoes: "Transição", texto: "Texto", microinteracoes: "Micro", efeitos: "Efeitos", bibliotecas: "Bibliotecas", skills: "Skills", "skills-instaladas": "Instaladas", alternativas: "Gratuitas", video: "Vídeo", economia: "Economia", premiados: "Premiadas", menus: "Menus", passagens: "Passagens", detalhes: "Detalhes", marca: "Marca", fontes: "Fontes", "cenas-3d": "3D", paineis: "Painéis", rapidez: "Rapidez", "pos-site": "Pós-site" };
 
 const state = { diff: "all", media: store.get("media", "demo"), part: "hero", gloss: "Todos", glossQ: "", motion: store.get("motion", true), base: null, collection: [] };
 const storedList = (k) => { const v = store.get(k, []); return Array.isArray(v) ? v : []; };
@@ -183,6 +183,7 @@ function anatomy() {
 
 /* um ícone por aba, para o painel da tela inicial */
 const TILE_ICONS = {
+  rapidez: '<circle cx="12" cy="13" r="8"/><path d="M12 13l3.5-3.5M9 2h6M12 2v3"/>',
   essenciais: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
   menus: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   hero: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M9 13h6"/><path d="M10 17h4"/>',
@@ -221,7 +222,7 @@ const TILE_ICONS = {
 };
 function tiles() {
   const tile = (key, label, to, n) => `<a class="big-tile" href="${to}"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TILE_ICONS[key] || TILE_ICONS.tudo}</svg><span>${esc(label)}</span>${n ? `<small>${n}</small>` : ""}</a>`;
-  const names = { "cenas-3d": "Cenas 3D", "como-funciona": "Como funciona", microinteracoes: "Microinterações", transicoes: "Transições", "skills-instaladas": "Skills instaladas", alternativas: "Gratuitas", premiados: "Sites premiados", "pos-site": "Pós-site", livros: "Regras de design", economia: "Economia de tokens", guia: "Guia de uso" };
+  const names = { rapidez: "Parecer rápido", "cenas-3d": "Cenas 3D", "como-funciona": "Como funciona", microinteracoes: "Microinterações", transicoes: "Transições", "skills-instaladas": "Skills instaladas", alternativas: "Gratuitas", premiados: "Sites premiados", "pos-site": "Pós-site", livros: "Regras de design", economia: "Economia de tokens", guia: "Guia de uso" };
   const topic = (id) => { const t = DATA.topics.find((x) => x.id === id), n = itemsOf(id).length; return tile(id, names[id] || SHORT[id] || t.short, "#/t/" + id, n ? n + (n > 1 ? " fichas" : " ficha") : ""); };
   const groups = NAV.filter((g) => g.topics).map((g) => [g.label, g.topics.map(topic)]);
   const merged = [];
